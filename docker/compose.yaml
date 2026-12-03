@@ -1,0 +1,10 @@
+services:
+  showcase:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "127.0.0.1:8856:8080"
+    environment:
+      PEDAGOGY_ALLOWED_ORIGINS: ${PEDAGOGY_ALLOWED_ORIGINS:-}
+      PEDAGOGY_ALLOWED_API_HOSTS: ${PEDAGOGY_ALLOWED_API_HOSTS:-}

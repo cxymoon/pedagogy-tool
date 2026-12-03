@@ -1,0 +1,168 @@
+{
+  "selection_date": "2026-12-03",
+  "scope": "8 hand-picked educational examples, not a benchmark",
+  "records": [
+    {
+      "id": "edu-671eaef0db5f",
+      "method": "edumcts",
+      "source_id": "671eaef0db5f9df4e3b8a36ae9359f1dabaaa764d88ed3a957d668649d2c180e"
+    },
+    {
+      "id": "edu-b32709aeece6",
+      "method": "edumcts",
+      "source_id": "b32709aeece651ef60a360f18b8b3b12d4feda5e9f766041d6a571b33cc2c5c0"
+    },
+    {
+      "id": "edu-94f6b2b2cbae",
+      "method": "edumcts",
+      "source_id": "94f6b2b2cbaeef8e5f2dc8cc6d7250df8f0032d9a251d4ea3e5a807fb04b1bbb"
+    },
+    {
+      "id": "edu-1839e874caf6",
+      "method": "edumcts",
+      "source_id": "1839e874caf6ce91dc7a6ef3a530de5f571d4729b7e54b42e9b930b360a36e71"
+    },
+    {
+      "id": "edu-a0647483a834",
+      "method": "edumcts",
+      "source_id": "a0647483a834a1e1f30abd1d332bbfe9d2b3f1c6b507cd7582350ff76ba100bc"
+    },
+    {
+      "id": "master-3f76735192ae",
+      "method": "master",
+      "source_id": "3f76735192ae5a474a9a416b21c813d929c6521a8c3d2ac6316137ca3fb05f08"
+    },
+    {
+      "id": "master-83109954eed6",
+      "method": "master",
+      "source_id": "83109954eed6a7d4d559d1331eb6f6d9656074905e1e749c14993a4122451e60"
+    },
+    {
+      "id": "master-66b85732a837",
+      "method": "master",
+      "source_id": "66b85732a837cf262fa293c375a0e4b900221537222db756e8e1798cacfd9e0e"
+    }
+  ],
+  "files": [
+    {
+      "path": "examples/evidence/91d305a0914226e3c46539f66178dc06574fd363943650273fc6de28d1199fdc.json",
+      "sha256": "91d305a0914226e3c46539f66178dc06574fd363943650273fc6de28d1199fdc",
+      "source": "rebuttal/E2/runs/openrouter_20261107/edu/results/671eaef0db5f9df4e3b8a36ae9359f1dabaaa764d88ed3a957d668649d2c180e.json"
+    },
+    {
+      "path": "examples/evidence/0222016f4a23b516035b193decb7f653b8deaacec66383bbaad8a361606ef8e6.json",
+      "sha256": "0222016f4a23b516035b193decb7f653b8deaacec66383bbaad8a361606ef8e6",
+      "source": "rebuttal/E3/openrouter_20261107_edu/trees/671eaef0db5f9df4e3b8a36ae9359f1dabaaa764d88ed3a957d668649d2c180e.json"
+    },
+    {
+      "path": "examples/evidence/9b85ebb6fe44aed876d258f3e8275a3bf9c79e40e634f0437a01fce1341b7dc6.json",
+      "sha256": "9b85ebb6fe44aed876d258f3e8275a3bf9c79e40e634f0437a01fce1341b7dc6",
+      "source": "rebuttal/E2/runs/openrouter_20261107/edu/results/b32709aeece651ef60a360f18b8b3b12d4feda5e9f766041d6a571b33cc2c5c0.json"
+    },
+    {
+      "path": "examples/evidence/84e1e3d4a0854e7fca181e42d900c4483e0c5c7484505d7250514f85fe9e6334.json",
+      "sha256": "84e1e3d4a0854e7fca181e42d900c4483e0c5c7484505d7250514f85fe9e6334",
+      "source": "rebuttal/E3/openrouter_20261107_edu/trees/b32709aeece651ef60a360f18b8b3b12d4feda5e9f766041d6a571b33cc2c5c0.json"
+    },
+    {
+      "path": "examples/evidence/b519d3d9bc3c2e4d39de5af82e01fbf2f7997c463e1c58b9a15c94d2d2363fc5.json",
+      "sha256": "b519d3d9bc3c2e4d39de5af82e01fbf2f7997c463e1c58b9a15c94d2d2363fc5",
+      "source": "rebuttal/E2/runs/openrouter_20261107/edu/results/94f6b2b2cbaeef8e5f2dc8cc6d7250df8f0032d9a251d4ea3e5a807fb04b1bbb.json"
+    },
+    {
+      "path": "examples/evidence/d9906cfa48e8ccbe46215af000f0921fcf412af408b44513a3d9dd0609a46d71.json",
+      "sha256": "d9906cfa48e8ccbe46215af000f0921fcf412af408b44513a3d9dd0609a46d71",
+      "source": "rebuttal/E3/openrouter_20261107_edu/trees/94f6b2b2cbaeef8e5f2dc8cc6d7250df8f0032d9a251d4ea3e5a807fb04b1bbb.json"
+    },
+    {
+      "path": "examples/evidence/b83616c093e1e4c266cdaef044c17ac9b9183202320d2d69523a4e53e68e7272.json",
+      "sha256": "b83616c093e1e4c266cdaef044c17ac9b9183202320d2d69523a4e53e68e7272",
+      "source": "rebuttal/E2/runs/openrouter_20261107/edu/results/1839e874caf6ce91dc7a6ef3a530de5f571d4729b7e54b42e9b930b360a36e71.json"
+    },
+    {
+      "path": "examples/evidence/50194cac413ab02049aad964fa2d174086a883e886efdf6d28b3cf2caff9656e.json",
+      "sha256": "50194cac413ab02049aad964fa2d174086a883e886efdf6d28b3cf2caff9656e",
+      "source": "rebuttal/E3/openrouter_20261107_edu/trees/1839e874caf6ce91dc7a6ef3a530de5f571d4729b7e54b42e9b930b360a36e71.json"
+    },
+    {
+      "path": "examples/evidence/ffa71e414bc00b5327b71d77b56dc1c504cbb83b9425f25a8eaca0bd38f5933e.json",
+      "sha256": "ffa71e414bc00b5327b71d77b56dc1c504cbb83b9425f25a8eaca0bd38f5933e",
+      "source": "rebuttal/E2/runs/openrouter_20261107/edu/results/a0647483a834a1e1f30abd1d332bbfe9d2b3f1c6b507cd7582350ff76ba100bc.json"
+    },
+    {
+      "path": "examples/evidence/b613f72f2be17e5836e6e6ea5a341975d95e875b6ba24b0c9f9e0da9f93f169c.json",
+      "sha256": "b613f72f2be17e5836e6e6ea5a341975d95e875b6ba24b0c9f9e0da9f93f169c",
+      "source": "rebuttal/E3/openrouter_20261107_edu/trees/a0647483a834a1e1f30abd1d332bbfe9d2b3f1c6b507cd7582350ff76ba100bc.json"
+    },
+    {
+      "path": "examples/evidence/7ece4427a893143b1c0bbd0f0a97acefd3ca110a00e3656bee8e612dc81fe248.json",
+      "sha256": "7ece4427a893143b1c0bbd0f0a97acefd3ca110a00e3656bee8e612dc81fe248",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/3f76735192ae5a474a9a416b21c813d929c6521a8c3d2ac6316137ca3fb05f08/00000_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/4ea07dfd4cd2c94ebd22f1ce721b123a71ecbd788c158349a646393d05992e59.json",
+      "sha256": "4ea07dfd4cd2c94ebd22f1ce721b123a71ecbd788c158349a646393d05992e59",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/3f76735192ae5a474a9a416b21c813d929c6521a8c3d2ac6316137ca3fb05f08/00001_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/f431a868e1ce2e09de04eccc4e4a254fb8be840255870fc540d5e9e34750ad59.json",
+      "sha256": "f431a868e1ce2e09de04eccc4e4a254fb8be840255870fc540d5e9e34750ad59",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/3f76735192ae5a474a9a416b21c813d929c6521a8c3d2ac6316137ca3fb05f08/00002_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/d12955571209dea310dba9b18e0dadeeb1122040f972813807ade05acc5151cb.json",
+      "sha256": "d12955571209dea310dba9b18e0dadeeb1122040f972813807ade05acc5151cb",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/83109954eed6a7d4d559d1331eb6f6d9656074905e1e749c14993a4122451e60/00000_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/31550d8f4a3ed4694c8882b8abe887102732f3438d6e48bf3ee037c03045d169.json",
+      "sha256": "31550d8f4a3ed4694c8882b8abe887102732f3438d6e48bf3ee037c03045d169",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/83109954eed6a7d4d559d1331eb6f6d9656074905e1e749c14993a4122451e60/00001_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/9da4379db2fa4ff30d46053149c2244a564bf095daa7479e7065d3b8085ba9c8.json",
+      "sha256": "9da4379db2fa4ff30d46053149c2244a564bf095daa7479e7065d3b8085ba9c8",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/83109954eed6a7d4d559d1331eb6f6d9656074905e1e749c14993a4122451e60/00002_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/6ddd43f385a07d5107b4e637ac48607ecbba13033139d2517c95a458964954a5.json",
+      "sha256": "6ddd43f385a07d5107b4e637ac48607ecbba13033139d2517c95a458964954a5",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/66b85732a837cf262fa293c375a0e4b900221537222db756e8e1798cacfd9e0e/00000_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/14e0fed665033d6aea715a6908c00fcff1ae0dc4578227cb1b4fe39d8eddcbf3.json",
+      "sha256": "14e0fed665033d6aea715a6908c00fcff1ae0dc4578227cb1b4fe39d8eddcbf3",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/66b85732a837cf262fa293c375a0e4b900221537222db756e8e1798cacfd9e0e/00001_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/0ba7e13b0179096142236c77047b329d7ae39ed99b4738423d834dda73987409.json",
+      "sha256": "0ba7e13b0179096142236c77047b329d7ae39ed99b4738423d834dda73987409",
+      "source": "rebuttal/E2/runs/openrouter_20261107/master/operations/66b85732a837cf262fa293c375a0e4b900221537222db756e8e1798cacfd9e0e/00002_master_generation.json"
+    },
+    {
+      "path": "examples/evidence/671eaef0db5f9df4e3b8a36ae9359f1dabaaa764d88ed3a957d668649d2c180e-events.json",
+      "sha256": "cb04112b9154ec1e452208e7d1ed5a9ed6ec53933930debd0051df79eb438d6e",
+      "source": "rebuttal/E3/openrouter_20261107_edu/events/671eaef0db5f9df4e3b8a36ae9359f1dabaaa764d88ed3a957d668649d2c180e (transition/backup projection)"
+    },
+    {
+      "path": "examples/evidence/b32709aeece651ef60a360f18b8b3b12d4feda5e9f766041d6a571b33cc2c5c0-events.json",
+      "sha256": "b7ed0b475c4481b32f81918bc3ad6f1c08cb8ee2e93e33e3187fd4fb5271568f",
+      "source": "rebuttal/E3/openrouter_20261107_edu/events/b32709aeece651ef60a360f18b8b3b12d4feda5e9f766041d6a571b33cc2c5c0 (transition/backup projection)"
+    },
+    {
+      "path": "examples/evidence/94f6b2b2cbaeef8e5f2dc8cc6d7250df8f0032d9a251d4ea3e5a807fb04b1bbb-events.json",
+      "sha256": "9bf5944c5ebaf492767bd181e7ed098a7a2124cd68398f19977e8901ac3502be",
+      "source": "rebuttal/E3/openrouter_20261107_edu/events/94f6b2b2cbaeef8e5f2dc8cc6d7250df8f0032d9a251d4ea3e5a807fb04b1bbb (transition/backup projection)"
+    },
+    {
+      "path": "examples/evidence/1839e874caf6ce91dc7a6ef3a530de5f571d4729b7e54b42e9b930b360a36e71-events.json",
+      "sha256": "93bf8d583113f17b6c42109a766d68dc75f4ff9afa387317f54ecb48cd0a2794",
+      "source": "rebuttal/E3/openrouter_20261107_edu/events/1839e874caf6ce91dc7a6ef3a530de5f571d4729b7e54b42e9b930b360a36e71 (transition/backup projection)"
+    },
+    {
+      "path": "examples/evidence/a0647483a834a1e1f30abd1d332bbfe9d2b3f1c6b507cd7582350ff76ba100bc-events.json",
+      "sha256": "29a88693ef7fdb36857bdf4c1e711085cadaeb3c528c23d9350dc918982b8a3c",
+      "source": "rebuttal/E3/openrouter_20261107_edu/events/a0647483a834a1e1f30abd1d332bbfe9d2b3f1c6b507cd7582350ff76ba100bc (transition/backup projection)"
+    }
+  ]
+}

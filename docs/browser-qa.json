@@ -1,0 +1,39 @@
+{
+  "browser": "Chromium 145",
+  "transport": "file",
+  "version": "0.5.0",
+  "viewports": [
+    "1440\u00d71000",
+    "768\u00d71000",
+    "390\u00d7844"
+  ],
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "checks": [
+    "bilingual project homepage",
+    "method-specific demo navigation",
+    "web documentation",
+    "source download link",
+    "responsive site and docs",
+    "compact two-column workbench",
+    "question selector",
+    "Next step advances one stage",
+    "no automatic playback",
+    "previous and reset",
+    "input changes cancel pending steps",
+    "language switch preserves progress",
+    "all eight examples complete in both languages",
+    "four-action comparison",
+    "search tree node inspection and zoom",
+    "training preview and original-text export",
+    "bulk export and JSON import",
+    "research references in documentation",
+    "responsive layout",
+    "offline assets",
+    "no browser errors or failed requests"
+  ],
+  "errors": [],
+  "failed_requests": []
+}

@@ -1,0 +1,506 @@
+{
+  "brand": "Pedagogy",
+  "version": "0.5.0",
+  "ui": {
+    "nav.methods": {
+      "zh": "方法",
+      "en": "Methods"
+    },
+    "nav.demo": {
+      "zh": "示例演示",
+      "en": "Examples"
+    },
+    "nav.docs": {
+      "zh": "文档",
+      "en": "Docs"
+    },
+    "nav.source": {
+      "zh": "下载源码",
+      "en": "Source"
+    },
+    "hero.label": {
+      "zh": "PEDAGOGY · 教学数据增强",
+      "en": "PEDAGOGY · TEACHING DATA AUGMENTATION"
+    },
+    "hero.title": {
+      "zh": "把教学交互<br>变成推理数据。",
+      "en": "Reasoning data<br>from teaching interactions."
+    },
+    "hero.description": {
+      "zh": "用教学交互构建推理训练数据。直接修订解答，或通过树搜索比较教学动作；从问题输入到轨迹导出，在一个工作台完成。",
+      "en": "Build reasoning data through teaching. Revise a solution directly or search over teaching actions, from question input to training-data export in one workspace."
+    },
+    "hero.demo": {
+      "zh": "打开演示",
+      "en": "Try the demo"
+    },
+    "hero.start": {
+      "zh": "快速开始",
+      "en": "Quick start"
+    },
+    "hero.note": {
+      "zh": "自带模型 API · 无需安装 · 中英文工作台",
+      "en": "Bring your model API · No installation · Bilingual workspace"
+    },
+    "preview.title": {
+      "zh": "教学数据增强 / 树增强",
+      "en": "Teaching data augmentation / Tree mode"
+    },
+    "preview.caption": {
+      "zh": "选一道题，逐步查看反馈与学生回应。",
+      "en": "Choose a question. Inspect feedback and student responses, one step at a time."
+    },
+    "feature.generate": {
+      "zh": "生成",
+      "en": "Generate"
+    },
+    "feature.generate.desc": {
+      "zh": "教学交互与搜索轨迹",
+      "en": "Teaching dialogues and search traces"
+    },
+    "feature.inspect": {
+      "zh": "查看",
+      "en": "Inspect"
+    },
+    "feature.inspect.desc": {
+      "zh": "反馈、回应与选中路径",
+      "en": "Feedback, responses and selected paths"
+    },
+    "feature.export": {
+      "zh": "转换与导出",
+      "en": "Convert & export"
+    },
+    "feature.export.desc": {
+      "zh": "JSON / Alpaca / ShareGPT / Markdown",
+      "en": "JSON / Alpaca / ShareGPT / Markdown"
+    },
+    "feature.summary": {
+      "zh": "结果汇总",
+      "en": "Summarize"
+    },
+    "feature.summary.desc": {
+      "zh": "样本、教学动作与搜索结果",
+      "en": "Records, teaching actions and outcomes"
+    },
+    "methods.label": {
+      "zh": "同一个方案，两种增强方式",
+      "en": "ONE WORKFLOW. TWO AUGMENTATION MODES."
+    },
+    "methods.title": {
+      "zh": "让教师参与推理过程。",
+      "en": "Bring teaching into the reasoning process."
+    },
+    "methods.description": {
+      "zh": "从学生初解出发，记录反馈如何进入后续推理。",
+      "en": "Start from a student's first attempt and follow how feedback enters the next reasoning step."
+    },
+    "master.category": {
+      "zh": "直接增强",
+      "en": "Direct augmentation"
+    },
+    "master.description": {
+      "zh": "用教师引导修订、同伴讨论和类比教学组织交互，将不同角色的思路整理为推理监督。",
+      "en": "Construct interactions through teacher-guided revision, peer debate and analogical teaching, then organize the dialogue into reasoning supervision."
+    },
+    "master.flow": {
+      "zh": "同伴讨论案例",
+      "en": "A peer-debate example"
+    },
+    "master.paper": {
+      "zh": "阅读 MASTER 论文",
+      "en": "Read the MASTER paper"
+    },
+    "master.demo": {
+      "zh": "查看直接增强示例",
+      "en": "Explore direct augmentation"
+    },
+    "edu.category": {
+      "zh": "树增强",
+      "en": "Tree augmentation"
+    },
+    "edu.description": {
+      "zh": "在同一推理状态下比较自主继续、提示、检查和提问，结合过程评价与终局结果，选择完整的反馈—回应轨迹。",
+      "en": "Compare self-continuation, hints, critiques and questions at the same reasoning state. Use process feedback and terminal outcomes to select a complete interaction trajectory."
+    },
+    "edu.flow": {
+      "zh": "根节点动作与一条选中轨迹",
+      "en": "Root actions and one selected trajectory"
+    },
+    "edu.paper": {
+      "zh": "阅读 EduMCTS 论文",
+      "en": "Read the EduMCTS paper"
+    },
+    "edu.demo": {
+      "zh": "查看树增强示例",
+      "en": "Explore tree augmentation"
+    },
+    "start.label": {
+      "zh": "开始使用",
+      "en": "GET STARTED"
+    },
+    "start.title": {
+      "zh": "从示例到自己的数据。",
+      "en": "From an example to your own dataset."
+    },
+    "start.description": {
+      "zh": "先运行内置示例，再接入自己的模型。网页演示与数据生成代码放在同一个仓库中。",
+      "en": "Run the bundled examples, then connect your model. The visual demo and generation pipeline live in the same repository."
+    },
+    "start.local": {
+      "zh": "本地运行",
+      "en": "Run locally"
+    },
+    "start.docs": {
+      "zh": "查看使用文档",
+      "en": "Read the docs"
+    },
+    "start.source": {
+      "zh": "下载完整仓库",
+      "en": "Download the repository"
+    },
+    "repo.title": {
+      "zh": "仓库结构",
+      "en": "Repository layout"
+    },
+    "repo.web": {
+      "zh": "项目网站与演示源码",
+      "en": "Project site and demo sources"
+    },
+    "repo.engine": {
+      "zh": "生成、导出、转换、汇总",
+      "en": "Generation, export, conversion, reports"
+    },
+    "repo.config": {
+      "zh": "可直接使用的实验配置",
+      "en": "Runnable generation configurations"
+    },
+    "repo.examples": {
+      "zh": "示例轨迹与来源记录",
+      "en": "Example trajectories and provenance"
+    },
+    "repo.docs": {
+      "zh": "使用、开发与部署文档",
+      "en": "Usage, development and deployment"
+    },
+    "repo.docker": {
+      "zh": "静态网站容器配置",
+      "en": "Static-site container setup"
+    },
+    "repo.tests": {
+      "zh": "测试、CI 与 Pages 部署",
+      "en": "Tests, CI and Pages deployment"
+    },
+    "footer.description": {
+      "zh": "通过教学交互构建推理训练数据。",
+      "en": "Build reasoning training data through teaching interactions."
+    },
+    "footer.citation": {
+      "zh": "引用论文",
+      "en": "Cite the papers"
+    },
+    "footer.examples": {
+      "zh": "示例数据",
+      "en": "Example data"
+    },
+    "footer.notices": {
+      "zh": "来源与许可",
+      "en": "Source notices"
+    },
+    "docs.title": {
+      "zh": "使用文档",
+      "en": "Documentation"
+    },
+    "docs.description": {
+      "zh": "网页增强、示例演示、数据格式，以及开发与部署。",
+      "en": "Browser generation, examples, data formats, development and deployment."
+    },
+    "docs.quickstart": {
+      "zh": "快速开始",
+      "en": "Quick start"
+    },
+    "docs.demo": {
+      "zh": "网页演示",
+      "en": "Web demo"
+    },
+    "docs.generate": {
+      "zh": "Python 批处理（可选）",
+      "en": "Python batch processing (optional)"
+    },
+    "docs.formats": {
+      "zh": "数据格式",
+      "en": "Data formats"
+    },
+    "docs.develop": {
+      "zh": "开发与测试",
+      "en": "Development"
+    },
+    "docs.deploy": {
+      "zh": "部署",
+      "en": "Deployment"
+    },
+    "docs.quickstart.text": {
+      "zh": "Python 3.10 及以上。在仓库根目录运行：",
+      "en": "Use Python 3.10 or newer. Run these commands from the repository root:"
+    },
+    "docs.demo.text": {
+      "zh": "选择内置问题，用“下一步”逐条查看直接增强或树增强的教学过程。",
+      "en": "Choose a saved example and use Next step to inspect direct or tree augmentation."
+    },
+    "docs.generate.text": {
+      "zh": "安装 API 依赖并设置模型环境变量。configs/ 中的 JSON 配置可直接传给生成命令，命令行参数优先。",
+      "en": "Install the API extra and set the model environment variables. Pass a JSON file from configs/ to the generator; command-line flags take precedence."
+    },
+    "docs.formats.text": {
+      "zh": "原生 JSON 保留对话、树结构和来源信息；Alpaca 与 ShareGPT 用于训练，Markdown 适合查看和展示案例。",
+      "en": "Native JSON retains turns, trees and provenance. Alpaca and ShareGPT are for training; Markdown is useful for readable case studies."
+    },
+    "docs.develop.text": {
+      "zh": "web/ 保存网页源码，dist/ 由构建脚本生成。修改文案、界面或示例后，运行构建与测试。",
+      "en": "Web sources live in web/; the build script generates dist/. Rebuild and test after changing copy, UI or examples."
+    },
+    "docs.deploy.text": {
+      "zh": "GitHub Pages 工作流会发布 dist/。也可以用 Docker 启动静态网站；数据生成继续通过 Python CLI 运行。",
+      "en": "The GitHub Pages workflow publishes dist/. You can also serve the static site with Docker; generation runs through the Python CLI."
+    },
+    "docs.more": {
+      "zh": "完整文档随源码包提供：docs/、README.md 与 README.zh-CN.md。",
+      "en": "The source download includes the full docs/, README.md and README.zh-CN.md."
+    },
+    "copy": {
+      "zh": "复制",
+      "en": "Copy"
+    },
+    "copied": {
+      "zh": "已复制",
+      "en": "Copied"
+    },
+    "nav.live": {
+      "zh": "在线增强",
+      "en": "Augment"
+    },
+    "brand.title": {
+      "zh": "教学数据增强",
+      "en": "Teaching Data Augmentation"
+    },
+    "mode.direct": {
+      "zh": "直接增强",
+      "en": "Direct augmentation"
+    },
+    "mode.tree": {
+      "zh": "树增强",
+      "en": "Tree augmentation"
+    },
+    "hero.live": {
+      "zh": "开始增强",
+      "en": "Start augmenting"
+    },
+    "live.eyebrow": {
+      "zh": "PEDAGOGY / 工作台",
+      "en": "PEDAGOGY / WORKSPACE"
+    },
+    "live.title": {
+      "zh": "输入问题，生成教学轨迹。",
+      "en": "Your question. A teaching trajectory."
+    },
+    "live.description": {
+      "zh": "连接自己的模型，查看真实教学交互，并导出本次生成的数据。",
+      "en": "Connect your model, follow real teaching interactions, and export the generated data."
+    },
+    "live.connection": {
+      "zh": "连接模型",
+      "en": "Connect a model"
+    },
+    "live.model": {
+      "zh": "模型名",
+      "en": "Model name"
+    },
+    "live.keyNote": {
+      "zh": "Key 仅用于当前页面请求，刷新后清除。",
+      "en": "Your key is used for this page only and cleared on refresh."
+    },
+    "live.problem": {
+      "zh": "问题",
+      "en": "Question"
+    },
+    "live.reference": {
+      "zh": "参考答案（可选）",
+      "en": "Reference answer (optional)"
+    },
+    "live.advanced": {
+      "zh": "生成与连接设置",
+      "en": "Generation & connection settings"
+    },
+    "live.rollouts": {
+      "zh": "搜索轮数",
+      "en": "Search rollouts"
+    },
+    "live.depth": {
+      "zh": "搜索深度",
+      "en": "Search depth"
+    },
+    "live.tokens": {
+      "zh": "单次响应 Token 上限",
+      "en": "Tokens per response"
+    },
+    "live.proxy": {
+      "zh": "项目代理地址（可选）",
+      "en": "Project relay URL (optional)"
+    },
+    "live.proxyNote": {
+      "zh": "接口不支持浏览器跨域访问时，使用项目方提供的代理地址。",
+      "en": "For APIs that block browser access, use the relay URL provided by the project host."
+    },
+    "live.run": {
+      "zh": "开始增强",
+      "en": "Generate"
+    },
+    "live.cancel": {
+      "zh": "停止",
+      "en": "Stop"
+    },
+    "live.output": {
+      "zh": "增强结果",
+      "en": "Augmentation results"
+    },
+    "live.dialogue": {
+      "zh": "教学交互",
+      "en": "Interaction"
+    },
+    "live.tree": {
+      "zh": "搜索树",
+      "en": "Search tree"
+    },
+    "live.data": {
+      "zh": "训练数据",
+      "en": "Training data"
+    },
+    "live.emptyTitle": {
+      "zh": "从你的问题开始。",
+      "en": "Start with your own question."
+    },
+    "live.empty": {
+      "zh": "填写模型接口与问题后，教学反馈和学生回应会在这里逐步出现。",
+      "en": "Connect a model and enter a question. Feedback and student responses will appear here as they are generated."
+    },
+    "live.treeNote": {
+      "zh": "树增强的实际搜索节点。点击节点查看对应的完整推理历史。",
+      "en": "Actual nodes from tree augmentation. Select a node to inspect its reasoning history."
+    },
+    "live.download": {
+      "zh": "下载数据",
+      "en": "Download data"
+    },
+    "live.exportNote": {
+      "zh": "JSON 包含轨迹、评分、搜索记录和模型验证结果；其他格式用于训练或阅读。",
+      "en": "JSON includes the trajectory, scores, search records and model verdict. Other formats are ready for training or reading."
+    },
+    "live.treeBudget": {
+      "zh": "树增强包含多次模型调用；轮数与深度可在设置中调整。",
+      "en": "Tree augmentation makes multiple model calls. Adjust the rollout budget and depth in settings."
+    },
+    "live.directBudget": {
+      "zh": "直接增强通常调用 4 次模型，包含初解、反馈、修订与验证。",
+      "en": "Direct augmentation normally uses four calls: first attempt, feedback, revision and verification."
+    },
+    "live.calls": {
+      "zh": "模型调用",
+      "en": "Model calls"
+    },
+    "live.usedTokens": {
+      "zh": "累计 Token",
+      "en": "Total tokens"
+    },
+    "live.state.ready": {
+      "zh": "待开始",
+      "en": "Ready"
+    },
+    "live.state.running": {
+      "zh": "生成中",
+      "en": "Generating"
+    },
+    "live.state.complete": {
+      "zh": "已完成",
+      "en": "Complete"
+    },
+    "live.state.failed": {
+      "zh": "运行失败",
+      "en": "Failed"
+    },
+    "live.state.cancelled": {
+      "zh": "已停止",
+      "en": "Stopped"
+    },
+    "live.request": {
+      "zh": "模型请求",
+      "en": "Model request"
+    },
+    "live.teacher": {
+      "zh": "教师",
+      "en": "Teacher"
+    },
+    "live.student": {
+      "zh": "学生",
+      "en": "Student"
+    },
+    "live.truncated": {
+      "zh": "响应截断",
+      "en": "Truncated"
+    },
+    "live.initial": {
+      "zh": "学生初解",
+      "en": "Initial attempt"
+    },
+    "live.score": {
+      "zh": "过程评分",
+      "en": "Progress score"
+    },
+    "live.rolloutDone": {
+      "zh": "完成搜索轮次",
+      "en": "Rollout completed"
+    },
+    "live.verifiedRollouts": {
+      "zh": "模型验证通过",
+      "en": "Model-verified rollouts"
+    },
+    "live.passed": {
+      "zh": "已生成，并通过模型验证。",
+      "en": "Generated and passed model verification."
+    },
+    "live.notPassed": {
+      "zh": "已生成，未通过模型验证。请检查结果后再用于训练。",
+      "en": "Generated, but did not pass model verification. Review before training."
+    },
+    "live.required": {
+      "zh": "请填写 API Key 和模型名。",
+      "en": "Enter an API key and a model name."
+    },
+    "live.cancelled": {
+      "zh": "已停止。已返回的交互仍可查看；未完成的运行不会标为成功。",
+      "en": "Stopped. Returned interactions remain visible; the incomplete run is not marked successful."
+    },
+    "live.failed": {
+      "zh": "模型请求失败。",
+      "en": "Model request failed."
+    },
+    "docs.browser": {
+      "zh": "网页真实增强",
+      "en": "Generate in the browser"
+    },
+    "docs.papers": {
+      "zh": "研究来源",
+      "en": "Research references"
+    },
+    "docs.browser.text": {
+      "zh": "打开在线增强，填写 OpenAI 兼容 API URL、Key、模型名与题目，选择直接增强或树增强，即可查看生成过程并下载数据。GitHub Pages 可运行这一网页客户端，无需用户安装 Python。",
+      "en": "Open the augmentation workspace, enter an OpenAI-compatible API URL, key, model and question, and choose direct or tree augmentation. Inspect the run and download its data. This browser client runs on GitHub Pages without a Python installation."
+    },
+    "docs.browser.cors": {
+      "zh": "浏览器直连需要接口支持 CORS；HTTPS 网页需要 HTTPS 接口。对于不支持跨域的 API，使用项目方部署的代理地址。Key 不进入浏览器存储、导出数据或 GitHub Actions。",
+      "en": "Direct browser requests require API CORS support; HTTPS pages require HTTPS APIs. For providers that block cross-origin access, use the project-hosted relay. Keys are not stored in browser storage, exports or GitHub Actions."
+    },
+    "docs.papers.text": {
+      "zh": "直接增强与树增强分别基于以下两项教学交互研究。",
+      "en": "Direct and tree augmentation build on the following research on pedagogical interactions."
+    }
+  }
+}

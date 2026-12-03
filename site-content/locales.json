@@ -1,0 +1,498 @@
+{
+  "ui": {
+    "intro": {
+      "en": "Choose an example and step through the teaching interaction.",
+      "zh": "选择一道示例题，逐步查看教学交互和推理结果。"
+    },
+    "paper.master": {
+      "en": "MASTER paper",
+      "zh": "MASTER 论文"
+    },
+    "paper.edu": {
+      "en": "EduMCTS paper",
+      "zh": "EduMCTS 论文"
+    },
+    "paper.read": {
+      "en": "Read the paper",
+      "zh": "查看论文"
+    },
+    "guide": {
+      "en": "Guide",
+      "zh": "使用说明"
+    },
+    "input.title": {
+      "en": "Input settings",
+      "zh": "输入设置"
+    },
+    "input.method": {
+      "en": "Method",
+      "zh": "增强方法"
+    },
+    "input.example": {
+      "en": "Example question",
+      "zh": "示例题目"
+    },
+    "input.question": {
+      "en": "Question",
+      "zh": "题目"
+    },
+    "input.builtin": {
+      "en": "Built-in example",
+      "zh": "内置示例"
+    },
+    "input.original": {
+      "en": "Original question",
+      "zh": "原始题目"
+    },
+    "method.details": {
+      "en": "About this method",
+      "zh": "方法说明"
+    },
+    "method.edu.note": {
+      "en": "Compare teaching actions with tree search.",
+      "zh": "通过树搜索比较不同教学动作。"
+    },
+    "method.master.note": {
+      "en": "Revise solutions through teaching or discussion.",
+      "zh": "通过教师引导或同伴讨论修订解答。"
+    },
+    "method.edu.description": {
+      "en": "Tree augmentation considers self-continuation, hints, critiques and Socratic questions at a student reasoning state, then selects a feedback–response trajectory.",
+      "zh": "树增强 在学生的当前推理状态下比较自主继续、提示、检查与提问，并从中选出一条完整的交互轨迹。"
+    },
+    "method.master.description": {
+      "en": "Direct augmentation constructs reasoning data through teacher-guided revision, peer debate and analogical teaching.",
+      "zh": "直接增强 通过教师引导修订、同伴讨论和类比教学构建推理数据。"
+    },
+    "result.title": {
+      "en": "Augmentation",
+      "zh": "增强过程"
+    },
+    "previous": {
+      "en": "Previous",
+      "zh": "上一步"
+    },
+    "next": {
+      "en": "Next step",
+      "zh": "下一步"
+    },
+    "reset": {
+      "en": "Reset",
+      "zh": "重置"
+    },
+    "complete": {
+      "en": "Complete",
+      "zh": "已完成"
+    },
+    "processing": {
+      "en": "Processing…",
+      "zh": "处理中…"
+    },
+    "ready": {
+      "en": "Ready",
+      "zh": "就绪"
+    },
+    "tab.dialogue": {
+      "en": "Teaching interaction",
+      "zh": "教学交互"
+    },
+    "tab.tree": {
+      "en": "Search tree",
+      "zh": "搜索树"
+    },
+    "tab.data": {
+      "en": "Training data",
+      "zh": "训练数据"
+    },
+    "step.input": {
+      "en": "Select a question",
+      "zh": "选择题目"
+    },
+    "step.draft": {
+      "en": "Student’s first attempt",
+      "zh": "学生初解"
+    },
+    "step.branches": {
+      "en": "Compare candidate actions",
+      "zh": "比较候选动作"
+    },
+    "step.teacher": {
+      "en": "Teacher feedback",
+      "zh": "教师反馈"
+    },
+    "step.student": {
+      "en": "Student response",
+      "zh": "学生回应"
+    },
+    "step.peer": {
+      "en": "Student discussion",
+      "zh": "学生讨论"
+    },
+    "step.check": {
+      "en": "Check the solution",
+      "zh": "检查解答"
+    },
+    "step.output": {
+      "en": "Training example ready",
+      "zh": "训练样本已生成"
+    },
+    "empty": {
+      "en": "Click “Next step” to see the student’s first attempt.",
+      "zh": "点击“下一步”，查看学生的初步推理。"
+    },
+    "original.response": {
+      "en": "Original response",
+      "zh": "原始响应"
+    },
+    "previous.context": {
+      "en": "Previous step",
+      "zh": "上一条内容"
+    },
+    "student": {
+      "en": "Student",
+      "zh": "学生"
+    },
+    "teacher": {
+      "en": "Teacher",
+      "zh": "教师"
+    },
+    "student.first": {
+      "en": "Student · first attempt",
+      "zh": "学生 · 初解"
+    },
+    "student.revised": {
+      "en": "Student · revised solution",
+      "zh": "学生 · 修订解答"
+    },
+    "student.final": {
+      "en": "Student · final solution",
+      "zh": "学生 · 综合解答"
+    },
+    "action.self": {
+      "en": "Self-continuation",
+      "zh": "自主继续"
+    },
+    "action.hint": {
+      "en": "Hint",
+      "zh": "提示"
+    },
+    "action.critique": {
+      "en": "Critique",
+      "zh": "检查"
+    },
+    "action.socratic": {
+      "en": "Socratic question",
+      "zh": "提问"
+    },
+    "action.guidance": {
+      "en": "Teacher guidance",
+      "zh": "教师引导"
+    },
+    "branches.note": {
+      "en": "Four candidate actions are explored from the same student state. Click an action to inspect its resulting node.",
+      "zh": "从同一个学生状态出发，分别尝试以下四类动作。点击动作可查看对应节点。"
+    },
+    "branches.selected": {
+      "en": "Selected",
+      "zh": "选中"
+    },
+    "branches.visits": {
+      "en": "Visits",
+      "zh": "访问次数"
+    },
+    "branches.score": {
+      "en": "Progress score",
+      "zh": "过程评分"
+    },
+    "branches.view": {
+      "en": "View the search tree",
+      "zh": "查看搜索树"
+    },
+    "check.title": {
+      "en": "Solution checked",
+      "zh": "解答检查"
+    },
+    "check.answer": {
+      "en": "Answer",
+      "zh": "答案"
+    },
+    "check.description": {
+      "en": "The reasoning now leads to a complete solution.",
+      "zh": "将前面的推理连起来，得到完整解答。"
+    },
+    "check.rollouts": {
+      "en": "successful rollouts in this search",
+      "zh": "本次搜索中的成功 rollout"
+    },
+    "output.title": {
+      "en": "Training example ready",
+      "zh": "训练样本已生成"
+    },
+    "output.description": {
+      "en": "The question, student reasoning and teaching feedback have been organized into a training example.",
+      "zh": "题目、学生推理和教学反馈已整理成一条训练样本。"
+    },
+    "output.view": {
+      "en": "View training data",
+      "zh": "查看训练数据"
+    },
+    "output.turns": {
+      "en": "turns",
+      "zh": "轮交互"
+    },
+    "output.feedback": {
+      "en": "teacher interventions",
+      "zh": "次教师干预"
+    },
+    "progress.turns": {
+      "en": "Turns",
+      "zh": "已展示交互"
+    },
+    "progress.feedback": {
+      "en": "Teacher interventions",
+      "zh": "教师干预"
+    },
+    "tree.wait": {
+      "en": "Advance to the candidate-action step to view the search tree.",
+      "zh": "进入候选动作步骤后，可在这里查看搜索树。"
+    },
+    "tree.fit": {
+      "en": "Fit",
+      "zh": "适应窗口"
+    },
+    "tree.selected": {
+      "en": "Selected path",
+      "zh": "选中路径"
+    },
+    "tree.initial": {
+      "en": "Initial reasoning",
+      "zh": "学生初解"
+    },
+    "tree.statistics": {
+      "en": "Root action statistics",
+      "zh": "根节点动作统计"
+    },
+    "tree.action": {
+      "en": "Action",
+      "zh": "动作"
+    },
+    "tree.visits": {
+      "en": "Visits",
+      "zh": "访问次数"
+    },
+    "tree.score": {
+      "en": "Progress",
+      "zh": "过程评分"
+    },
+    "tree.q": {
+      "en": "Mean return Q",
+      "zh": "平均收益 Q"
+    },
+    "tree.node": {
+      "en": "Node",
+      "zh": "节点"
+    },
+    "tree.close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "data.wait": {
+      "en": "Complete the steps to view and export the training example.",
+      "zh": "完成增强步骤后，可在这里查看和导出训练样本。"
+    },
+    "data.download": {
+      "en": "Download",
+      "zh": "下载"
+    },
+    "data.export": {
+      "en": "Export trajectory",
+      "zh": "导出轨迹"
+    },
+    "tools.title": {
+      "en": "Toolkit & export",
+      "zh": "工具包与导出"
+    },
+    "tools.description": {
+      "en": "Export all examples, or import native trajectory JSON files.",
+      "zh": "可导出全部示例，也可导入原生轨迹 JSON 文件。"
+    },
+    "tools.format": {
+      "en": "Format",
+      "zh": "格式"
+    },
+    "tools.export": {
+      "en": "Export all examples",
+      "zh": "导出全部示例"
+    },
+    "tools.import": {
+      "en": "Import JSON",
+      "zh": "导入 JSON"
+    },
+    "tools.cli": {
+      "en": "Generate new trajectories with the Python toolkit:",
+      "zh": "使用 Python 工具包生成新轨迹："
+    },
+    "tools.copy": {
+      "en": "Copy",
+      "zh": "复制"
+    },
+    "source.title": {
+      "en": "Data source",
+      "zh": "数据来源"
+    },
+    "source.note": {
+      "en": "This demo uses saved trajectories. Chinese text summarizes the original English responses; exports retain the original text.",
+      "zh": "本页使用已有轨迹演示增强过程。中文说明对应英文原始响应，导出时保留原文。"
+    },
+    "footer.data": {
+      "en": "Example data",
+      "zh": "示例数据"
+    },
+    "toast.download": {
+      "en": "Download ready.",
+      "zh": "已生成下载文件。"
+    },
+    "toast.copied": {
+      "en": "Copied.",
+      "zh": "已复制。"
+    },
+    "toast.selected": {
+      "en": "Text selected. Use your browser to copy.",
+      "zh": "文本已选中，可使用浏览器复制。"
+    },
+    "toast.import": {
+      "en": "Examples imported.",
+      "zh": "已导入示例。"
+    },
+    "toast.invalid": {
+      "en": "The file must contain native MASTER or EduMCTS trajectories.",
+      "zh": "请导入原生格式的 MASTER 或 EduMCTS 轨迹。"
+    },
+    "brand.title": {
+      "zh": "教学数据增强",
+      "en": "Teaching Data Augmentation"
+    },
+    "mode.direct": {
+      "zh": "直接增强",
+      "en": "Direct augmentation"
+    },
+    "mode.tree": {
+      "zh": "树增强",
+      "en": "Tree augmentation"
+    }
+  },
+  "cases": {
+    "edu-671eaef0db5f": {
+      "title": "模 3 的可逆矩阵",
+      "topic": "代数与证明",
+      "problem": "模 $3$ 的剩余类构成的域上，可逆 $2\\times2$ 矩阵组成的乘法群有多少个元素？其中行列式为 $1$ 的子群有多少个元素？",
+      "editorial": "得到 48 和 24 之后，教学仍在继续：用一个提示连接行列式映射，再通过检查与追问，让学生补齐满射条件。",
+      "turns": [
+        "可逆矩阵的行列式必须非零。使用一般线性群的计数公式：$$|GL(2,3)|=(3^2-1)(3^2-3)=8\\times6=48.$$ 因而乘法群有 48 个元素。",
+        "第一问已经得到正确结果。考虑行列式映射如何把 $GL(2,\\mathbb Z/3\\mathbb Z)$ 与乘法群 $(\\mathbb Z/3\\mathbb Z)^\\times$ 联系起来，并思考这个映射的核。",
+        "行列式映射是群同态，行列式为 1 的矩阵构成其核。如果像的大小为 2，则核的大小为 $48/2=24$。因此得到两问的数值：48 与 24。",
+        "这个推导使用了一个尚未验证的条件：行列式映射必须满射。请分别为非零剩余类 $1$ 和 $2$ 找到对应的可逆矩阵，才能确认像的大小确实为 2。",
+        "取对角矩阵 $\\operatorname{diag}(1,1)$ 与 $\\operatorname{diag}(1,2)$，其行列式分别为 1 与 2，覆盖全部非零剩余类，因此行列式映射是满射。",
+        "这两个对角矩阵确实属于 $GL(2,\\mathbb Z/3\\mathbb Z)$ 吗？它们的行列式为什么足以覆盖模 3 的所有非零剩余类？",
+        "两个矩阵的行列式均非零，所以均可逆；行列式分别为 1 和 2，恰好覆盖目标群。因此满射条件成立。最终答案：乘法群有 48 个元素，行列式为 1 的子群有 24 个元素。"
+      ],
+      "title_en": "Invertible matrices mod 3"
+    },
+    "edu-b32709aeece6": {
+      "title": "荨麻的生长数量",
+      "topic": "递推建模",
+      "problem": "一排荨麻中，每过一小时，每两株相邻荨麻之间都会新长出两株。要使三小时后共有 $190$ 株，最初应种多少株？",
+      "editorial": "一个启发式问题将注意力转向相邻间隙；连续两个方向提示，再推动学生从局部变化走向递推模型。",
+      "turns": [
+        "设最初有 $n$ 株，则有 $n-1$ 个相邻间隙。每个间隙长出两株，因此新增数量与 $2(n-1)$ 有关。",
+        "第一小时后总共有多少株？进入第二小时时，相邻间隙的数量还会与最初相同吗？",
+        "第一小时后共有 $n+2(n-1)=3n-2$ 株。于是第二小时开始时，间隙数已经变为 $(3n-2)-1=3n-3$。",
+        "不要只看总株数，也观察间隙结构：在两株之间插入两株后，原来的一个间隙变成了几个间隙？",
+        "一个间隙被分成三个间隙，因此间隙数每小时变为原来的三倍。第一小时后的间隙数为 $3(n-1)$。",
+        "既然第 $k$ 小时后的间隙数是 $3^k(n-1)$，第 $k+1$ 小时将新增多少株？试着将三小时内的新增数量累加起来。",
+        "第 $k$ 小时新增 $2\\cdot3^{k-1}(n-1)$ 株。三小时后的总量为：$$n+2(n-1)(1+3+9)=n+26(n-1).$$ 令其等于 190，继续求解。",
+        "由 $n+26(n-1)=190$ 得 $27n-26=190$，所以 $27n=216$，最终得到 $n=8$。最初应种 8 株。"
+      ],
+      "title_en": "Growing nettle bushes"
+    },
+    "edu-94f6b2b2cbae": {
+      "title": "五个整数的总和",
+      "topic": "数论与约束",
+      "problem": "五个正整数 $a,b,c,d,e$ 中任取四个求和，所有不同的和值构成集合 $\\{44,45,46,47\\}$。求五个整数的总和。",
+      "editorial": "提示帮助学生建立整体计数恒等式，检查动作则提醒它利用整数条件，从候选值中锁定可行解。",
+      "turns": [
+        "五个数中每次省去一个数，共产生五个四数和；题目却只有四个不同和值。因此，其中一个和值必定重复出现。",
+        "把五个四数和全部加起来。它们与五个数的总和 $T$ 有什么关系？",
+        "每个数被计算四次，所以五个四数和之和为 $4T$。设重复的和值为 $x$，则：$$4T=44+45+46+47+x=182+x,$$ 其中 $x\\in\\{44,45,46,47\\}$。",
+        "$T$ 必须是整数，所以 $182+x$ 必须能被 4 整除。请逐一检查候选值，确认哪一个满足这个必要条件。",
+        "四个候选总量依次为 226、227、228、229，只有 228 能被 4 整除。因此 $x=46$，$4T=228$，得到总和 $T=57$。"
+      ],
+      "title_en": "The sum of five integers"
+    },
+    "edu-1839e874caf6": {
+      "title": "得了 13 分，做了几道题？",
+      "topic": "整数方程",
+      "problem": "一份作业共有 $20$ 道题。答对一题得 $8$ 分，答错一题扣 $5$ 分，未作答得 $0$ 分。某学生共得 $13$ 分，他作答了多少道题？",
+      "editorial": "先用问题引导学生寻找非负整数解，再提示它检查其他候选，形成满足题目数量约束的完整论证。",
+      "turns": [
+        "设答对、答错、未作答的题数分别为 $x,y,z$。有：$$x+y+z=20,\\qquad 8x-5y=13.$$ 需要求的是 $x+y$。",
+        "能否从 $8x-5y=13$ 出发，找出满足条件的非负整数 $x,y$？",
+        "将方程写为 $8x=5y+13$，依次检验一些整数。当 $y=7$ 时，右侧为 48，因此得到一个可行整数解 $x=6,y=7$。",
+        "是否还存在其他使 $x$ 为整数的 $y$？同时检查 $z=20-x-y$ 是否仍然非负。",
+        "由同余关系得到 $y\\equiv7\\pmod8$。$y=7$ 时，$x=6$；下一个候选 $y=15$ 时，$x=11$，两者之和已超过 20。因此只有 $x=6,y=7$ 可行，共作答 $13$ 道题。"
+      ],
+      "title_en": "A 13-point assignment"
+    },
+    "edu-a0647483a834": {
+      "title": "已知第三项，求第一项和第六项",
+      "topic": "数列与逆运算",
+      "problem": "数列按“先加 $3$，再乘 $2$”的规则递推。已知第三项为 $2014$，求第一项与第六项。",
+      "editorial": "两个简短提示分别指向逆运算，帮助学生逐项回到起点，再完成向前计算。",
+      "turns": [
+        "递推式为 $a_{n+1}=2(a_n+3)$。已知 $a_3=2014$，可以先由 $2(a_2+3)=2014$ 逆推第二项，再求第一项。",
+        "先解 $2(a_2+3)=2014$，再用同样的逆推方法求 $a_1$。",
+        "两边除以 2，得到 $a_2+3=1007$，于是 $a_2=1004$。接下来利用 $a_2=2(a_1+3)$。",
+        "现在用相同方法求解 $2(a_1+3)=1004$。",
+        "得到 $a_1+3=502$，所以 $a_1=499$。随后由第三项开始，按原递推规则向前计算。",
+        "依次得到 $a_4=4034$、$a_5=8074$、$a_6=16154$。最终答案：第一项为 499，第六项为 16154。"
+      ],
+      "title_en": "Find the first and sixth terms"
+    },
+    "master-3f76735192ae": {
+      "title": "荨麻的生长数量",
+      "topic": "递推建模",
+      "editorial": "学生 A 建立递推关系，学生 B 检查并继续计算，最后由综合响应将推导与验证整理成完整解答。",
+      "turns": [
+        "学生 A 从相邻间隙入手，建立 $B(t+1)=3B(t)-2$，并逐步推到三小时后的表达式 $B(3)=27n-26$。初稿在最后的条件处尚未完成。",
+        "学生 B 检查前面的递推，继续代入三小时后 190 株的条件：$27n-26=190$，从而得到 $n=8$，并逐步检查结果。",
+        "综合两人的思路：每小时按 $B(t+1)=3B(t)-2$ 递推。代入 $n=8$，得到 $8\\to22\\to64\\to190$，正好满足题目。最终答案为 8 株。"
+      ],
+      "problem": "一排荨麻中，每过一小时，每两株相邻荨麻之间都会新长出两株。要使三小时后共有 $190$ 株，最初应种多少株？",
+      "title_en": "Growing nettle bushes"
+    },
+    "master-83109954eed6": {
+      "title": "已知第三项，求第一项和第六项",
+      "topic": "数列与逆运算",
+      "editorial": "教师将关注点从结果转向推理组织，学生用逆运算重写求解过程，让早期项的来源更加直接。",
+      "turns": [
+        "学生按 $a_{n+1}=2(a_n+3)$ 建立表达式，算出第一项为 499、第六项为 16154。",
+        "结果正确。除了向前列式，也可以从已知的第三项使用逆运算：先除以 2，再减去 3。将逆推过程明确写出，可以让前两项的求法更直接。",
+        "学生重新组织解答：$a_2=2014/2-3=1004$，$a_1=1004/2-3=499$；再向前得到 $a_4=4034,a_5=8074,a_6=16154$。"
+      ],
+      "problem": "数列按“先加 $3$，再乘 $2$”的规则递推。已知第三项为 $2014$，求第一项与第六项。",
+      "title_en": "Find the first and sixth terms"
+    },
+    "master-66b85732a837": {
+      "title": "存钱罐里有多少钱？",
+      "topic": "比例与方程",
+      "problem": "Anička 的存钱罐里有 $290$ 枚硬币，面值分别为 1 克朗与 2 克朗。取出两克朗硬币的四分之一，其总金额恰好等于一克朗硬币的三分之一。她一共存了多少钱？",
+      "editorial": "保留正确解答，再通过教师讨论重新梳理数量与金额之间的关系，引导学生采用单参数比例表达。",
+      "turns": [
+        "设一克朗与两克朗硬币分别有 $x,y$ 枚。由数量与金额关系，得到 $x+y=290$、$y/2=x/3$，解得 $x=174,y=116$，总金额为 406 克朗。",
+        "解答与结果均正确。进一步明确“硬币数量”与“金额”的区别，并解释为什么四分之一的两克朗硬币价值为 $y/2$、三分之一的一克朗硬币价值为 $x/3$。",
+        "学生改用比例表达：由 $3y=2x$ 设 $x=3k,y=2k$。因 $5k=290$ 得 $k=58$，总金额为 $3k+2\\cdot2k=7k=406$ 克朗。"
+      ],
+      "title_en": "Coins in the piggy bank"
+    }
+  }
+}

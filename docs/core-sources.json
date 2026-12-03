@@ -1,0 +1,22 @@
+[
+  {
+    "source": "mcts.py",
+    "sha256": "0c7ead3a5d8af518d4915972e22cc3ccb5445d262eba8556f068ed776d4aeb4b",
+    "adaptation": "Relative imports; config credentials removed and provider/model defaults unset."
+  },
+  {
+    "source": "llm_client.py",
+    "sha256": "5f07241fe7c4b762db8cdb81a151b57d3aa4362ac86bff1b47c29804f10dbf28",
+    "adaptation": "Relative imports; config credentials removed and provider/model defaults unset."
+  },
+  {
+    "source": "harvester.py",
+    "sha256": "a31ea8aa7c15faffe32310b9eb0e8e482d54bef21dbd71e6f789dff9b201e797",
+    "adaptation": "Relative imports; config credentials removed and provider/model defaults unset."
+  },
+  {
+    "source": "config.py",
+    "sha256": "e1795ddd73816f875e4ed1a13fd4fe422a2c030dd8bd16f6f5a67e69a26cf17d",
+    "adaptation": "Relative imports; config credentials removed and provider/model defaults unset."
+  }
+]

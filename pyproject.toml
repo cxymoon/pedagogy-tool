@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pedagogy-tool"
+version = "0.5.0"
+description = "A visual research toolkit for pedagogical reasoning data: MASTER and EduMCTS"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["openai>=1.30,<3"]
+
+[project.scripts]
+pedagogy = "pedagogy_tool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pedagogy_tool*"]

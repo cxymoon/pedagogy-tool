@@ -1,0 +1,3 @@
+[
+  {"problem":"A sequence obeys b_(n+1) = 3(b_n + 2). Its third term is 105. Find its first term.","reference":"b_2 = 33 and b_1 = 9."}
+]

@@ -1,0 +1,31 @@
+# Changelog
+
+## 0.5.0 — Unreleased
+
+- Present a unified Teaching Data Augmentation product with direct/tree modes.
+- Add browser-native API generation, actual UCT events, tree inspection and training exports.
+- Compile shared prompts from the Python implementation.
+- Add cancellation, strict evaluator parsing and credential-free provenance.
+- Supply an optional stateless relay for APIs without browser CORS.
+- Link research references to both public paper webpages.
+
+## 0.4.0
+
+- Add a bilingual project homepage, method diagrams and web documentation.
+- Keep the step-by-step demo as a separate application entry point.
+- Separate web sources from generated static output.
+- Add generation configs, Make targets, Docker packaging, CI and contributor templates.
+- Generate a source download from the actual repository.
+
+## 0.3.0
+
+- Simplify the workbench and switch to manual Next-step progression.
+- Add paper links and a local EduMCTS manuscript.
+
+## 0.2.0
+
+- Add bilingual teaching walkthroughs and controlled trajectory presentation.
+
+## 0.1.0
+
+- Bundle archived examples and provide the Python data workflow.

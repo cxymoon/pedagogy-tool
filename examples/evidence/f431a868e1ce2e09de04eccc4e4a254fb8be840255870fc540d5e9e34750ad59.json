@@ -1,0 +1,5 @@
+{
+  "signature": "7a32b84c04f1a346f23ecb10fcc4b6643a485c7b12bb85381fbf9f09c6eae3c4",
+  "result": "Starting with an initial number of bushes $ n $, we observe that each hour, two new bushes grow between every pair of adjacent bushes. With $ B(t) $ bushes at hour $ t $, there are $ B(t) - 1 $ gaps between them, and thus $ 2(B(t) - 1) $ new bushes are added. This gives the recurrence relation $ B(t+1) = B(t) + 2(B(t) - 1) = 3B(t) - 2 $. Applying this step by step: if $ B(0) = n $, then $ B(1) = 3n - 2 $, $ B(2) = 3(3n - 2) - 2 = 9n - 8 $, and $ B(3) = 3(9n - 8) - 2 = 27n - 26 $. We are given that after three hours, the total number of bushes is 190, so we solve $ 27n - 26 = 190 $. Adding 26 to both sides yields $ 27n = 216 $, and dividing by 27 gives $ n = 8 $. Verifying: starting with 8 bushes, after the first hour, $ 3 \\times 8 - 2 = 22 $; after the second hour, $ 3 \\times 22 - 2 = 64 $; after the third hour, $ 3 \\times 64 - 2 = 190 $, which matches exactly. Therefore, the initial number of bushes needed is 8. Answer: 8.",
+  "state": {}
+}

@@ -1,0 +1,20 @@
+{
+  "version": "0.5.0",
+  "browser": "Chromium 145",
+  "api": "intercepted chat-completion fixtures; no paid requests",
+  "checks": [
+    "browser direct generation",
+    "eight-rollout UCT search",
+    "all four actions and visit conservation",
+    "initial-correct early termination",
+    "invalid evaluator fails closed",
+    "401 error redaction",
+    "cancellation aborts fetch",
+    "proxy transport",
+    "native/Alpaca/ShareGPT/Markdown exports",
+    "no credentials in storage or exports",
+    "bilingual responsive interface"
+  ],
+  "errors": [],
+  "failed_requests": []
+}
