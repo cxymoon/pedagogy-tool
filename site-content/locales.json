@@ -1,8 +1,8 @@
 {
   "ui": {
     "intro": {
-      "en": "Choose an example and step through the teaching interaction.",
-      "zh": "选择一道示例题，逐步查看教学交互和推理结果。"
+      "zh": "跟随真实案例，逐步查看反馈如何进入学生的推理。",
+      "en": "Follow real examples and see how feedback enters the student’s reasoning."
     },
     "paper.master": {
       "en": "MASTER paper",
@@ -379,6 +379,198 @@
     "mode.tree": {
       "zh": "树增强",
       "en": "Tree augmentation"
+    },
+    "show.title": {
+      "zh": "看见教学如何改变推理。",
+      "en": "See teaching move reasoning forward."
+    },
+    "show.intro": {
+      "zh": "跟随一条真实轨迹，查看教师的介入与学生的下一步。",
+      "en": "Follow an archived trajectory through teaching feedback and the student’s next step."
+    },
+    "show.case": {
+      "zh": "选择教学案例",
+      "en": "Teaching example"
+    },
+    "show.problem": {
+      "zh": "题目",
+      "en": "Question"
+    },
+    "show.initial": {
+      "zh": "学生初解",
+      "en": "First attempt"
+    },
+    "show.compare": {
+      "zh": "比较教学动作",
+      "en": "Compare teaching actions"
+    },
+    "show.round": {
+      "zh": "教学轮次",
+      "en": "Teaching round"
+    },
+    "show.teacher": {
+      "zh": "教师介入",
+      "en": "Teaching intervention"
+    },
+    "show.response": {
+      "zh": "学生回应",
+      "en": "Student response"
+    },
+    "show.before": {
+      "zh": "介入前",
+      "en": "Before the intervention"
+    },
+    "show.gap": {
+      "zh": "此刻需要推进什么",
+      "en": "What needs to move forward"
+    },
+    "show.changed": {
+      "zh": "这一轮推进了什么",
+      "en": "What this exchange advances"
+    },
+    "show.nextResponse": {
+      "zh": "下一步，查看学生如何回应。",
+      "en": "Next, see how the student responds."
+    },
+    "show.waitResponse": {
+      "zh": "学生的下一步",
+      "en": "The student’s next step"
+    },
+    "show.path": {
+      "zh": "选中的教学路径",
+      "en": "Selected teaching path"
+    },
+    "show.pathNote": {
+      "zh": "随交互展开，当前节点高亮。",
+      "en": "The current node follows the interaction."
+    },
+    "show.fullTree": {
+      "zh": "展开完整搜索",
+      "en": "Explore the full search"
+    },
+    "show.current": {
+      "zh": "当前",
+      "en": "Current"
+    },
+    "show.notYet": {
+      "zh": "待展开",
+      "en": "Next"
+    },
+    "show.done": {
+      "zh": "已完成",
+      "en": "Complete"
+    },
+    "show.feedback": {
+      "zh": "教学反馈",
+      "en": "Teaching feedback"
+    },
+    "show.scores": {
+      "zh": "归档过程评分",
+      "en": "Recorded progress score"
+    },
+    "show.visits": {
+      "zh": "归档访问",
+      "en": "Recorded visits"
+    },
+    "show.compareNote": {
+      "zh": "从同一个学生状态出发，查看不同动作带来的实际后续推理。",
+      "en": "Inspect the realized continuations of different actions from the same student state."
+    },
+    "show.inspectBranch": {
+      "zh": "查看这一分支",
+      "en": "Inspect this branch"
+    },
+    "show.selected": {
+      "zh": "选中路径",
+      "en": "Selected path"
+    },
+    "show.original": {
+      "zh": "展开原始响应",
+      "en": "Expand original responses"
+    },
+    "show.branchTitle": {
+      "zh": "这一动作之后，发生了什么",
+      "en": "What happens after this action"
+    },
+    "show.archive": {
+      "zh": "归档轨迹",
+      "en": "Archived trajectory"
+    },
+    "show.start": {
+      "zh": "开始查看",
+      "en": "Explore the interaction"
+    },
+    "show.phase.initial": {
+      "zh": "初解",
+      "en": "First attempt"
+    },
+    "show.phase.actions": {
+      "zh": "动作比较",
+      "en": "Compare actions"
+    },
+    "show.phase.complete": {
+      "zh": "完成",
+      "en": "Complete"
+    },
+    "show.phase.output": {
+      "zh": "导出",
+      "en": "Export"
+    },
+    "show.progress": {
+      "zh": "交互进度",
+      "en": "Interaction progress"
+    },
+    "show.summary": {
+      "zh": "一条可训练的教学轨迹",
+      "en": "A teaching trajectory ready for export"
+    },
+    "show.final": {
+      "zh": "最终结论",
+      "en": "Final result"
+    },
+    "show.completeCopy": {
+      "zh": "教师反馈与学生回应保留在同一条轨迹中，可直接查看或导出。",
+      "en": "Teaching feedback and student responses stay together in one inspectable, exportable trajectory."
+    },
+    "show.nodes": {
+      "zh": "搜索节点",
+      "en": "Search nodes"
+    },
+    "show.rollouts": {
+      "zh": "搜索轮次",
+      "en": "Search rollouts"
+    },
+    "show.ready": {
+      "zh": "学生已给出初解，选择下一步查看教学介入。",
+      "en": "The first attempt is ready. Continue to the teaching intervention."
+    },
+    "show.peer": {
+      "zh": "同伴回应",
+      "en": "Peer response"
+    },
+    "show.action.self": {
+      "zh": "不添加教师反馈，直接继续推理。",
+      "en": "Continue reasoning without teacher feedback."
+    },
+    "show.action.hint": {
+      "zh": "提供一个方向，不替学生完成推导。",
+      "en": "Offer a direction without replacing the student’s derivation."
+    },
+    "show.action.critique": {
+      "zh": "检查当前推理中的条件、缺口或风险。",
+      "en": "Inspect a condition, gap or risk in the current reasoning."
+    },
+    "show.action.socratic": {
+      "zh": "用一个针对性问题引出下一步。",
+      "en": "Use one targeted question to elicit the next step."
+    },
+    "show.rawEnglish": {
+      "zh": "原始英文",
+      "en": "Original English"
+    },
+    "show.back": {
+      "zh": "返回教学交互",
+      "en": "Back to the interaction"
     }
   },
   "cases": {

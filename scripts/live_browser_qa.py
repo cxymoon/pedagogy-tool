@@ -110,7 +110,7 @@ def main():
                     assert c.js("document.documentElement.scrollWidth<=innerWidth")
             assert not c.errors,c.errors
             assert not c.failed,c.failed
-            report={'version':'0.5.0','browser':'Chromium 145','api':'intercepted chat-completion fixtures; no paid requests','checks':['browser direct generation','eight-rollout UCT search','all four actions and visit conservation','initial-correct early termination','invalid evaluator fails closed','401 error redaction','cancellation aborts fetch','proxy transport','native/Alpaca/ShareGPT/Markdown exports','no credentials in storage or exports','bilingual responsive interface'],'errors':c.errors,'failed_requests':c.failed}
+            report={'version':c.js('window.PEDAGOGY_SITE.version'),'browser':'Chromium 145','api':'intercepted chat-completion fixtures; no paid requests','checks':['browser direct generation','eight-rollout UCT search','all four actions and visit conservation','initial-correct early termination','invalid evaluator fails closed','401 error redaction','cancellation aborts fetch','proxy transport','native/Alpaca/ShareGPT/Markdown exports','no credentials in storage or exports','bilingual responsive interface'],'errors':c.errors,'failed_requests':c.failed}
             (ROOT/'docs/live-browser-qa.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
         finally:
             process.terminate()

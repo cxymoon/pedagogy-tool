@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.5.0 — Unreleased
+## 0.6.0 — Unreleased
+
+- Make teaching/student exchanges the primary example view, alongside a persistent selected-path map.
+- Feature the archived proof-completion case with hint, critique and Socratic exchanges.
+- Add stage navigation, before/after annotations and realized branch continuations.
+- Keep original responses, search statistics and training exports intact.
+
+## 0.5.0
 
 - Present a unified Teaching Data Augmentation product with direct/tree modes.
 - Add browser-native API generation, actual UCT events, tree inspection and training exports.

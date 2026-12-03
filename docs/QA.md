@@ -1,10 +1,10 @@
 # Validation report
 
-Validated on 2026-12-03 using Python 3.11 and Chromium 145, for version 0.5.0.
+Validated on 2026-12-03 using Python 3.11 and Chromium 145, for version 0.6.0.
 
 ## Data, configuration and build
 
-All 16 unittest checks pass. They cover:
+All 18 unittest checks pass. They cover:
 
 - Archived evidence hashes, exact original turn text and saved tree consistency.
 - SFT round trips, preserved assistant targets and student-only exports.
@@ -16,6 +16,7 @@ All 16 unittest checks pass. They cover:
 - Resolving local links across homepage, demo and web docs.
 - A source download containing the runnable repository, without virtual environments, generated output or private environment files.
 - Bundled paper PDF, bilingual method diagrams and build metadata.
+- Every showcased teaching round aligns with the saved teacher/student pair and exact selected-node history.
 - Relay origin/authentication checks, private-address rejection, pinned target resolution and local upstream HTTP forwarding/error redaction.
 
 Evidence verification covers 8 records, 97 nodes and 24 source/projection files. Selected actions map to saved nodes, exported trajectories descend from selected nodes, and replayed backups reproduce saved visits and Q values. The example replay/export/summary pipeline also completes locally.
@@ -26,7 +27,9 @@ Evidence verification covers 8 records, 97 nodes and 24 source/projection files.
 
 - Homepage, method-specific demo links, shared navigation and web documentation work in both languages.
 - Switching a method or question selects the corresponding examples.
-- Next step advances one stage; previous and reset work; there is no automatic playback.
+- The first student attempt is visible on load. Next step advances one stage; previous, reset and stage-rail navigation work, with no automatic playback.
+- Teacher feedback and the resulting student response share a view. The miniature path map highlights the current teaching node.
+- Action comparison displays actual successor turns. The featured proof-gap exchange displays the archived +2 score, alongside the concrete student construction.
 - Changing an input cancels a pending step. Language switches preserve progress.
 - Every one of the 8 examples completes in both languages.
 - Four root-action comparisons, tree nodes, the node inspector and zoom controls work.
@@ -34,7 +37,7 @@ Evidence verification covers 8 records, 97 nodes and 24 source/projection files.
 - The research documentation links to MASTER on arXiv and the verified EduMCTS ICLR 2027 OpenReview submission (number 21005, forum `lwoSRI7U8V`). The manuscript PDF remains bundled.
 - There were no browser exceptions, failed resource requests or document-wide horizontal overflow in the checked layouts.
 
-Screenshots in `docs/assets/` include `home.png`, `home-en.png`, `home-mobile.png`, `home-tablet.png`, `docs.png`, `desktop.png`, `interaction.png`, `branches.png`, `search.png`, `output.png`, `english.png`, `mobile.png`, `mobile-interaction.png` and `tablet.png`. The homepage preview is captured from the actual demo's action comparison.
+Screenshots in `docs/assets/` include `home.png`, `home-en.png`, `home-mobile.png`, `home-tablet.png`, `docs.png`, `desktop.png`, `interaction.png`, `branches.png`, `search.png`, `output.png`, `english.png`, `mobile.png`, `mobile-interaction.png` and `tablet.png`. The homepage preview is captured from the actual proof-repair exchange, with teacher/student cards and the synchronized path map.
 
 A temporary static HTTP server was separately checked: every built HTML, JavaScript, image, font, PDF and source-archive response matched its built file byte for byte. Browser interaction QA uses direct files; HTTP checks bypass this environment's loopback proxy. The artifact has no server-dependent demo behavior.
 
@@ -55,8 +58,14 @@ The optional browser script uses a standard-library CDP client and cleans up its
 
 The relay tests use a local HTTP upstream to check forwarding and sanitized upstream errors. Other checks confirm CORS origin rejection, authentication, static serving and public/private target validation. Public HTTPS forwarding is implemented with pinned address/TLS validation but was not tested against a billable provider.
 
+## Teaching-first presentation
+
+The featured tree example is the archived invertible-matrix case. Its second teaching round critiques the unverified surjectivity premise and is followed by the student's concrete diagonal-matrix construction. Its displayed score is read from the saved `root/hint/critique` transition. No new responses, judgments or search statistics were synthesized for the presentation.
+
+`site-content/showcase.json` supplies bilingual editorial headings, bottleneck descriptions and mathematical takeaways for the five existing tree cases. The builder checks round counts, and a test checks exact saved-node/turn alignment. Original English records and all training exports remain unchanged. Full original responses and the complete tree remain inspectable.
+
 ## Validation scope
 
 Docker and Compose configuration are supplied, but the image was not built or run: this account cannot access the local Docker daemon socket. The GitHub workflows were prepared locally and have not been executed on GitHub.
 
-No billable model calls, model training, remote publication or GitHub push were performed. Live generators were checked with test doubles; these software checks do not measure model-dependent generation quality.
+Generation validation used no billable model calls or model training. The repository and Pages website were subsequently published through GitHub Actions. Live generators were checked with test doubles; these software checks do not measure model-dependent generation quality.

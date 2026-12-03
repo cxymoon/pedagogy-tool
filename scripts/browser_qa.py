@@ -117,36 +117,48 @@ def main():
                 c.js("document.querySelector('#next-step').click()")
                 c.wait("!document.querySelector('#next-step').classList.contains('processing')")
                 assert c.js("document.querySelector('#step-count').textContent")!=prior
-            next_step()
-            assert '学生' in c.js("document.querySelector('#scene').textContent")
-            assert c.js("document.querySelectorAll('#scene .interaction').length")==1
-            c.js("new Promise(resolve=>setTimeout(resolve,500))")
-            assert c.js("document.querySelector('#step-count').textContent").startswith('1 /'), 'The demo must not autoplay'
+            # The first attempt is visible on load; progress never starts with an empty tree.
+            assert c.js("document.querySelectorAll('#scene .interaction.student').length")==1
+            assert c.js("document.querySelector('#path-panel').hidden")==False
             next_step()
             assert c.js("document.querySelectorAll('.branch-card').length")==4
+            c.js("new Promise(resolve=>setTimeout(resolve,450))")
+            assert c.js("document.querySelector('#step-count').textContent").startswith('1 /'), 'The demo must not autoplay'
+            prior=c.js("document.querySelector('.branch-preview').textContent")
+            c.js("document.querySelector('[data-branch=critique]').click()")
+            assert c.js("document.querySelector('.branch-preview').textContent")!=prior
+            assert not c.js("document.querySelector('#view-dialogue').hidden")
+            assert c.js("document.querySelectorAll('.branch-preview .interaction').length")==2
             c.screenshot('docs/assets/branches.png')
-            clip=c.js("(()=>{const r=document.querySelector('.result-panel').getBoundingClientRect();return{x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:Math.min(r.height,600),scale:1};})()")
+            next_step()
+            assert c.js("document.querySelectorAll('#scene .interaction.teacher').length")==1
+            assert c.js("document.querySelector('.student-await')!==null")
+            next_step()
+            assert c.js("document.querySelectorAll('#scene .interaction.teacher').length")==1
+            assert c.js("document.querySelectorAll('#scene .interaction.student').length")==1
+            assert c.js("document.querySelector('.advance-note')!==null")
+            c.screenshot('docs/assets/interaction.png')
+            # The second exchange shows a concrete proof repair and the archived score.
+            next_step();next_step()
+            assert '满射' in c.js("document.querySelector('#scene').textContent")
+            assert c.js("document.querySelector('.advance-note .score-pill').textContent")=='+2'
+            assert c.js("document.querySelector('#story-progress').getAttribute('aria-valuenow')")=='56'
+            c.screenshot('docs/assets/teaching-proof.png')
             for language in ['zh','en']:
                 c.js(f"document.querySelector('[data-language={language}]').click()")
+                clip=c.js("(()=>{const r=document.querySelector('.result-panel').getBoundingClientRect();return{x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:Math.min(r.height,720),scale:1};})()")
                 preview=base64.b64decode(c.send('Page.captureScreenshot',{'format':'png','captureBeyondViewport':True,'clip':clip})['data'])
                 for directory in ['web','dist']:
                     (ROOT/f'{directory}/assets/images/demo-preview-{language}.png').write_bytes(preview)
                     if language=='zh':(ROOT/f'{directory}/assets/images/demo-preview.png').write_bytes(preview)
-            c.js("document.querySelector('[data-language=zh]').click()")
-            next_step()
-            assert '第一小时' in c.js("document.querySelector('#scene').textContent")
-            c.screenshot('docs/assets/interaction.png')
             before=c.js("document.querySelector('#step-count').textContent")
-            c.js("document.querySelector('[data-language=en]').click()")
+            assert 'surjectivity' in c.js("document.querySelector('#scene').textContent")
             assert c.js("document.querySelector('#step-count').textContent")==before
-            assert 'If 2 new bushes grow' in c.js("document.querySelector('#scene').textContent")
             c.screenshot('docs/assets/english.png')
-            c.js("document.querySelector('[data-language=zh]').click();document.querySelector('#previous-step').click()")
-            assert c.js("document.querySelectorAll('.branch-card').length")==4
-            # Branch inspection and zooming expose the original persisted tree.
-            c.js("document.querySelector('[data-branch=hint]').click()")
+            c.js("document.querySelector('[data-language=zh]').click();document.querySelector('[data-mini-branch=hint]').dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelector('#open-full-tree').click()")
             assert c.js("document.querySelector('#view-tree').hidden")==False
             assert c.js("document.querySelectorAll('.graph-node').length")>4
+            c.js("document.querySelector('#tree-canvas [data-node]').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
             assert c.js("document.querySelector('#node-inspector').hidden")==False
             c.js("document.querySelector('#zoom-fit').click()")
             c.screenshot('docs/assets/search.png')
@@ -183,7 +195,7 @@ def main():
             assert selected['turns'][1]['content'] in sample['output']
             c.screenshot('docs/assets/output.png')
             # Export tools are folded away, but retain all data formats and native imports.
-            c.js("document.querySelector('.tool-details').open=true;document.querySelector('#format').value='sharegpt';document.querySelector('#export-all').click()")
+            c.js("document.querySelector('.demo-settings').open=true;document.querySelector('#format').value='sharegpt';document.querySelector('#export-all').click()")
             assert len(json.loads(c.js("window.__blob.text()")))==8
             doc=c.send('DOM.getDocument');node=c.send('DOM.querySelector',{'nodeId':doc['root']['nodeId'],'selector':'#import-file'})['nodeId']
             c.send('DOM.setFileInputFiles',{'nodeId':node,'files':[str(ROOT/'examples/curated.json')]})
@@ -244,7 +256,7 @@ def main():
                     assert c.js("document.documentElement.scrollWidth <= innerWidth"),'Docs responsive overflow'
             assert not c.errors,c.errors
             assert not c.failed,c.failed
-            report={'browser':'Chromium 145','transport':args.url.split(':',1)[0],'version':'0.5.0','viewports':['1440×1000','768×1000','390×844'],'languages':['zh-CN','en'],'checks':['bilingual project homepage','method-specific demo navigation','web documentation','source download link','responsive site and docs','compact two-column workbench','question selector','Next step advances one stage','no automatic playback','previous and reset','input changes cancel pending steps','language switch preserves progress','all eight examples complete in both languages','four-action comparison','search tree node inspection and zoom','training preview and original-text export','bulk export and JSON import','research references in documentation','responsive layout','offline assets','no browser errors or failed requests'],'errors':c.errors,'failed_requests':c.failed}
+            report={'browser':'Chromium 145','transport':args.url.split(':',1)[0],'version':'0.6.0','viewports':['1440×1000','768×1000','390×844'],'languages':['zh-CN','en'],'checks':['bilingual project homepage','method-specific demo navigation','web documentation','source download link','responsive site and docs','teaching-first studio with a persistent path map','question selector','Next step advances one stage','no automatic playback','previous and reset','input changes cancel pending steps','language switch preserves progress','all eight examples complete in both languages','four-action comparison with actual teacher/student continuations', 'paired feedback and response', 'proof-gap repair with archived process score', 'stage rail and synchronized path','search tree node inspection and zoom','training preview and original-text export','bulk export and JSON import','research references in documentation','responsive layout','offline assets','no browser errors or failed requests'],'errors':c.errors,'failed_requests':c.failed}
             (ROOT/'docs/browser-qa.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
         finally:
             if server:

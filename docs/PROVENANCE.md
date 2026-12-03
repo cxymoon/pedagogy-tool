@@ -51,3 +51,7 @@ The page links MASTER to `https://arxiv.org/abs/2506.02689`. `dist/assets/papers
 ## Browser workspace (v0.5)
 
 The public interface presents direct and tree augmentation under one Teaching Data Augmentation workflow. Archived method ids and exact original responses are preserved. New browser runs use `browser-pedagogy/v1`, with API-returned messages, actual search events, model-verification basis and non-retained status for rejected completions. Browser workspace QA uses separate fixtures and is not added to the archived gallery. The EduMCTS webpage was identified from the official OpenReview search response: submission 21005, forum `lwoSRI7U8V`, exact title and venue `ICLR.cc/2027/Conference/Submission`.
+
+## Teaching-first studio (v0.6)
+
+`site-content/showcase.json` contains editorial presentation annotations for the existing five tree cases, not additional generated training responses. The studio derives teaching pairs, selected node ids and displayed progress scores from the original archived records. The default case is `edu-671eaef0db5f`, whose second exchange addresses the determinant map's surjectivity. Stage progress is walkthrough progress; miniature-map highlights do not simulate new rollouts or alter saved visit counts. Native records and exported training text are preserved.

@@ -2,6 +2,7 @@
 """Build the project site, offline demo, diagrams and a clean source download."""
 from __future__ import annotations
 from html import escape
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -64,11 +65,16 @@ def main():
     records=read(ROOT/'examples/curated.json')
     for record in records:validate(record)
     locales=json.loads((ROOT/'site-content/locales.json').read_text())
+    locales['showcase']=json.loads((ROOT/'site-content/showcase.json').read_text())
     landing=json.loads((ROOT/'site-content/landing.json').read_text())
     if os.environ.get('PEDAGOGY_RELAY_URL'):landing['relayUrl']=os.environ['PEDAGOGY_RELAY_URL']
     for record in records:
         presentation=locales['cases'].get(record['id'])
         if not presentation or len(presentation['turns'])!=len(record['turns']):raise ValueError('Missing Chinese walkthrough: '+record['id'])
+        showcase=locales['showcase']['cases'].get(record['id'])
+        if showcase:
+            teacher_turns=[t for t in record['turns'] if t['role'].startswith('teacher_')]
+            if len(showcase['rounds'])!=len(teacher_turns):raise ValueError('Showcase round count differs from archived interventions: '+record['id'])
     demo_html=(ROOT/'web/demo.html').read_text();demo_js=(ROOT/'web/assets/app.js').read_text()
     keys=set(re.findall(r'data-i18n="([^"]+)"',demo_html))
     keys.update(k for k in re.findall(r"\bt\('([^']+)'\)",demo_js) if not k.endswith('.'))
@@ -100,6 +106,14 @@ def main():
             for method,id_prefix in [('master','master-3f767'),('edumcts','edu-b327')]:
                 record=next(r for r in records if r['id'].startswith(id_prefix))
                 (images/f'{method}-flow-{language}.svg').write_text(flow_svg(record,language,method))
+        # Content-version scripts/styles so a returning visitor cannot mix the
+        # new studio HTML with a cached older app or translation bundle.
+        for page in stage.glob('*.html'):
+            def version_asset(match):
+                attribute,path=match.group(1),match.group(2)
+                token=hashlib.sha256((stage/path).read_bytes()).hexdigest()[:12]
+                return f'{attribute}="{path}?v={token}"'
+            page.write_text(re.sub(r'(src|href)="(assets/[^"?]+\.(?:js|css))"',version_asset,page.read_text()))
         download=assets/'downloads';download.mkdir(exist_ok=True);source_archive(download/'pedagogy-tool-source.zip')
         # Publish only a complete, validated build. Keep the old output until this point.
         destination=ROOT/'dist';backup=build_root/'previous-dist'

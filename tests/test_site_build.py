@@ -40,4 +40,28 @@ class SiteBuildTests(unittest.TestCase):
         for method in ['master','edumcts']:
             for language in ['zh','en']:
                 self.assertIn('<svg',(ROOT/f'dist/assets/images/{method}-flow-{language}.svg').read_text())
-        self.assertEqual(json.loads((ROOT/'site-content/landing.json').read_text())['version'],'0.5.0')
+        self.assertEqual(json.loads((ROOT/'site-content/landing.json').read_text())['version'],'0.6.0')
+
+    def test_showcase_pairs_match_saved_teaching_path(self):
+        records=json.loads((ROOT/'examples/curated.json').read_text())
+        cases=json.loads((ROOT/'site-content/showcase.json').read_text())['cases']
+        for record in records:
+            if record['id'] not in cases:continue
+            annotations=cases[record['id']]['rounds']
+            teachers=[i for i,t in enumerate(record['turns']) if t['role'].startswith('teacher_')]
+            self.assertEqual(len(teachers),len(annotations))
+            nodes={n['node_id']:n for n in record['tree']};path='root'
+            for i,annotation in zip(teachers,annotations):
+                self.assertEqual(record['turns'][i+1]['role'],'student')
+                path+='/'+record['turns'][i]['role'].removeprefix('teacher_')
+                node=nodes[path]
+                self.assertEqual([t['content'] for t in node['history']], [t['content'] for t in record['turns'][:i+2]])
+                self.assertIn(node['transition_eval']['progress'],[-2,-1,0,1,2])
+                self.assertTrue(annotation['title']['zh'] and annotation['title']['en'])
+
+    def test_browser_scripts_and_styles_have_cache_versions(self):
+        for page in (ROOT/'dist').glob('*.html'):
+            parser=LocalLinks();parser.feed(page.read_text())
+            for link in parser.links:
+                if link and urlsplit(link).path.endswith(('.js','.css')):
+                    self.assertIn('v=',urlsplit(link).query,(page.name,link))

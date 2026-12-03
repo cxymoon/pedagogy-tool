@@ -1,0 +1,284 @@
+{
+  "cases": {
+    "edu-671eaef0db5f": {
+      "headline": {
+        "zh": "得到答案之后，还能把证明补完整。",
+        "en": "Go beyond the answer. Complete the proof."
+      },
+      "initial": {
+        "zh": "学生算出了 48，第二问与证明条件仍待推进。",
+        "en": "The student finds 48. The second part and its proof conditions remain open."
+      },
+      "takeaway": {
+        "zh": "提示找到关系，检查揭示前提，追问完成验证。",
+        "en": "A hint connects ideas, critique exposes a premise, and a question completes verification."
+      },
+      "rounds": [
+        {
+          "title": {
+            "zh": "把两问连起来",
+            "en": "Connect the two parts"
+          },
+          "gap": {
+            "zh": "第一问已有结果；下一步需要找到通往第二问的关系。",
+            "en": "The first result is available. What connects it to the second part?"
+          },
+          "outcome": {
+            "zh": "学生借助行列式同态，将核的阶与群的阶联系起来。",
+            "en": "The student connects the kernel size to the group order through the determinant homomorphism."
+          },
+          "equation": "|SL(2,3)|=48/2=24"
+        },
+        {
+          "title": {
+            "zh": "指出尚未验证的条件",
+            "en": "Expose an unchecked assumption"
+          },
+          "gap": {
+            "zh": "得到 24 的推导，依赖行列式映射的满射性。",
+            "en": "The calculation of 24 relies on surjectivity of the determinant map."
+          },
+          "outcome": {
+            "zh": "学生不再只引用定理，而是给出行列式为 1、2 的具体矩阵。",
+            "en": "The student supplies concrete matrices with determinants 1 and 2, rather than only citing the theorem."
+          },
+          "equation": "\\det\\operatorname{diag}(1,1)=1,\\quad \\det\\operatorname{diag}(1,2)=2"
+        },
+        {
+          "title": {
+            "zh": "让证明形成闭环",
+            "en": "Close the proof"
+          },
+          "gap": {
+            "zh": "构造出矩阵，还需要确认它们属于定义域并覆盖目标群。",
+            "en": "The examples must belong to the domain and cover the target group."
+          },
+          "outcome": {
+            "zh": "学生确认两个矩阵均可逆，并说明 1、2 覆盖所有非零剩余类。",
+            "en": "The student checks invertibility and explains why 1 and 2 cover all nonzero residues."
+          },
+          "equation": "\\operatorname{im}(\\det)=\\{1,2\\}"
+        }
+      ],
+      "category": {
+        "zh": "证明补全",
+        "en": "Proof completion"
+      }
+    },
+    "edu-b32709aeece6": {
+      "headline": {
+        "zh": "问对一个问题，换一个建模视角。",
+        "en": "One targeted question. A better model."
+      },
+      "initial": {
+        "zh": "学生识别了初始间隙，但还没建立动态增长规律。",
+        "en": "The student identifies the initial gaps but has not modeled their growth."
+      },
+      "takeaway": {
+        "zh": "不直接报出 8，而是让学生建立增长模型并自己求解。",
+        "en": "The student builds the growth model and derives 8, rather than receiving it from the tutor."
+      },
+      "rounds": [
+        {
+          "title": {
+            "zh": "先更新推理状态",
+            "en": "Update the reasoning state"
+          },
+          "gap": {
+            "zh": "第二小时的间隙数，不能沿用最初的 n−1。",
+            "en": "The second hour cannot reuse the initial number of gaps."
+          },
+          "outcome": {
+            "zh": "学生计算第一小时的总量，并意识到间隙数量已经改变。",
+            "en": "The student computes the first-hour total and updates the gap count."
+          },
+          "equation": "n+2(n-1)=3n-2"
+        },
+        {
+          "title": {
+            "zh": "从株数转向间隙",
+            "en": "Shift from plants to gaps"
+          },
+          "gap": {
+            "zh": "只追踪总株数较繁琐，可以观察一个间隙如何变化。",
+            "en": "Tracking total plants is cumbersome. Examine what happens to a single gap."
+          },
+          "outcome": {
+            "zh": "学生发现一个间隙变成三个，从而得到间隙数的倍增规律。",
+            "en": "The student sees that one gap becomes three and derives the growth rule."
+          },
+          "equation": "G_k=3^k(n-1)"
+        },
+        {
+          "title": {
+            "zh": "把局部规律累加起来",
+            "en": "Accumulate the local rule"
+          },
+          "gap": {
+            "zh": "已经有每小时的间隙数，接下来需要累计新增株数。",
+            "en": "The gap count is known. Now accumulate the new plants."
+          },
+          "outcome": {
+            "zh": "学生将三次新增量写成几何和，随后完成求解。",
+            "en": "The student expresses the additions as a geometric sum, then solves."
+          },
+          "equation": "n+2(n-1)(1+3+9)=190"
+        }
+      ],
+      "category": {
+        "zh": "动态建模",
+        "en": "Dynamic modeling"
+      }
+    },
+    "edu-94f6b2b2cbae": {
+      "headline": {
+        "zh": "从重复和值，走向可检验的方程。",
+        "en": "Turn repeated sums into a testable equation."
+      },
+      "initial": {
+        "zh": "学生发现五次求和只有四种结果，需要把重复项纳入计算。",
+        "en": "Five sums produce only four distinct values. The repetition must enter the calculation."
+      },
+      "takeaway": {
+        "zh": "教师引导建立关系，再用必要条件收紧候选。",
+        "en": "Teaching builds the relation, then a necessary condition narrows the candidates."
+      },
+      "rounds": [
+        {
+          "title": {
+            "zh": "把所有和值放在一起",
+            "en": "Combine all five sums"
+          },
+          "gap": {
+            "zh": "还缺少把五个四数和与总和联系起来的等式。",
+            "en": "An equation must connect the four-number sums to the total."
+          },
+          "outcome": {
+            "zh": "学生数清每个数被计入四次，建立含重复项的方程。",
+            "en": "The student counts four occurrences per number and includes the repeated sum."
+          },
+          "equation": "4T=182+x"
+        },
+        {
+          "title": {
+            "zh": "用整数条件筛选",
+            "en": "Apply the integer constraint"
+          },
+          "gap": {
+            "zh": "方程有四个候选值，必须检查哪一个能得到整数总和。",
+            "en": "Four candidates remain. Which yields an integer total?"
+          },
+          "outcome": {
+            "zh": "学生逐一检查整除性，筛出 228 并得到总和。",
+            "en": "The student checks divisibility and selects 228 to obtain the total."
+          },
+          "equation": "4T=228,\\quad T=57"
+        }
+      ],
+      "category": {
+        "zh": "结构推导",
+        "en": "Structural reasoning"
+      }
+    },
+    "edu-1839e874caf6": {
+      "headline": {
+        "zh": "找到一个解，还要确认只有这个解。",
+        "en": "Find a solution. Then establish uniqueness."
+      },
+      "initial": {
+        "zh": "学生已列方程，还需要求出可行的非负整数解。",
+        "en": "The equations are set up. Feasible nonnegative integer solutions remain to be found."
+      },
+      "takeaway": {
+        "zh": "从“找到答案”推进到“说明为什么没有其他答案”。",
+        "en": "Progress from finding an answer to explaining why alternatives are excluded."
+      },
+      "rounds": [
+        {
+          "title": {
+            "zh": "从方程走向整数解",
+            "en": "Move from equations to integers"
+          },
+          "gap": {
+            "zh": "未知量是题目数量，不能停留在一般实数解。",
+            "en": "These variables count problems, so real-valued solutions are insufficient."
+          },
+          "outcome": {
+            "zh": "学生找到答对 6 题、答错 7 题这一可行解。",
+            "en": "The student finds six correct and seven incorrect answers."
+          },
+          "equation": "8\\times6-5\\times7=13"
+        },
+        {
+          "title": {
+            "zh": "检查是否遗漏其他可能",
+            "en": "Check for other possibilities"
+          },
+          "gap": {
+            "zh": "一个可行解尚不能保证作答数量唯一。",
+            "en": "One feasible solution does not establish a unique attempt count."
+          },
+          "outcome": {
+            "zh": "学生用同余条件和总题数上限排除下一个候选。",
+            "en": "The student uses a congruence and the problem-count bound to exclude the next candidate."
+          },
+          "equation": "y\\equiv7\\pmod8,\\quad x+y\\le20"
+        }
+      ],
+      "category": {
+        "zh": "唯一性检验",
+        "en": "Uniqueness"
+      }
+    },
+    "edu-a0647483a834": {
+      "headline": {
+        "zh": "把一个逆推思路，落实成完整解答。",
+        "en": "Carry a backward strategy through to a solution."
+      },
+      "initial": {
+        "zh": "学生识别了逆推方向，还需要逐项完成计算。",
+        "en": "The student identifies backward reasoning but has not completed the calculations."
+      },
+      "takeaway": {
+        "zh": "局部提示保持学生的解题主导权，并把后续计算留给学生。",
+        "en": "Local hints keep the student in control of the reasoning and subsequent calculation."
+      },
+      "rounds": [
+        {
+          "title": {
+            "zh": "先逆推一步",
+            "en": "Reverse one step"
+          },
+          "gap": {
+            "zh": "先由第三项恢复第二项，不同时处理所有未知量。",
+            "en": "Recover the second term from the third before tackling every unknown."
+          },
+          "outcome": {
+            "zh": "学生先除以 2 再减 3，得到第二项。",
+            "en": "The student divides by 2, then subtracts 3 to recover the second term."
+          },
+          "equation": "a_2=2014/2-3=1004"
+        },
+        {
+          "title": {
+            "zh": "复用已建立的方法",
+            "en": "Reuse the established method"
+          },
+          "gap": {
+            "zh": "逆推方法已经明确，可以继续恢复第一项。",
+            "en": "The inverse operation is established and can recover the first term."
+          },
+          "outcome": {
+            "zh": "学生用相同操作得到第一项，再按原规则向前推算。",
+            "en": "The student repeats the inverse operation, then applies the original rule forward."
+          },
+          "equation": "a_1=1004/2-3=499"
+        }
+      ],
+      "category": {
+        "zh": "分步逆推",
+        "en": "Backward reasoning"
+      }
+    }
+  }
+}

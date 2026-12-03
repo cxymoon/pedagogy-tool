@@ -8,8 +8,8 @@
     language=['zh','en'].includes(value)?value:'zh';document.documentElement.lang=language==='zh'?'zh-CN':'en';
     document.querySelectorAll('[data-site-i18n]').forEach(el=>el.innerHTML=text(el.dataset.siteI18n));
     document.querySelectorAll('[data-site-language]').forEach(b=>{const active=b.dataset.siteLanguage===language;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
-    document.querySelectorAll('[data-site-preview]').forEach(img=>img.src='assets/images/demo-preview-'+language+'.png');
-    document.querySelectorAll('[data-site-image]').forEach(img=>img.src='assets/images/'+img.dataset.siteImage+'-'+language+'.svg');
+    document.querySelectorAll('[data-site-preview]').forEach(img=>img.src='assets/images/demo-preview-'+language+'.png?v='+data.version);
+    document.querySelectorAll('[data-site-image]').forEach(img=>img.src='assets/images/'+img.dataset.siteImage+'-'+language+'.svg?v='+data.version);
     document.querySelectorAll('a[href]').forEach(a=>{
       const raw=a.getAttribute('href');if(!raw||raw.startsWith('http')||raw.startsWith('#'))return;
       const [target,hash]=raw.split('#'),[path,query]=target.split('?');if(!path.endsWith('.html'))return;
