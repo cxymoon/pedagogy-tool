@@ -40,7 +40,7 @@ class SiteBuildTests(unittest.TestCase):
         for method in ['master','edumcts']:
             for language in ['zh','en']:
                 self.assertIn('<svg',(ROOT/f'dist/assets/images/{method}-flow-{language}.svg').read_text())
-        self.assertEqual(json.loads((ROOT/'site-content/landing.json').read_text())['version'],'0.7.0')
+        self.assertEqual(json.loads((ROOT/'site-content/landing.json').read_text())['version'],'0.7.1')
 
     def test_showcase_pairs_match_saved_teaching_path(self):
         records=json.loads((ROOT/'examples/curated.json').read_text())

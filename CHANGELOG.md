@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 — 2026-12-03
+
+- Rewrite the bilingual homepage around classroom learning and adaptive teaching, drawing on MASTER and EduMCTS.
+- Give direct and tree modes distinct stories, with clearer example and workspace invitations.
+- Update supporting descriptions and README introductions to match.
+
 ## 0.7.0 — 2026-12-03
 
 - Add six retained questions with archived teaching/self-only rollout counts and reviewed references.

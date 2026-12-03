@@ -2,7 +2,7 @@
 
 # Pedagogy
 
-**Teaching Data Augmentation — from a question to an inspectable training trajectory.**
+**Better reasoning begins with teaching.**
 
 [Online workspace](https://cxymoon.github.io/pedagogy-tool/live.html) · [Try the examples](https://cxymoon.github.io/pedagogy-tool/demo.html) · [Documentation](docs/index.md) · [Research](docs/research.md) · [中文](README.zh-CN.md)
 
@@ -10,7 +10,7 @@
 
 ![Project homepage](docs/assets/home-en.png)
 
-Generate reasoning data through teacher–student interactions in one bilingual workspace. Bring your own model API, enter a question, follow the actual responses, and download the result.
+A well-timed hint can reveal a missed condition. A question can move a stalled solution forward. Pedagogy brings classroom learning into data generation, creating examples of how reasoning develops through feedback and revision. Explore a worked example, or bring your model and a question to create your own training data.
 
 | | Direct augmentation | Tree augmentation |
 |---|---|---|

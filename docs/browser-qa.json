@@ -1,7 +1,7 @@
 {
   "browser": "Chromium 145",
   "transport": "file",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "viewports": [
     "1440\u00d71000",
     "768\u00d71000",

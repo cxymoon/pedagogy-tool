@@ -1,8 +1,8 @@
 {
   "ui": {
     "intro": {
-      "zh": "跟随真实案例，逐步查看反馈如何进入学生的推理。",
-      "en": "Follow real examples and see how feedback enters the student’s reasoning."
+      "zh": "跟随教师与学生一起解题，看看一次提示、一段讨论，怎样让思路逐渐清晰。",
+      "en": "Follow teachers and students through a problem, and see how guidance and discussion bring the reasoning into focus."
     },
     "paper.master": {
       "en": "MASTER paper",

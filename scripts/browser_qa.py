@@ -218,13 +218,13 @@ def main():
             home_url=urljoin(args.url,'index.html');docs_url=urljoin(args.url,'docs.html')
             c.send('Emulation.setDeviceMetricsOverride',{'width':1440,'height':1000,'deviceScaleFactor':1,'mobile':False})
             c.send('Page.navigate',{'url':home_url})
-            c.wait("document.querySelector('.site-hero h1')?.textContent.includes('教学交互')")
+            c.wait("!!window.PEDAGOGY_SITE && document.documentElement.lang==='zh-CN' && document.querySelector('.site-hero h1')?.innerHTML===window.PEDAGOGY_SITE?.ui['hero.title'].zh")
             assert c.js("document.querySelectorAll('.method-block').length")==2
             assert c.js("document.querySelector('[href*=\"pedagogy-tool-source.zip\"]') !== null")
             assert c.js("document.documentElement.scrollWidth <= innerWidth")
             c.screenshot('docs/assets/home.png')
             c.js("document.querySelector('[data-site-language=en]').click()")
-            assert 'Reasoning data' in c.js("document.querySelector('.site-hero h1').textContent")
+            assert c.js("document.querySelector('.site-hero h1').innerHTML===window.PEDAGOGY_SITE?.ui['hero.title'].en")
             c.screenshot('docs/assets/home-en.png')
             # Method-specific entry points select the requested method and keep language.
             c.js("document.querySelector('[href^=\"demo.html?mode=direct\"]').click()")
@@ -243,7 +243,7 @@ def main():
             for width,height,name,mobile in [(390,844,'home-mobile',True),(768,1000,'home-tablet',False)]:
                 c.send('Emulation.setDeviceMetricsOverride',{'width':width,'height':height,'deviceScaleFactor':1,'mobile':mobile})
                 c.send('Page.navigate',{'url':home_url})
-                c.wait("document.querySelector('.site-hero h1')?.textContent.includes('Reasoning data')")
+                c.wait("!!window.PEDAGOGY_SITE && document.documentElement.lang==='en' && document.querySelector('.site-hero h1')?.innerHTML===window.PEDAGOGY_SITE?.ui['hero.title'].en")
                 for language in ['zh','en']:
                     c.js(f"document.querySelector('[data-site-language={language}]').click()")
                     assert c.js("document.documentElement.scrollWidth <= innerWidth"),name+' '+language+' overflow'

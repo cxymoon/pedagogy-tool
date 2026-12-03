@@ -1,6 +1,6 @@
 {
   "brand": "Pedagogy",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "ui": {
     "nav.methods": {
       "zh": "方法",
@@ -23,132 +23,132 @@
       "en": "PEDAGOGY · TEACHING DATA AUGMENTATION"
     },
     "hero.title": {
-      "zh": "把教学交互<br>变成推理数据。",
-      "en": "Reasoning data<br>from teaching interactions."
+      "zh": "让模型在教学中<br>学会更好地推理。",
+      "en": "Better reasoning<br>begins with teaching."
     },
     "hero.description": {
-      "zh": "用教学交互构建推理训练数据。直接修订解答，或通过树搜索比较教学动作；从问题输入到轨迹导出，在一个工作台完成。",
-      "en": "Build reasoning data through teaching. Revise a solution directly or search over teaching actions, from question input to training-data export in one workspace."
+      "zh": "一次恰当的提示，能让学生发现遗漏的条件；一个关键的追问，能让推理继续向前。Pedagogy 把课堂中的尝试、反馈与修正带入数据构建，为模型积累更丰富的解题经历。",
+      "en": "A well-timed hint can reveal a missed condition. A question can move a stalled solution forward. Pedagogy brings classroom learning into data generation, creating examples of how reasoning develops through feedback and revision."
     },
     "hero.demo": {
-      "zh": "打开演示",
-      "en": "Try the demo"
+      "zh": "看看教学过程",
+      "en": "See teaching in action"
     },
     "hero.start": {
       "zh": "快速开始",
       "en": "Quick start"
     },
     "hero.note": {
-      "zh": "自带模型 API · 无需安装 · 中英文工作台",
-      "en": "Bring your model API · No installation · Bilingual workspace"
+      "zh": "接入自己的模型，即可在线体验。",
+      "en": "Connect your model and try it in your browser."
     },
     "preview.title": {
-      "zh": "教学数据增强 / 树增强",
-      "en": "Teaching data augmentation / Tree mode"
+      "zh": "教师介入后，思路如何改变？",
+      "en": "What changes when a teacher steps in?"
     },
     "preview.caption": {
-      "zh": "选一道题，逐步查看反馈与学生回应。",
-      "en": "Choose a question. Inspect feedback and student responses, one step at a time."
+      "zh": "跟随一个真实案例，看看教师怎样帮助学生补全证明。",
+      "en": "Follow a real example as a teacher helps a student complete a proof."
     },
     "feature.generate": {
-      "zh": "生成",
-      "en": "Generate"
+      "zh": "展开教学对话",
+      "en": "Start a teaching dialogue"
     },
     "feature.generate.desc": {
-      "zh": "教学交互与搜索轨迹",
-      "en": "Teaching dialogues and search traces"
+      "zh": "让一道题经历尝试、反馈与修正。",
+      "en": "Build an example around an attempt, feedback and revision."
     },
     "feature.inspect": {
-      "zh": "查看",
-      "en": "Inspect"
+      "zh": "看见思路转变",
+      "en": "Follow the reasoning"
     },
     "feature.inspect.desc": {
-      "zh": "反馈、回应与选中路径",
-      "en": "Feedback, responses and selected paths"
+      "zh": "观察教师怎样引导、学生怎样回应。",
+      "en": "See what the teacher notices and how the student responds."
     },
     "feature.export": {
-      "zh": "转换与导出",
-      "en": "Convert & export"
+      "zh": "积累训练素材",
+      "en": "Keep the learning experience"
     },
     "feature.export.desc": {
-      "zh": "JSON / Alpaca / ShareGPT / Markdown",
-      "en": "JSON / Alpaca / ShareGPT / Markdown"
+      "zh": "将完整教学过程导出为常用训练格式。",
+      "en": "Export the dialogue in formats ready for training."
     },
     "feature.summary": {
-      "zh": "结果汇总",
-      "en": "Summarize"
+      "zh": "回看教学过程",
+      "en": "Review what happened"
     },
     "feature.summary.desc": {
-      "zh": "样本、教学动作与搜索结果",
-      "en": "Records, teaching actions and outcomes"
+      "zh": "汇总生成的样本、教学动作与搜索结果。",
+      "en": "Review generated examples, teaching actions and search results."
     },
     "methods.label": {
-      "zh": "同一个方案，两种增强方式",
-      "en": "ONE WORKFLOW. TWO AUGMENTATION MODES."
+      "zh": "从模拟课堂，到探索教学策略",
+      "en": "FROM CLASSROOM INTERACTION TO SEARCHING HOW TO TEACH"
     },
     "methods.title": {
-      "zh": "让教师参与推理过程。",
-      "en": "Bring teaching into the reasoning process."
+      "zh": "在思考的关键处，<br>给出恰当的引导。",
+      "en": "Help where the<br>reasoning needs it."
     },
     "methods.description": {
-      "zh": "从学生初解出发，记录反馈如何进入后续推理。",
-      "en": "Start from a student's first attempt and follow how feedback enters the next reasoning step."
+      "zh": "学生的错误、疑问和修正，都可以成为有价值的学习材料。我们让模型扮演教师与学生，既记录他们如何共同解题，也探索怎样的引导更能推动下一步思考。",
+      "en": "Mistakes, questions and revisions all offer something to learn from. We bring teachers and students into the same problem-solving process, then explore which interventions help the reasoning move forward."
     },
     "master.category": {
-      "zh": "直接增强",
-      "en": "Direct augmentation"
+      "zh": "直接增强 · 模拟课堂互动",
+      "en": "DIRECT AUGMENTATION · CLASSROOM INTERACTION"
     },
     "master.description": {
-      "zh": "用教师引导修订、同伴讨论和类比教学组织交互，将不同角色的思路整理为推理监督。",
-      "en": "Construct interactions through teacher-guided revision, peer debate and analogical teaching, then organize the dialogue into reasoning supervision."
+      "zh": "让模型扮演课堂中的教师与学生：先尝试解题，再通过纠错、讨论或类比完善思路。这些互动被整理成训练样本，让模型学习发现问题、解释思路和修正错误的过程。",
+      "en": "Let models take the roles of teachers and students. An initial attempt leads to correction, discussion or an analogous problem. The resulting dialogues become training examples of how to explain an idea, recognize a mistake and work toward a better solution."
     },
     "master.flow": {
-      "zh": "同伴讨论案例",
-      "en": "A peer-debate example"
+      "zh": "看看同伴讨论如何展开",
+      "en": "A problem worked through in peer discussion"
     },
     "master.paper": {
       "zh": "阅读 MASTER 论文",
       "en": "Read the MASTER paper"
     },
     "master.demo": {
-      "zh": "查看直接增强示例",
-      "en": "Explore direct augmentation"
+      "zh": "看看课堂里的互动",
+      "en": "Explore a teaching example"
     },
     "edu.category": {
-      "zh": "树增强",
-      "en": "Tree augmentation"
+      "zh": "树增强 · 探索教学策略",
+      "en": "TREE AUGMENTATION · SEARCHING TEACHING STRATEGIES"
     },
     "edu.description": {
-      "zh": "在同一推理状态下比较自主继续、提示、检查和提问，结合过程评价与终局结果，选择完整的反馈—回应轨迹。",
-      "en": "Compare self-continuation, hints, critiques and questions at the same reasoning state. Use process feedback and terminal outcomes to select a complete interaction trajectory."
+      "zh": "学生推理到关键一步时，怎样的引导更有效？让树搜索在自主尝试、提示、检查和追问之间探索，比较学生随后的推理与解答，把更有价值的教学过程选作训练数据。",
+      "en": "What kind of guidance helps at a particular step? Tree search explores independent reasoning, hints, critiques and targeted questions. It follows the student’s responses and evaluates progress and final answers to select valuable teaching experiences for training."
     },
     "edu.flow": {
-      "zh": "根节点动作与一条选中轨迹",
-      "en": "Root actions and one selected trajectory"
+      "zh": "不同的教学选择，通向不同的后续推理",
+      "en": "Different teaching choices lead to different reasoning paths"
     },
     "edu.paper": {
       "zh": "阅读 EduMCTS 论文",
       "en": "Read the EduMCTS paper"
     },
     "edu.demo": {
-      "zh": "查看树增强示例",
-      "en": "Explore tree augmentation"
+      "zh": "看看搜索怎样选择教法",
+      "en": "Explore teaching through search"
     },
     "start.label": {
-      "zh": "开始使用",
-      "en": "GET STARTED"
+      "zh": "亲自试一试",
+      "en": "TRY IT YOURSELF"
     },
     "start.title": {
-      "zh": "从示例到自己的数据。",
-      "en": "From an example to your own dataset."
+      "zh": "带上你的问题，<br>看看教学如何发生。",
+      "en": "Bring a question.<br>See teaching in action."
     },
     "start.description": {
-      "zh": "先运行内置示例，再接入自己的模型。网页演示与数据生成代码放在同一个仓库中。",
-      "en": "Run the bundled examples, then connect your model. The visual demo and generation pipeline live in the same repository."
+      "zh": "先跟随案例，看教师如何帮助学生理清思路；也可以接入自己的模型，生成并导出教学数据。需要批量构建数据时，仓库中的 Python 工具可以继续完成这项工作。",
+      "en": "Start with a worked example, or connect your model and bring a question of your own. Generate a teaching dialogue, follow the reasoning and export the result. The Python toolkit supports the same work in batches."
     },
     "start.local": {
-      "zh": "本地运行",
-      "en": "Run locally"
+      "zh": "批量生成与本地使用",
+      "en": "Batch generation and local use"
     },
     "start.docs": {
       "zh": "查看使用文档",
@@ -191,8 +191,8 @@
       "en": "Tests, CI and Pages deployment"
     },
     "footer.description": {
-      "zh": "通过教学交互构建推理训练数据。",
-      "en": "Build reasoning training data through teaching interactions."
+      "zh": "用教学的方式，丰富模型的学习经历。",
+      "en": "Richer learning experiences through teaching."
     },
     "footer.citation": {
       "zh": "引用论文",
@@ -211,8 +211,8 @@
       "en": "Documentation"
     },
     "docs.description": {
-      "zh": "网页增强、示例演示、数据格式，以及开发与部署。",
-      "en": "Browser generation, examples, data formats, development and deployment."
+      "zh": "从看懂一段教学，到构建自己的训练数据。这里介绍使用方法、数据格式和开发部署。",
+      "en": "From exploring a teaching dialogue to building your own dataset: guides to the workspace, data formats and development."
     },
     "docs.quickstart": {
       "zh": "快速开始",
@@ -291,8 +291,8 @@
       "en": "Tree augmentation"
     },
     "hero.live": {
-      "zh": "开始增强",
-      "en": "Start augmenting"
+      "zh": "试试你的题目",
+      "en": "Try your own question"
     },
     "live.eyebrow": {
       "zh": "PEDAGOGY / 工作台",
@@ -303,8 +303,8 @@
       "en": "Your question. A teaching trajectory."
     },
     "live.description": {
-      "zh": "连接自己的模型，查看真实教学交互，并导出本次生成的数据。",
-      "en": "Connect your model, follow real teaching interactions, and export the generated data."
+      "zh": "让教师与学生围绕你的题目展开互动，看看思路如何在提示、追问和修正中逐步展开。",
+      "en": "Bring teachers and students to your question, and follow how the reasoning develops through guidance and revision."
     },
     "live.connection": {
       "zh": "连接模型",
@@ -375,12 +375,12 @@
       "en": "Training data"
     },
     "live.emptyTitle": {
-      "zh": "从你的问题开始。",
-      "en": "Start with your own question."
+      "zh": "下一次教学，从你的题目开始。",
+      "en": "The next lesson starts with your question."
     },
     "live.empty": {
-      "zh": "填写模型接口与问题后，教学反馈和学生回应会在这里逐步出现。",
-      "en": "Connect a model and enter a question. Feedback and student responses will appear here as they are generated."
+      "zh": "连接模型并填入题目，就能在这里跟随教师的引导，看到学生随后的思考。",
+      "en": "Connect a model and enter a question to follow the teacher’s guidance and the student’s next attempt."
     },
     "live.treeNote": {
       "zh": "树增强的实际搜索节点。点击节点查看对应的完整推理历史。",
@@ -503,12 +503,12 @@
       "en": "Direct and tree augmentation build on the following research on pedagogical interactions."
     },
     "challenge.title": {
-      "zh": "用保留集中的题目测试",
-      "en": "Test questions from the retained dataset"
+      "zh": "挑一道题，试试教学的作用",
+      "en": "Choose a question. See what teaching can do."
     },
     "challenge.intro": {
-      "zh": "6 道经过题意与参考答案复核的题目。载入后会使用你的 API 重新生成。",
-      "en": "Six questions with reviewed statements and references. Load one to generate a fresh run with your API."
+      "zh": "这里选了 6 道值得推敲的题目，附有复核后的参考答案。选好题目，用你的模型开始一次新的教学。",
+      "en": "Six questions worth thinking through, with reviewed references. Pick one and start a fresh teaching session with your model."
     },
     "challenge.select": {
       "zh": "选择测试题",
@@ -605,6 +605,14 @@
     "challenge.case.guaranteed-qualification": {
       "zh": "1388 · 双循环赛保证晋级的胜场数",
       "en": "1388 · Wins that guarantee qualification"
+    },
+    "master.headline": {
+      "zh": "在反馈与修正中，<br>丰富解题经历。",
+      "en": "Turn an attempt<br>into a lesson."
+    },
+    "edu.headline": {
+      "zh": "在关键一步，<br>寻找更好的教法。",
+      "en": "Explore how to guide<br>the next step."
     }
   }
 }

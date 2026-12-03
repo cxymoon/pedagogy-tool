@@ -1,6 +1,6 @@
 # Validation report
 
-Validated on 2026-12-03 using Python 3.11 and Chromium 145, for version 0.7.0.
+Validated on 2026-12-03 using Python 3.11 and Chromium 145, for version 0.7.1.
 
 ## Data, configuration and build
 

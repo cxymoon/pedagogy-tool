@@ -2,7 +2,7 @@
 
 # Pedagogy
 
-**教学数据增强：从问题到可查看、可导出的推理训练轨迹。**
+**让模型在教学中，学会更好地推理。**
 
 [在线增强](https://cxymoon.github.io/pedagogy-tool/live.html) · [体验示例](https://cxymoon.github.io/pedagogy-tool/demo.html) · [文档](docs/index.md) · [研究来源](docs/research.md) · [English](README.md)
 
@@ -10,7 +10,7 @@
 
 ![项目首页](docs/assets/home.png)
 
-在一个中英文工作台中，通过教师反馈和学生回应构建推理训练数据。填写自己的模型接口与问题，查看实际生成的交互，再导出数据。
+一次恰当的提示，能让学生发现遗漏的条件；一个关键的追问，能让推理继续向前。Pedagogy 把课堂中的尝试、反馈与修正带入数据构建，为模型积累更丰富的解题经历。你可以跟随示例看一段教学，也可以带上自己的模型与题目，生成新的训练数据。
 
 | | 直接增强 | 树增强 |
 |---|---|---|
