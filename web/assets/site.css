@@ -11,3 +11,5 @@
 
 .paper-reference{display:flex;flex-direction:column;gap:15px;margin-top:20px;color:#496f9e;font-size:16px;line-height:1.8}.live-doc-note{margin-top:18px}.site-header nav{gap:25px}.demo-site-nav nav{gap:20px}
 @media(max-width:580px){.site-header{padding:0 15px;gap:12px}.site-header nav{gap:12px;font-size:14px}.site-header nav>a:first-child{display:inline}.site-header nav a[href$="#methods"],.site-header nav a[href="#methods"]{display:none}.site-brand{font-size:17px}.demo-site-nav nav{gap:13px}.demo-site-nav nav>a[href$="#methods"]{display:none}}
+
+.product-preview>a{aspect-ratio:11/6}.product-preview img{object-fit:contain}
