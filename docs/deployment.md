@@ -4,7 +4,7 @@
 
 1. Place this directory at the root of a GitHub repository.
 2. Select **Settings → Pages → GitHub Actions**.
-3. Run **Publish static showcase** from Actions.
+3. Push to `main`, or run **Publish static showcase** from Actions.
 4. Add the returned Pages URL to the repository's About/Website field.
 
 The workflow builds `index.html`, `live.html`, `demo.html` and `docs.html`, validates the source/evidence and uploads `dist/`. All assets use relative paths. A visitor opens **Augment**, enters their own API connection and question, and runs generation in the browser.

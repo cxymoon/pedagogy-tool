@@ -4,7 +4,7 @@
 
 **教学数据增强：从问题到可查看、可导出的推理训练轨迹。**
 
-[网页增强](#在网页中真实增强) · [示例演示](#查看示例) · [文档](docs/index.md) · [研究来源](docs/research.md) · [English](README.md)
+[在线增强](https://cxymoon.github.io/pedagogy-tool/live.html) · [体验示例](https://cxymoon.github.io/pedagogy-tool/demo.html) · [文档](docs/index.md) · [研究来源](docs/research.md) · [English](README.md)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ## 在网页中真实增强
 
-打开项目 GitHub Pages 网站中的**在线增强**：
+打开[在线增强工作台](https://cxymoon.github.io/pedagogy-tool/live.html)：
 
 1. 填写兼容 OpenAI 的 **API URL、API Key 和模型名**。
 2. 输入问题，可选填参考答案。
@@ -35,7 +35,7 @@
 
 ![真实增强工作台](docs/assets/live.png)
 
-GitHub 仓库的 README 页面本身不能运行输入表单；实际交互入口是 **GitHub Pages 网站**。仓库维护者可通过自带的 **Publish static showcase** 工作流发布，参见[部署说明](docs/deployment.md)。
+输入表单运行在 **GitHub Pages 网站**。首次在 **Settings → Pages → Source** 选择 **GitHub Actions**，此后推送到 `main` 会自动构建并发布。[查看发布状态](https://github.com/cxymoon/pedagogy-tool/actions/workflows/pages.yml) · [部署说明](docs/deployment.md)。
 
 ## 查看示例
 

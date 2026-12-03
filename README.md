@@ -4,7 +4,7 @@
 
 **Teaching Data Augmentation — from a question to an inspectable training trajectory.**
 
-[Browser workspace](#generate-in-your-browser) · [Examples](#explore-the-examples) · [Documentation](docs/index.md) · [Research](docs/research.md) · [中文](README.zh-CN.md)
+[Online workspace](https://cxymoon.github.io/pedagogy-tool/live.html) · [Try the examples](https://cxymoon.github.io/pedagogy-tool/demo.html) · [Documentation](docs/index.md) · [Research](docs/research.md) · [中文](README.zh-CN.md)
 
 </div>
 
@@ -20,7 +20,7 @@ Generate reasoning data through teacher–student interactions in one bilingual 
 
 ## Generate in your browser
 
-Open **Augment** on the project's GitHub Pages website:
+Open the [online augmentation workspace](https://cxymoon.github.io/pedagogy-tool/live.html):
 
 1. Enter your OpenAI-compatible **API URL**, **API key** and **model name**.
 2. Enter a question and, optionally, a reference answer.
@@ -35,7 +35,7 @@ Direct augmentation normally uses four model calls. Tree augmentation uses more 
 
 ![Browser generation workspace](docs/assets/live-en.png)
 
-The GitHub repository README itself cannot execute the form. The **GitHub Pages website** runs it. The repository owner can publish the included site through the **Publish static showcase** workflow; see [deployment](docs/deployment.md).
+The **GitHub Pages website** runs the form. Enable **Settings → Pages → Source → GitHub Actions** once; subsequent pushes to `main` build and publish it automatically. [Deployment status](https://github.com/cxymoon/pedagogy-tool/actions/workflows/pages.yml) · [Deployment guide](docs/deployment.md).
 
 ## Explore the examples
 
