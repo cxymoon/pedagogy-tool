@@ -1,0 +1,369 @@
+{
+  "version": "1",
+  "selection_date": "2026-12-03",
+  "population": "1080 retained EduMCTS synthetic examples from the 1800-question construction run",
+  "selection": "Archived EduMCTS acceptance >=85%, 20 rollouts, >=2 teaching turns, followed by mathematical-structure and reference review. All source difficulty labels are hard and were not used to rank questions.",
+  "source_hashes": {
+    "output/run_1800_r20_d10/raw_search_results.json": "6474c1afc59c65e538e5cb4d42f46e7a6b067b6b6c1d910313a124aae7654d9a",
+    "output/ablation/search_only_1080_r20_d10/raw_search_results.json": "d7265cb1d4a4cba60bced73663cfa6cc8e751e26429800e10d8ccf0a905dd990"
+  },
+  "records": [
+    {
+      "source_id": 1723,
+      "id": "tetrahedron",
+      "title": {
+        "zh": "正四面体中的直角点",
+        "en": "A right-angle point in a tetrahedron"
+      },
+      "topic": {
+        "zh": "空间几何",
+        "en": "Solid geometry"
+      },
+      "tier": "recommended",
+      "why": {
+        "zh": "需要正确定位顶点、参数化轴线上点，并把直角条件转为内积约束。",
+        "en": "Locate the apex, parametrize an axial point and translate a right angle into a dot-product constraint."
+      },
+      "problem_zh": "棱长为 $1$ 的正四面体 $ABCD$ 中，$G$ 是底面 $ABC$ 的重心。点 $M$ 在线段 $DG$ 上，且 $\\angle AMB=90^\\circ$。求 $DM$。",
+      "answer": "\\frac{\\sqrt6}{6}",
+      "reference": "DM=\\sqrt6/6. With G=(0,0,0), choose A=(1/\\sqrt3,0,0), B=(-1/(2\\sqrt3),1/2,0), D=(0,0,\\sqrt{2/3}), and M=(0,0,h). Then MA dot MB=h^2-1/6=0. As M lies on DG, h=1/\\sqrt6, so DM=\\sqrt{2/3}-1/\\sqrt6=1/\\sqrt6. A complete solution must distinguish GM from DM.",
+      "problem_original": "1. For a regular tetrahedron $ABCD$ with edge length $1$, $G$ is the centroid of the base $ABC$, and point $M$ lies on the segment $DG$ such that $\\angle AMB=90^{\\circ}$. Then the length of $DM$ is $\\qquad$.",
+      "problem": "1. For a regular tetrahedron $ABCD$ with edge length $1$, $G$ is the centroid of the base $ABC$, and point $M$ lies on the segment $DG$ such that $\\angle AMB=90^{\\circ}$. Then the length of $DM$ is $\\qquad$.",
+      "historical": {
+        "model": "qwen3-235b-a22b-instruct-2507",
+        "rollouts": 20,
+        "max_depth": 10,
+        "edu_verified_rollouts": 20,
+        "edu_rollout_rate": 1.0,
+        "self_verified_rollouts": 4,
+        "self_rollout_rate": 0.2,
+        "teacher_turns": 2,
+        "selected_actions": [
+          "initial_self",
+          "critique",
+          "hint",
+          "rollout_self"
+        ],
+        "metric": "Model-verifier accepted rollouts in one archived adaptive search, not independent search runs."
+      },
+      "source": {
+        "retained_original_problem_id": 1723,
+        "retained_in_1080": true,
+        "evidence": "examples/challenge_evidence/1723.json",
+        "evidence_sha256": "399b0aefb34e71a7507960d2b794306f199b06e2ab4d2bb0fd7b6b0ab5182a19",
+        "edu_record_sha256": "20f80521381edd2d10edfbeb8896602b22a477e815da8f0f6bc209a1ebb68c06",
+        "self_record_sha256": "09c26dc0214bd0aa79b522a799844cb76ccbe49f5f2d7286997b453bf7bb310d"
+      },
+      "profiles": {
+        "quick": {
+          "rollouts": 8,
+          "depth": 4,
+          "max_tokens": 2048
+        },
+        "original": {
+          "rollouts": 20,
+          "depth": 10,
+          "max_tokens": 2048
+        }
+      }
+    },
+    {
+      "source_id": 1444,
+      "id": "positive-recurrence",
+      "title": {
+        "zh": "所有项均为正的递推数列",
+        "en": "A recurrence positive at every index"
+      },
+      "topic": {
+        "zh": "数列与全局约束",
+        "en": "Recurrences and global constraints"
+      },
+      "tier": "recommended",
+      "why": {
+        "zh": "求出特征根还不够，必须利用“对所有 n 均为正”证明初值的唯一性。",
+        "en": "Finding characteristic roots is insufficient: positivity at every index must force a unique initial value."
+      },
+      "problem_zh": "设 $p,q>0$。正数列满足 $a_0=1$，且对所有整数 $n\\ge0$，有 $a_{n+2}=pa_n-qa_{n+1}$。求 $a_1$ 的全部可能值。",
+      "answer": "\\frac{-q+\\sqrt{q^2+4p}}2",
+      "reference": "The only value is a1=(-q+sqrt(q^2+4p))/2. Let r+>0>r- solve r^2+qr-p=0. Since r++r-=-q<0, |r-|>r+. Every solution is an=A r+^n+B r-^n, A+B=1. If B is nonzero the negative-root term dominates and changes sign with parity, forcing negative terms eventually. Thus B=0, A=1. Conversely an=r+^n is positive for every n. Both necessity and sufficiency are required.",
+      "normalization": "The recurrence index is explicitly n>=0, matching the interpretation in the archived construction.",
+      "problem_original": "11. (20 points) Given positive real numbers $p, q$. It is known that the sequence of positive real numbers $\\left\\{a_{n}\\right\\}$ satisfies:\n$$\na_{0}=1, a_{n+2}=p a_{n}-q a_{n+1}(n \\in \\mathbf{N}) .\n$$\n\nFind all possible values of $a_{1}$ (expressed in terms of $p, q$).",
+      "problem": "11. (20 points) Given positive real numbers $p, q$. It is known that the sequence of positive real numbers $\\left\\{a_{n}\\right\\}$ satisfies:\n$$\na_{0}=1, a_{n+2}=p a_{n}-q a_{n+1}(n=0,1,2,\\ldots) .\n$$\n\nFind all possible values of $a_{1}$ (expressed in terms of $p, q$).",
+      "historical": {
+        "model": "qwen3-235b-a22b-instruct-2507",
+        "rollouts": 20,
+        "max_depth": 10,
+        "edu_verified_rollouts": 20,
+        "edu_rollout_rate": 1.0,
+        "self_verified_rollouts": 19,
+        "self_rollout_rate": 0.95,
+        "teacher_turns": 2,
+        "selected_actions": [
+          "initial_self",
+          "critique",
+          "critique",
+          "rollout_self"
+        ],
+        "metric": "Model-verifier accepted rollouts in one archived adaptive search, not independent search runs."
+      },
+      "source": {
+        "retained_original_problem_id": 1444,
+        "retained_in_1080": true,
+        "evidence": "examples/challenge_evidence/1444.json",
+        "evidence_sha256": "0dade990fae898b43775992ce8dda48eb94f82758e9f1ae3fee7b60f8e440b74",
+        "edu_record_sha256": "bd48323cdaa069ce2b886d1349c75c126066a25354e623d912368952e9bf566b",
+        "self_record_sha256": "5905f92c642915b458d47dd75964991598f015a692625c02e5b40c032ea6bdb9"
+      },
+      "profiles": {
+        "quick": {
+          "rollouts": 8,
+          "depth": 4,
+          "max_tokens": 2048
+        },
+        "original": {
+          "rollouts": 20,
+          "depth": 10,
+          "max_tokens": 2048
+        }
+      }
+    },
+    {
+      "source_id": 772,
+      "id": "symmetric-powers",
+      "title": {
+        "zh": "高次对称式的降阶与唯一性",
+        "en": "Reducing a symmetric high-degree expression"
+      },
+      "topic": {
+        "zh": "代数换元",
+        "en": "Algebraic substitutions"
+      },
+      "tier": "recommended",
+      "why": {
+        "zh": "需要两层换元、筛掉不合法的二次根，并证明目标量的唯一性。",
+        "en": "Use two substitutions, reject an infeasible quadratic root and establish uniqueness of the target quantity."
+      },
+      "problem_zh": "已知 $x>0$，且 $x^{10}+x^5+x^{-5}+x^{-10}=15250$。求 $x+x^{-1}$。",
+      "answer": "3",
+      "reference": "Let y=x^5+x^-5>=2. Then y^2+y-15252=0, so y=123 rather than -124. For t=x+x^-1>=2, y=t^5-5t^3+5t. This equals 123 at t=3. Its derivative is 5(t^4-3t^2+1)>0 for t>=2, so the admissible t is uniquely 3. It is not enough merely to guess t=3.",
+      "problem_original": "2. Given a positive number $x$ satisfies\n$$\nx^{10}+x^{5}+\\frac{1}{x^{5}}+\\frac{1}{x^{10}}=15250 \\text {. }\n$$\n\nThen the value of $x+\\frac{1}{x}$ is . $\\qquad$",
+      "problem": "2. Given a positive number $x$ satisfies\n$$\nx^{10}+x^{5}+\\frac{1}{x^{5}}+\\frac{1}{x^{10}}=15250 \\text {. }\n$$\n\nThen the value of $x+\\frac{1}{x}$ is . $\\qquad$",
+      "historical": {
+        "model": "qwen3-235b-a22b-instruct-2507",
+        "rollouts": 20,
+        "max_depth": 10,
+        "edu_verified_rollouts": 20,
+        "edu_rollout_rate": 1.0,
+        "self_verified_rollouts": 20,
+        "self_rollout_rate": 1.0,
+        "teacher_turns": 2,
+        "selected_actions": [
+          "initial_self",
+          "critique",
+          "hint",
+          "rollout_self"
+        ],
+        "metric": "Model-verifier accepted rollouts in one archived adaptive search, not independent search runs."
+      },
+      "source": {
+        "retained_original_problem_id": 772,
+        "retained_in_1080": true,
+        "evidence": "examples/challenge_evidence/772.json",
+        "evidence_sha256": "25722dbcf0663b05698e8d3c099e8f8598557a7cf84049d2ecb11c9a13e4fbae",
+        "edu_record_sha256": "61b79c6e4becd4610ca9874bfdc648345577d834753b06d46dde161c09b57169",
+        "self_record_sha256": "64e3931dcc0fe6ffdeecc90bbbc8dde42f6769ee887274e2d527e41b6ea158b0"
+      },
+      "profiles": {
+        "quick": {
+          "rollouts": 8,
+          "depth": 4,
+          "max_tokens": 2048
+        },
+        "original": {
+          "rollouts": 20,
+          "depth": 10,
+          "max_tokens": 2048
+        }
+      }
+    },
+    {
+      "source_id": 1629,
+      "id": "weighted-hemisphere",
+      "title": {
+        "zh": "非均匀密度半球的重心",
+        "en": "The centroid of a nonuniform hemisphere"
+      },
+      "topic": {
+        "zh": "多重积分",
+        "en": "Multivariable integration"
+      },
+      "tier": "recommended",
+      "why": {
+        "zh": "必须同时处理球坐标 Jacobian、随半径变化的密度，以及质量与一阶矩。",
+        "en": "Combine the spherical Jacobian, radial density, total mass and first moment."
+      },
+      "problem_zh": "实体上半球为 $x^2+y^2+z^2\\le R^2,\\ z\\ge0$，其中 $R>0$。体密度与点到原点的距离成正比，即 $\\rho=k\\sqrt{x^2+y^2+z^2}$，$k>0$。求重心坐标。",
+      "answer": "(0,0,\\tfrac25R)",
+      "reference": "The centroid is (0,0,2R/5). By symmetry xbar=ybar=0. In spherical coordinates rho=kr and dV=r^2 sin(theta) dr dtheta dphi for 0<=r<=R, 0<=theta<=pi/2, 0<=phi<=2pi. Total mass M=k*pi*R^4/2. The first moment integral of z*rho is k*pi*R^5/5. Their ratio is 2R/5. Using the uniform-solid-hemisphere value 3R/8 ignores the given nonuniform density.",
+      "problem_original": "### 1.26. Find the center of gravity of a hemisphere\n\n$$\n0 \\leqslant z \\leqslant \\sqrt{R^{2}-x^{2}-y^{2}},\n$$\n\nwhere the volume density \\( p \\) of the material at each point is proportional to the distance from the origin.",
+      "problem": "### 1.26. Find the center of gravity of a hemisphere\n\n$$\n0 \\leqslant z \\leqslant \\sqrt{R^{2}-x^{2}-y^{2}},\n$$\n\nwhere the volume density \\( p \\) of the material at each point is proportional to the distance from the origin.",
+      "historical": {
+        "model": "qwen3-235b-a22b-instruct-2507",
+        "rollouts": 20,
+        "max_depth": 10,
+        "edu_verified_rollouts": 20,
+        "edu_rollout_rate": 1.0,
+        "self_verified_rollouts": 20,
+        "self_rollout_rate": 1.0,
+        "teacher_turns": 2,
+        "selected_actions": [
+          "initial_self",
+          "socratic",
+          "socratic",
+          "rollout_self"
+        ],
+        "metric": "Model-verifier accepted rollouts in one archived adaptive search, not independent search runs."
+      },
+      "source": {
+        "retained_original_problem_id": 1629,
+        "retained_in_1080": true,
+        "evidence": "examples/challenge_evidence/1629.json",
+        "evidence_sha256": "b4715a0f88663ffb56099b48ffea2b5db51e462f3d161d49bffbab02a3661aa8",
+        "edu_record_sha256": "e8880086dc4fc46fc42ec57863f0812714f26fdbfc9a47db46b92018dc97ca57",
+        "self_record_sha256": "9ba534edfdd62b9f8829fa162e3de2ef7cc8a08368eeb9f50c9704dcfb69b1a5"
+      },
+      "profiles": {
+        "quick": {
+          "rollouts": 8,
+          "depth": 4,
+          "max_tokens": 2048
+        },
+        "original": {
+          "rollouts": 20,
+          "depth": 10,
+          "max_tokens": 2048
+        }
+      }
+    },
+    {
+      "source_id": 1324,
+      "id": "halving-lines",
+      "title": {
+        "zh": "平面点集平分线的最小数量",
+        "en": "The minimum number of halving lines"
+      },
+      "topic": {
+        "zh": "离散几何证明",
+        "en": "Discrete geometry proof"
+      },
+      "tier": "stretch",
+      "why": {
+        "zh": "需要同时证明任意配置的下界，并构造恰好达到下界的配置。",
+        "en": "Prove a lower bound for every configuration and construct one attaining it."
+      },
+      "problem_zh": "平面上有 $2n$ 个点（$n\\ge1$），任意三点不共线。若经过其中恰好两点的一条直线两侧各有 $n-1$ 个点，就称其为平分线。这样的点集最少可以有多少条平分线？请证明下界并给出达到下界的配置。",
+      "answer": "n",
+      "reference": "The minimum is n. For each fixed point P, rotate an oriented line through P by pi, starting away from all other points. The difference between the counts on its two sides is odd and reverses sign. Since no three points are collinear, crossings occur one point at a time, changing this difference by 2. At a transition between +1 and -1 the line passes through another point Q and leaves n-1 points on each side. Thus every point is incident to a halving line. Each such line has exactly two points, giving at least n lines. For n=1 the line through the two points attains the bound. For n>=2 a convex 2n-gon has exactly n halving lines, joining pairs of cyclically opposite vertices. A complete solution must prove the general lower bound, not merely count the convex example.",
+      "review_note": "The archived selected response states the correct result but its general lower-bound argument is vague. The reference above supplies a concrete rotation proof; archived acceptance counts are not treated as a proof-quality guarantee.",
+      "problem_original": "Shapovalov A.V.\n\nLet's call a median of a system of $2 n$ points on a plane a line that passes through exactly two of them, with an equal number of points on either side of the line. What is the smallest number of medians that a system of $2 n$ points can have, given that no three points lie on the same line?",
+      "problem": "Shapovalov A.V.\n\nLet's call a median of a system of $2 n$ points on a plane a line that passes through exactly two of them, with an equal number of points on either side of the line. What is the smallest number of medians that a system of $2 n$ points can have, given that no three points lie on the same line?",
+      "historical": {
+        "model": "qwen3-235b-a22b-instruct-2507",
+        "rollouts": 20,
+        "max_depth": 10,
+        "edu_verified_rollouts": 17,
+        "edu_rollout_rate": 0.85,
+        "self_verified_rollouts": 0,
+        "self_rollout_rate": 0.0,
+        "teacher_turns": 2,
+        "selected_actions": [
+          "initial_self",
+          "hint",
+          "socratic",
+          "self"
+        ],
+        "metric": "Model-verifier accepted rollouts in one archived adaptive search, not independent search runs."
+      },
+      "source": {
+        "retained_original_problem_id": 1324,
+        "retained_in_1080": true,
+        "evidence": "examples/challenge_evidence/1324.json",
+        "evidence_sha256": "29243d82cf21eecee650490b465b1e61ac6627690f4fa4db7e5db7525edbd7f1",
+        "edu_record_sha256": "620e77f14c66ff43907d36cd5b2e0bbfa8f92123b4bfc0e97703889a2a450b6c",
+        "self_record_sha256": "75701446da49a7f45b9ba5724d60f1fce4180970e00792700524ad9123bd689d"
+      },
+      "profiles": {
+        "quick": {
+          "rollouts": 8,
+          "depth": 4,
+          "max_tokens": 2048
+        },
+        "original": {
+          "rollouts": 20,
+          "depth": 10,
+          "max_tokens": 2048
+        }
+      }
+    },
+    {
+      "source_id": 1388,
+      "id": "guaranteed-qualification",
+      "title": {
+        "zh": "双循环赛保证晋级的胜场数",
+        "en": "Wins that guarantee qualification"
+      },
+      "topic": {
+        "zh": "极值组合与构造",
+        "en": "Extremal counting and construction"
+      },
+      "tier": "stretch",
+      "why": {
+        "zh": "必须考虑最不利的同分抽签，证明足够的胜场数，并构造少一胜仍可能出局的局面。",
+        "en": "Handle adverse tie-breaking, prove sufficiency and construct a failure case with one fewer win."
+      },
+      "problem_zh": "16 支篮球队进行双循环赛，每两队交手两次，每场一胜一负。按胜场排名，前 8 名晋级；胜场相同则抽签决定名次。一支队伍至少赢多少场，才能保证晋级？",
+      "answer": "23",
+      "reference": "The threshold is 23 wins. Any set of nine teams can obtain at most 9*8=72 wins internally and 9*7*2=126 wins against the other seven teams, for a total of 198=9*22. Hence nine teams cannot all reach 23 wins, so 23 guarantees a top-eight position. To show 22 does not suffice, choose nine teams that beat the other seven in both games; within those nine, split each pair of games one win each. Each has 14+8=22 wins, so one can be eliminated by the tie draw. Both the upper-bound argument and this feasible construction are required.",
+      "review_note": "The archived response reaches 23 but only asserts the 22-win tie is possible. The reviewed reference includes an explicit schedule construction.",
+      "problem_original": "3. At a basketball tournament, 16 teams participate, playing in a double round-robin format, meaning each team plays every other team twice. The top 8 teams advance to the next tournament. The ranking of the teams is determined based on the number of wins, and if multiple teams have the same number of wins, their relative ranking is determined by a draw. How many wins are minimally necessary for a team to secure advancement?",
+      "problem": "3. At a basketball tournament, 16 teams participate, playing in a double round-robin format, meaning each team plays every other team twice. The top 8 teams advance to the next tournament. The ranking of the teams is determined based on the number of wins, and if multiple teams have the same number of wins, their relative ranking is determined by a draw. How many wins are minimally necessary for a team to secure advancement?",
+      "historical": {
+        "model": "qwen3-235b-a22b-instruct-2507",
+        "rollouts": 20,
+        "max_depth": 10,
+        "edu_verified_rollouts": 17,
+        "edu_rollout_rate": 0.85,
+        "self_verified_rollouts": 7,
+        "self_rollout_rate": 0.35,
+        "teacher_turns": 3,
+        "selected_actions": [
+          "initial_self",
+          "critique",
+          "socratic",
+          "hint"
+        ],
+        "metric": "Model-verifier accepted rollouts in one archived adaptive search, not independent search runs."
+      },
+      "source": {
+        "retained_original_problem_id": 1388,
+        "retained_in_1080": true,
+        "evidence": "examples/challenge_evidence/1388.json",
+        "evidence_sha256": "6570ed22f81a25d8afcd2fd3385cef87824d2c646907d72e0918662f2de69ec2",
+        "edu_record_sha256": "92e2c8f29d31a2cf76f321b69c6b54482aafb1af8de148a976d15573c0d3583a",
+        "self_record_sha256": "a18c7b436b5e9669cc285b44e5d123d05a536582b6c3596046f0a1d8a6a9fbf5"
+      },
+      "profiles": {
+        "quick": {
+          "rollouts": 8,
+          "depth": 4,
+          "max_tokens": 2048
+        },
+        "original": {
+          "rollouts": 20,
+          "depth": 10,
+          "max_tokens": 2048
+        }
+      }
+    }
+  ]
+}

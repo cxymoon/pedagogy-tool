@@ -1,0 +1,232 @@
+{
+  "source_run_sha256": {
+    "output/run_1800_r20_d10/raw_search_results.json": "6474c1afc59c65e538e5cb4d42f46e7a6b067b6b6c1d910313a124aae7654d9a",
+    "output/ablation/search_only_1080_r20_d10/raw_search_results.json": "d7265cb1d4a4cba60bced73663cfa6cc8e751e26429800e10d8ccf0a905dd990"
+  },
+  "edu_source_index": 1629,
+  "self_source_index": 959,
+  "edu_record": {
+    "problem": "### 1.26. Find the center of gravity of a hemisphere\n\n$$\n0 \\leqslant z \\leqslant \\sqrt{R^{2}-x^{2}-y^{2}},\n$$\n\nwhere the volume density \\( p \\) of the material at each point is proportional to the distance from the origin.",
+    "reference_answer": "\\frac{2}{5}R",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "The center of gravity (or center of mass) of a 3D body is given by the formula:\n\n$$\n\\bar{\\mathbf{r}} = \\frac{1}{M} \\iiint_V \\mathbf{r} \\, p(\\mathbf{r}) \\, dV,\n$$\n\nwhere $ M = \\iiint_V p(\\mathbf{r}) \\, dV $ is the total mass, and $ p(\\mathbf{r}) $ is the density at point $ \\mathbf{r} = (x, y, z) $.  \n\nGiven that the density $ p $ is proportional to the distance from the origin, we write:\n\n$$\np(\\mathbf{r}) = k \\sqrt{x^2 + y^2 + z^2} = k r,\n$$\n\nwhere $ k $ is a constant of proportionality and $ r = \\sqrt{x^2 + y^2 + z^2} $.  \n\nDue to symmetry about the $ z $-axis, the $ x $ and $ y $ components of the center of mass are zero: $ \\bar{x} = 0 $, $ \\bar{y} = 0 $.  \n\nWe now focus on computing $ \\bar{z} = \\frac{1}{M} \\iiint_V z \\, p(\\mathbf{r}) \\, dV $.  \n\nWe will compute this integral in spherical coordinates.",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "teacher_socratic",
+        "content": "You mentioned using spherical coordinates—what are the expressions for $ z $, $ dV $, and $ r $ in spherical coordinates, and how does the density function $ p(\\mathbf{r}) = kr $ simplify the integrand?",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "In spherical coordinates, we have:  \n- $ x = r \\sin\\theta \\cos\\phi $,  \n- $ y = r \\sin\\theta \\sin\\phi $,  \n- $ z = r \\cos\\theta $,  \n- $ dV = r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi $,  \n- and the distance from the origin is simply $ r $.  \n\nThe density is $ p(\\mathbf{r}) = k r $, so the mass element becomes $ p(\\mathbf{r}) \\, dV = k r \\cdot r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi = k r^3 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi $.  \n\nThe hemisphere is defined by $ 0 \\leq r \\leq R $, $ 0 \\leq \\theta \\leq \\pi/2 $ (since $ z \\geq 0 $), and $ 0 \\leq \\phi \\leq 2\\pi $.",
+        "source": "tree_step",
+        "action": "socratic",
+        "truncated": false
+      },
+      {
+        "role": "teacher_socratic",
+        "content": "You have set up the bounds for $ r $, $ \\theta $, and $ \\phi $ correctly based on the geometry of the hemisphere. Now, considering that $ \\bar{z} = \\frac{1}{M} \\iiint_V z \\, p(\\mathbf{r}) \\, dV $, how would you express the integrand $ z \\, p(\\mathbf{r}) \\, dV $ in terms of spherical coordinates using the expressions you've already identified?",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "The integrand $ z \\, p(\\mathbf{r}) \\, dV $ becomes:  \n$$\nz = r \\cos\\theta, \\quad p(\\mathbf{r}) = k r, \\quad dV = r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi,\n$$  \nso  \n$$\nz \\, p(\\mathbf{r}) \\, dV = (r \\cos\\theta)(k r)(r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi) = k r^4 \\cos\\theta \\sin\\theta \\, dr \\, d\\theta \\, d\\phi.\n$$  \nThus, the numerator for $ \\bar{z} $ is:  \n$$\n\\iiint_V z \\, p \\, dV = k \\int_0^{2\\pi} \\int_0^{\\pi/2} \\int_0^R r^4 \\cos\\theta \\sin\\theta \\, dr \\, d\\theta \\, d\\phi.\n$$",
+        "source": "tree_step",
+        "action": "socratic",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "We now compute the triple integral for the numerator:\n\n$$\n\\iiint_V z \\, p \\, dV = k \\int_0^{2\\pi} \\int_0^{\\pi/2} \\int_0^R r^4 \\cos\\theta \\sin\\theta \\, dr \\, d\\theta \\, d\\phi.\n$$\n\nWe can separate the integrals since the integrand is a product of functions depending on only one variable each:\n\n$$\n= k \\left( \\int_0^{2\\pi} d\\phi \\right) \\left( \\int_0^{\\pi/2} \\cos\\theta \\sin\\theta \\, d\\theta \\right) \\left( \\int_0^R r^4 \\, dr \\right).\n$$\n\nCompute each integral:\n\n1. $ \\int_0^{2\\pi} d\\phi = 2\\pi $,\n\n2. $ \\int_0^{\\pi/2} \\cos\\theta \\sin\\theta \\, d\\theta $:  \nLet $ u = \\sin\\theta $, so $ du = \\cos\\theta \\, d\\theta $. When $ \\theta = 0 $, $ u = 0 $; when $ \\theta = \\pi/2 $, $ u = 1 $. Then:\n$$\n\\int_0^{\\pi/2} \\cos\\theta \\sin\\theta \\, d\\theta = \\int_0^1 u \\, du = \\left[ \\frac{1}{2} u^2 \\right]_0^1 = \\frac{1}{2}.\n$$\n\n3. $ \\int_0^R r^4 \\, dr = \\left[ \\frac{1}{5} r^5 \\right]_0^R = \\frac{1}{5} R^5 $.\n\nSo the numerator becomes:\n\n$$\n\\iiint_V z \\, p \\, dV = k \\cdot 2\\pi \\cdot \\frac{1}{2} \\cdot \\frac{1}{5} R^5 = k \\cdot \\frac{\\pi}{5} R^5.\n$$\n\nNow compute the total mass $ M = \\iiint_V p(\\mathbf{r}) \\, dV $.\n\nRecall $ p(\\mathbf{r}) \\, dV = k r \\cdot r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi = k r^3 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi $, so:\n\n$$\nM = k \\int_0^{2\\pi} \\int_0^{\\pi/2} \\int_0^R r^3 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi.\n$$\n\nAgain, separate:\n\n$$\n= k \\left( \\int_0^{2\\pi} d\\phi \\right) \\left( \\int_0^{\\pi/2} \\sin\\theta \\, d\\theta \\right) \\left( \\int_0^R r^3 \\, dr \\right)\n$$\n\nCompute each:\n\n- $ \\int_0^{2\\pi} d\\phi = 2\\pi $,\n- $ \\int_0^{\\pi/2} \\sin\\theta \\, d\\theta = [-\\cos\\theta]_0^{\\pi/2} = -0 + 1 = 1 $,\n- $ \\int_0^R r^3 \\, dr = \\left[ \\frac{1}{4} r^4 \\right]_0^R = \\frac{1}{4} R^4 $.\n\nThus,\n\n$$\nM = k \\cdot 2\\pi \\cdot 1 \\cdot \\frac{1}{4} R^4 = k \\cdot \\frac{\\pi}{2} R^4.\n$$\n\nNow compute $ \\bar{z} = \\frac{1}{M} \\iiint_V z \\, p \\, dV = \\frac{k \\cdot \\frac{\\pi}{5} R^5}{k \\cdot \\frac{\\pi}{2} R^4} $.\n\nSimplify:\n\n- $ k $ and $ \\pi $ cancel,\n- $ R^5 / R^4 = R $,\n- $ \\frac{1/5}{1/2} = \\frac{2}{5} $,\n\nSo:\n\n$$\n\\bar{z} = \\frac{2}{5} R.\n$$\n\nAs previously noted by symmetry, $ \\bar{x} = 0 $, $ \\bar{y} = 0 $.\n\nTherefore, the center of gravity is at $ (0, 0, \\frac{2}{5}R) $.\n\nFINAL ANSWER: The center of gravity of the hemisphere is at $ \\left( 0, 0, \\frac{2}{5}R \\right) $.",
+        "source": "rollout",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The solution correctly sets up the center of mass integral in spherical coordinates, accounts for the density proportional to the distance from the origin, computes both the total mass and the z-component of the moment integral accurately, and arrives at the correct result κrz = (2/5)R. The symmetry argument for κrx = 0 and κry = 0 is valid. All integrals are evaluated correctly, and the final answer matches the reference conclusion."
+    },
+    "correct_rate": 1.0,
+    "total_rollouts": 20,
+    "tree_depth": 2,
+    "initial_self_step": "The center of gravity (or center of mass) of a 3D body is given by the formula:\n\n$$\n\\bar{\\mathbf{r}} = \\frac{1}{M} \\iiint_V \\mathbf{r} \\, p(\\mathbf{r}) \\, dV,\n$$\n\nwhere $ M = \\iiint_V p(\\mathbf{r}) \\, dV $ is the total mass, and $ p(\\mathbf{r}) $ is the density at point $ \\mathbf{r} = (x, y, z) $.  \n\nGiven that the density $ p $ is proportional to the distance from the origin, we write:\n\n$$\np(\\mathbf{r}) = k \\sqrt{x^2 + y^2 + z^2} = k r,\n$$\n\nwhere $ k $ is a constant of proportionality and $ r = \\sqrt{x^2 + y^2 + z^2} $.  \n\nDue to symmetry about the $ z $-axis, the $ x $ and $ y $ components of the center of mass are zero: $ \\bar{x} = 0 $, $ \\bar{y} = 0 $.  \n\nWe now focus on computing $ \\bar{z} = \\frac{1}{M} \\iiint_V z \\, p(\\mathbf{r}) \\, dV $.  \n\nWe will compute this integral in spherical coordinates.",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "socratic",
+      "socratic",
+      "rollout_self"
+    ],
+    "teacher_turns": 2,
+    "mean_progress": 0.75,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "self": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly sets up the integral for total mass in spherical coordinates with appropriate limits and integrand, advancing the solution in a correct and meaningful way.",
+          "parse_error": false
+        }
+      },
+      "critique": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly sets up spherical coordinates, identifies the proper limits for the hemisphere, and accurately expresses the density and volume element, advancing the solution with a correct computation of the mass integral's setup.",
+          "parse_error": false
+        }
+      },
+      "socratic": {
+        "visits": 5,
+        "q_value": 1.1375,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly identifies the spherical coordinate transformations and sets up the mass element and integration limits for the hemisphere, representing a useful advancement in preparing to compute the integrals for mass and center of mass.",
+          "parse_error": false
+        }
+      },
+      "hint": {
+        "visits": 5,
+        "q_value": 1.1375,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly sets up the mass integral in spherical coordinates with appropriate limits and expressions for density, volume element, and bounds of the hemisphere, representing a useful advance in the solution process.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 102,
+    "problem_id": 1629
+  },
+  "self_record": {
+    "problem": "### 1.26. Find the center of gravity of a hemisphere\n\n$$\n0 \\leqslant z \\leqslant \\sqrt{R^{2}-x^{2}-y^{2}},\n$$\n\nwhere the volume density \\( p \\) of the material at each point is proportional to the distance from the origin.",
+    "reference_answer": "\\frac{2}{5}R",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "The center of gravity (or center of mass) of a 3D body is given by the formula:\n\n$$\n\\bar{\\mathbf{r}} = \\frac{1}{M} \\iiint_V \\mathbf{r} \\, p(\\mathbf{r}) \\, dV,\n$$\n\nwhere $ M = \\iiint_V p(\\mathbf{r}) \\, dV $ is the total mass, and $ p(\\mathbf{r}) $ is the density at position $ \\mathbf{r} $.  \n\nGiven that the density $ p $ is proportional to the distance from the origin, we write:\n\n$$\np(r) = k r, \\quad \\text{where } r = \\sqrt{x^2 + y^2 + z^2}, \\text{ and } k \\text{ is a constant}.\n$$",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Due to spherical symmetry about the $z$-axis and the fact that the hemisphere is defined by $ z \\geq 0 $, the center of mass must lie on the $z$-axis. Therefore, the $x$- and $y$-components of the center of mass are zero:\n\n$$\n\\bar{x} = 0, \\quad \\bar{y} = 0.\n$$\n\nWe now only need to compute $ \\bar{z} = \\frac{1}{M} \\iiint_V z \\, p(r) \\, dV $.",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "We express the integrals for $ \\bar{z} $ in spherical coordinates. In spherical coordinates, we have:\n\n$$\nx = r \\sin\\theta \\cos\\phi, \\quad y = r \\sin\\theta \\sin\\phi, \\quad z = r \\cos\\theta,\n$$\n$$\ndV = r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi,\n$$\nwith $ r \\in [0, R] $, $ \\theta \\in [0, \\frac{\\pi}{2}] $ (since $ z \\geq 0 $), and $ \\phi \\in [0, 2\\pi] $.\n\nThe density is $ p(r) = k r $, so the mass element becomes $ p(r)\\,dV = k r \\cdot r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi = k r^3 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi $.",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "We now compute the total mass $ M $:\n\n$$\nM = \\iiint_V p(r) \\, dV = \\int_0^{2\\pi} \\int_0^{\\pi/2} \\int_0^R k r^3 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi.\n$$\n\nWe evaluate this step by step.\n\nFirst, integrate with respect to $ r $:\n\n$$\n\\int_0^R r^3 \\, dr = \\left[ \\frac{r^4}{4} \\right]_0^R = \\frac{R^4}{4}.\n$$\n\nNext, integrate with respect to $ \\theta $:\n\n$$\n\\int_0^{\\pi/2} \\sin\\theta \\, d\\theta = [-\\cos\\theta]_0^{\\pi/2} = -\\cos(\\pi/2) + \\cos(0) = 0 + 1 = 1.\n$$\n\nThen integrate with respect to $ \\phi $:\n\n$$\n\\int_0^{2\\pi} d\\phi = 2\\pi.\n$$\n\nPutting it all together:\n\n$$\nM = k \\cdot \\frac{R^4}{4} \\cdot 1 \\cdot 2\\pi = \\frac{\\pi k R^4}{2}.\n$$\n\nNow compute the numerator for $ \\bar{z} $:\n\n$$\n\\iiint_V z \\, p(r) \\, dV = \\iiint_V (r \\cos\\theta) \\cdot (k r) \\cdot r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\phi = k \\iiint_V r^4 \\cos\\theta \\sin\\theta \\, dr \\, d\\theta \\, d\\phi.\n$$\n\nSo:\n\n$$\n\\iiint_V z \\, p(r) \\, dV = k \\int_0^{2\\pi} d\\phi \\int_0^{\\pi/2} \\cos\\theta \\sin\\theta \\, d\\theta \\int_0^R r^4 \\, dr.\n$$\n\nEvaluate each integral.\n\nFirst, $ \\int_0^R r^4 \\, dr = \\left[ \\frac{r^5}{5} \\right]_0^R = \\frac{R^5}{5} $.\n\nSecond, $ \\int_0^{\\pi/2} \\cos\\theta \\sin\\theta \\, d\\theta $. Use substitution: let $ u = \\sin\\theta $, $ du = \\cos\\theta \\, d\\theta $. When $ \\theta = 0 $, $ u = 0 $; $ \\theta = \\pi/2 $, $ u = 1 $. So:\n\n$$\n\\int_0^{\\pi/2} \\cos\\theta \\sin\\theta \\, d\\theta = \\int_0^1 u \\, du = \\left[ \\frac{u^2}{2} \\right]_0^1 = \\frac{1}{2}.\n$$\n\nThird, $ \\int_0^{2\\pi} d\\phi = 2\\pi $.\n\nMultiply them:\n\n$$\n\\iiint_V z \\, p(r) \\, dV = k \\cdot 2\\pi \\cdot \\frac{1}{2} \\cdot \\frac{R^5}{5} = k \\cdot \\pi \\cdot \\frac{R^5}{5} = \\frac{\\pi k R^5}{5}.\n$$\n\nNow compute $ \\bar{z} $:\n\n$$\n\\bar{z} = \\frac{1}{M} \\iiint_V z \\, p(r) \\, dV = \\frac{\\frac{\\pi k R^5}{5}}{\\frac{\\pi k R^4}{2}} = \\frac{R^5 / 5}{R^4 / 2} = \\frac{R}{5} \\cdot 2 = \\frac{2R}{5}.\n$$\n\nThus, the center of gravity is at $ (\\bar{x}, \\bar{y}, \\bar{z}) = (0, 0, \\frac{2R}{5}) $.\n\nFINAL ANSWER: $(0, 0, \\frac{2R}{5})$",
+        "source": "rollout",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The solution correctly computes the center of mass for a hemisphere with density proportional to the distance from the origin. The symmetry argument justifies κrx = 0, κry = 0. The integrals for mass M and the z-moment are set up in spherical coordinates with correct limits and Jacobian. The density p(r) = kr is properly included. All integrals are evaluated accurately, leading to κz = (2/5)R, matching the reference answer. The final answer (0, 0, 2R/5) is correct."
+    },
+    "correct_rate": 1.0,
+    "total_rollouts": 20,
+    "tree_depth": 2,
+    "initial_self_step": "The center of gravity (or center of mass) of a 3D body is given by the formula:\n\n$$\n\\bar{\\mathbf{r}} = \\frac{1}{M} \\iiint_V \\mathbf{r} \\, p(\\mathbf{r}) \\, dV,\n$$\n\nwhere $ M = \\iiint_V p(\\mathbf{r}) \\, dV $ is the total mass, and $ p(\\mathbf{r}) $ is the density at position $ \\mathbf{r} $.  \n\nGiven that the density $ p $ is proportional to the distance from the origin, we write:\n\n$$\np(r) = k r, \\quad \\text{where } r = \\sqrt{x^2 + y^2 + z^2}, \\text{ and } k \\text{ is a constant}.\n$$",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "self",
+      "self",
+      "rollout_self"
+    ],
+    "teacher_turns": 0,
+    "mean_progress": 0.5,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "self_sample_0": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "Student correctly identifies symmetry to deduce κrx = κry = 0 and narrows focus to computing κz, a useful reduction of the problem.",
+          "parse_error": false
+        }
+      },
+      "self_sample_1": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "Student correctly identifies symmetry to deduce κrx = 0 and κry = 0, and sets up the correct expression for κz, advancing the solution meaningfully.",
+          "parse_error": false
+        }
+      },
+      "self_sample_2": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "Student correctly identifies symmetry to simplify the problem and sets up the appropriate coordinate system and limits for the hemisphere, representing a modest but real advance in setting up the integral for center of mass.",
+          "parse_error": false
+        }
+      },
+      "self_sample_3": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "Student correctly applies symmetry to deduce \\(\\bar{x} = \\bar{y} = 0\\) and identifies the correct formula for \\(\\bar{z}\\), advancing the solution with a valid simplification.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 81,
+    "ablation": "search_only",
+    "branching": 4,
+    "teaching_enabled": false,
+    "search_enabled": true,
+    "problem_id": 1629,
+    "role_calls": {
+      "student_step": 21,
+      "evaluate_progress": 20,
+      "student_rollout": 20,
+      "check_solution": 20
+    }
+  }
+}

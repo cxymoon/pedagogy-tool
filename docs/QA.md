@@ -1,12 +1,13 @@
 # Validation report
 
-Validated on 2026-12-03 using Python 3.11 and Chromium 145, for version 0.6.0.
+Validated on 2026-12-03 using Python 3.11 and Chromium 145, for version 0.7.0.
 
 ## Data, configuration and build
 
-All 18 unittest checks pass. They cover:
+All 20 unittest checks pass. They cover:
 
 - Archived evidence hashes, exact original turn text and saved tree consistency.
+- Six retained test questions: exact archived counts, source-record hashes, reviewed seed inputs and explicit recurrence-index normalization.
 - SFT round trips, preserved assistant targets and student-only exports.
 - Rejection of missing tree parents and cycles.
 - Aggregate reports that preserve the distinction between recorded MASTER and EduMCTS outcomes.
@@ -66,6 +67,10 @@ The featured tree example is the archived invertible-matrix case. Its second tea
 
 ## Validation scope
 
-Docker and Compose configuration are supplied, but the image was not built or run: this account cannot access the local Docker daemon socket. The GitHub workflows were prepared locally and have not been executed on GitHub.
+Docker and Compose configuration are supplied, but the image was not built or run: this account cannot access the local Docker daemon socket. The Pages workflow has successfully published earlier releases; the current release is validated locally before publication.
 
 Generation validation used no billable model calls or model training. The repository and Pages website were subsequently published through GitHub Actions. Live generators were checked with test doubles; these software checks do not measure model-dependent generation quality.
+
+## Reviewed online test questions
+
+The live-workspace browser check also covers all six question options, original/quick budgets, Chinese input, reference opt-out, preserved API settings, shareable links without automatic requests, and clearing previous results before a new question. All generation requests in this QA are intercepted fixtures; no new model-quality results are claimed for the selected questions. Original archived rollout counts and reference-review details are in [the selection notes](online-challenges.md).

@@ -1,0 +1,246 @@
+{
+  "source_run_sha256": {
+    "output/run_1800_r20_d10/raw_search_results.json": "6474c1afc59c65e538e5cb4d42f46e7a6b067b6b6c1d910313a124aae7654d9a",
+    "output/ablation/search_only_1080_r20_d10/raw_search_results.json": "d7265cb1d4a4cba60bced73663cfa6cc8e751e26429800e10d8ccf0a905dd990"
+  },
+  "edu_source_index": 1388,
+  "self_source_index": 805,
+  "edu_record": {
+    "problem": "3. At a basketball tournament, 16 teams participate, playing in a double round-robin format, meaning each team plays every other team twice. The top 8 teams advance to the next tournament. The ranking of the teams is determined based on the number of wins, and if multiple teams have the same number of wins, their relative ranking is determined by a draw. How many wins are minimally necessary for a team to secure advancement?",
+    "reference_answer": "23",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "To determine the minimum number of wins needed to guarantee advancement, consider the worst-case scenario where as many teams as possible have a high number of wins. Since there are 16 teams and the top 8 advance, we need to find the smallest number of wins such that even in the most competitive case, a team with that many wins is guaranteed to be among the top 8.\n\nEach team plays every other team twice, so each team plays $15 \\times 2 = 30$ games. Thus, the maximum number of wins any team can have is 30.\n\nNow, suppose 9 teams win many games — we want to see how many wins could 9 teams possibly share while still making it impossible for all 9 to advance (since only 8 can). We aim to find the threshold $ w $ such that if a team has $ w $ wins, even if 8 other teams also have good records, they cannot all surpass or tie $ w $.",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "teacher_critique",
+        "content": "The reasoning correctly identifies the structure but lacks a concrete analysis of the maximum number of wins that 9 teams can jointly achieve. The key point to check is whether it's possible for 9 teams to each win enough games such that all have more than *w* wins—this requires calculating the total number of games (and thus total wins) among all teams, and how many wins can be concentrated among the top 9 without exceeding the total possible. This total win constraint must be used to bound the minimal securing *w*.",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "The total number of games played in the tournament is determined by the number of pairs of teams and the fact that each pair plays twice. There are $\\binom{16}{2} = 120$ unique pairs, and each plays two games, so there are $120 \\times 2 = 240$ total games. Since each game results in one win, there are exactly 240 wins distributed among the 16 teams.",
+        "source": "tree_step",
+        "action": "critique",
+        "truncated": false
+      },
+      {
+        "role": "teacher_socratic",
+        "content": "If 9 teams are to have as many wins as possible, what is the maximum total number of wins these 9 teams can collectively have without exceeding the total of 240 wins in the tournament?",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "The maximum total number of wins that 9 teams can collectively have is limited by the total number of wins in the tournament, which is 240. To maximize the wins among these 9 teams, we assume they win as many games as possible, including all games they play against the remaining 7 weaker teams.\n\nEach of the 9 strong teams plays 7 × 2 = 14 games against the 7 weakest teams (since each pair plays twice), so the total number of wins the 9 teams can earn from these games is at most 9 × 14 = 126, but this counts only one side — actually, the total number of games between the 9 strong teams and the 7 weak ones is 9 × 7 × 2 = 126 games, so there are exactly 126 wins to be distributed. If the 9 teams win all of these games, they get 126 wins collectively from matches against the bottom 7.\n\nAdditionally, the 9 teams play among themselves: there are $\\binom{9}{2} = 36$ pairs, each playing twice, so $36 \\times 2 = 72$ games, producing 72 more wins to be distributed among them.\n\nThus, the maximum total wins the top 9 teams can have is 126 (from beating the weak teams) + 72 (from games among themselves) = 198 wins.",
+        "source": "tree_step",
+        "action": "socratic",
+        "truncated": false
+      },
+      {
+        "role": "teacher_hint",
+        "content": "Now that you know the top 9 teams can collectively have at most 198 wins, consider how these 198 wins would be distributed if they were spread as evenly as possible among the 9 teams. What is the maximum number of wins each of these 9 teams could have while still keeping their total at or below 198?",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "If the top 9 teams share 198 wins as evenly as possible, the average is $ \\frac{198}{9} = 22 $ wins per team. Since wins are integers, some teams can have 22 wins and others 21 or 22. To maximize the minimum high score, suppose as many as possible have 22. Indeed, $ 9 \\times 22 = 198 $, so it's possible for all 9 teams to have exactly 22 wins. Thus, 22 wins are not sufficient to guarantee advancement, since 9 teams could tie at 22 wins, but only 8 advance. Therefore, **at least 23 wins are needed to guarantee advancement**.\n\nFINAL ANSWER: 23",
+        "source": "tree_step",
+        "action": "hint",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The trajectory correctly calculates the total number of games (240) and focuses on the maximum wins 9 teams can collectively achieve. It determines that the top 9 teams can win at most 198 games (126 from games against the bottom 7, plus 72 from games among themselves). Since 198 ÷ 9 = 22, it's possible for all 9 teams to have 22 wins, meaning 22 wins do not guarantee advancement. Thus, 23 wins are required to ensure a top-8 finish, which matches the reference answer with valid reasoning."
+    },
+    "correct_rate": 0.85,
+    "total_rollouts": 20,
+    "tree_depth": 3,
+    "initial_self_step": "To determine the minimum number of wins needed to guarantee advancement, consider the worst-case scenario where as many teams as possible have a high number of wins. Since there are 16 teams and the top 8 advance, we need to find the smallest number of wins such that even in the most competitive case, a team with that many wins is guaranteed to be among the top 8.\n\nEach team plays every other team twice, so each team plays $15 \\times 2 = 30$ games. Thus, the maximum number of wins any team can have is 30.\n\nNow, suppose 9 teams win many games — we want to see how many wins could 9 teams possibly share while still making it impossible for all 9 to advance (since only 8 can). We aim to find the threshold $ w $ such that if a team has $ w $ wins, even if 8 other teams also have good records, they cannot all surpass or tie $ w $.",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "critique",
+      "socratic",
+      "hint"
+    ],
+    "teacher_turns": 3,
+    "mean_progress": 0.8333333333333334,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "critique": {
+        "visits": 6,
+        "q_value": 1.159722222222222,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly calculates the total number of games and total wins in the tournament, which is a necessary step toward applying the win-distribution constraint to bound the minimal securing wins.",
+          "parse_error": false
+        }
+      },
+      "socratic": {
+        "visits": 6,
+        "q_value": 1.128472222222222,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly calculates the number of internal games and wins among 9 teams and begins to account for external games, advancing the reasoning by quantifying a key part of the worst-case scenario.",
+          "parse_error": false
+        }
+      },
+      "hint": {
+        "visits": 4,
+        "q_value": 0.625,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly sets up the scenario of 9 teams with w wins and begins analyzing the total wins from games among these teams and against the weaker 7, advancing toward a meaningful bound on total possible wins.",
+          "parse_error": false
+        }
+      },
+      "self": {
+        "visits": 4,
+        "q_value": 0.890625,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly computes the total number of games and wins in the tournament, which is a useful step toward analyzing the distribution of wins and establishing a bound for guaranteed advancement.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 100,
+    "problem_id": 1388
+  },
+  "self_record": {
+    "problem": "3. At a basketball tournament, 16 teams participate, playing in a double round-robin format, meaning each team plays every other team twice. The top 8 teams advance to the next tournament. The ranking of the teams is determined based on the number of wins, and if multiple teams have the same number of wins, their relative ranking is determined by a draw. How many wins are minimally necessary for a team to secure advancement?",
+    "reference_answer": "23",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "To determine the minimum number of wins needed to guarantee advancement, consider the worst-case scenario where as many teams as possible accumulate a high number of wins. Since there are 16 teams, each team plays 15 other teams twice, so each team plays 30 games. The total number of games played in the tournament is $ \\binom{16}{2} \\times 2 = 120 \\times 2 = 240 $ games. Each game results in one win, so there are 240 wins distributed among the 16 teams.",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "To minimize the number of wins needed to guarantee advancement, consider the scenario where 9 teams are as strong as possible—since only the top 8 advance, we want to find the smallest number of wins such that even in the most competitive case, a team is guaranteed to be among the top 8. Suppose 9 teams win as many games as possible against the other 7 teams (the weaker half), but split their games among themselves. We need to compute the maximum number of wins that 9 teams can have, and then find the minimum wins that ensures a team is not in the bottom 8. Focus first on computing the maximum total wins the top 9 teams can achieve.",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "The 9 strongest teams play $ \\binom{9}{2} \\times 2 = 72 \\times 2 = 144 $ games among themselves, producing 144 wins. They also each play 7 other teams (the weakest 7) twice, so each of the 9 plays 14 games against the weaker teams, totaling $ 9 \\times 14 = 126 $ games. Since these are all wins for the top 9 against the bottom 7, they gain 126 additional wins. Thus, total wins by the top 9 teams = $ 144 + 126 = 270 $. But only 240 wins exist in total — contradiction. So maximum wins the top 9 can have is capped at 240. Now compute maximum equal wins for 9 teams without exceeding total wins.",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "The total number of wins in the tournament is 240, so the 9 teams cannot collectively have more than 240 wins. To maximize the minimum number of wins among these 9 teams (to find when advancement is no longer guaranteed), assume they win all games against the bottom 7 teams. The number of games between the top 9 and bottom 7 is $ 9 \\times 7 \\times 2 = 126 $, so the top 9 earn 126 wins from these games. The remaining $ 240 - 126 = 114 $ wins come from games among the top 9 themselves. These 114 wins are distributed among the 9 teams from their internal matchups. Thus, the maximum total wins the top 9 can have is $ 126 + 114 = 240 $. Now distribute these 114 internal wins as evenly as possible to maximize the minimum win total among the 9.",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "We now focus on distributing the 114 wins from the games among the top 9 teams as evenly as possible. These 114 wins come from the $ \\binom{9}{2} \\times 2 = 72 \\times 2 = 144 $ games played among the 9 teams — but wait: each game produces one win, so actually there are exactly 144 / 2 = 72 games? No — correction: no, each pair plays twice, so number of games is indeed $ \\binom{9}{2} \\times 2 = 144 $ games, producing **144 wins**, not 114.\n\nWait — this contradicts earlier. We said total wins in tournament is 240. Games between top 9 and bottom 7: $ 9 \\times 7 \\times 2 = 126 $ games → 126 wins (all going to top 9, assuming they sweep). Then games among top 9: $ \\binom{9}{2} \\times 2 = 144 $ games → 144 wins. But 126 + 144 = 270 > 240 — impossible.\n\nAh — here's the error: total number of games is $ \\binom{16}{2} \\times 2 = 120 \\times 2 = 240 $, correct. Now, split into three parts:\n\n1. Games among top 9: $ \\binom{9}{2} \\times 2 = 144 $ games\n2. Games among bottom 7: $ \\binom{7}{2} \\times 2 = 42 \\times 2 = 84 $ games\n3. Games between top 9 and bottom 7: $ 9 \\times 7 \\times 2 = 126 $ games\n\nNow check: 144 + 84 + 126 = 354 — way too big. This can't be.\n\nWait — mistake in calculation: $ \\binom{16}{2} = \\frac{16 \\times 15}{2} = 120 $. Since each pair plays twice, total games = $ 120 \\times 2 = 240 $. Correct.\n\nNow, number of games between top 9 and bottom 7: each of 9 teams plays each of 7 teams twice → $ 9 \\times 7 \\times 2 = 126 $ games.\n\nNumber of games within top 9: $ \\binom{9}{2} \\times 2 = \\frac{9 \\times 8}{2} \\times 2 = 36 \\times 2 = 72 $ games? Wait — no: $ \\binom{9}{2} = 36 $ pairs, each plays 2 games → 72 games.\n\nSimilarly, within bottom 7: $ \\binom{7}{2} = 21 $ pairs → $ 21 \\times 2 = 42 $ games.\n\nNow total: 72 (top 9 internal) + 42 (bottom 7 internal) + 126 (between) = 72 + 42 = 114; 114 + 126 = 240. Correct.\n\nSo:\n- 72 games among top 9 → 72 wins distributed among them.\n- 126 games between top 9 and bottom 7 → if top 9 win all, they get 126 wins.\n- So total wins for top 9 = 72 (internal) + 126 (vs bottom) = 198 wins.\n- The bottom 7 get their wins only from internal games: 42 games → 42 wins.\n\nTotal: 198 + 42 = 240 — correct.\n\nNow, we want to maximize the minimum number of wins among the 9 teams, so that even the weakest of these 9 has as many wins as possible. This creates the toughest competition for advancement — if 9 teams all have high wins, then 1 team among them will be 9th and not advance. So to find the minimal number of wins that guarantees advancement, we need to find the maximum possible value such that 9 teams could all have at least that many wins — then one more than that would guarantee being in top 8.\n\nBut since wins are integers, if it's possible for 9 teams to each have at least W wins, then W wins is not enough to guarantee advancement. So the minimal number to *guarantee* advancement is W+1, where W is the maximum integer such that 9 teams can each have ≥ W wins.\n\nSo let’s compute the maximum possible minimum win total among 9 teams, given they earn 198 total wins.\n\nTotal wins by top 9: 198.\n\nTo maximize the minimum number of wins per team, distribute 198 wins as evenly as possible among 9 teams.\n\n198 ÷ 9 = 22.\n\nSo each team can have exactly 22 wins.\n\nIs this achievable?\n\nYes — if the 72 internal games produce 72 wins, and the 126 inter-group games give 126 wins to the top 9, total 198.\n\nIf each of the 9 teams gets 22 wins, sum is 9 × 22 = 198 — perfect.\n\nCan each team go 22–8? Each team plays 30 games (15 opponents × 2).\n\n22 wins → 8 losses.\n\nIs it possible for all 9 teams to have 22 wins?\n\nThat would mean in their internal games (72 games), the win distribution must allow each team to get some wins from internal games and some from external.\n\nEach team plays:\n- 8 other top-9 teams twice → 16 games\n- 7 bottom-7 teams twice → 14 games\n\nSo each top team plays 14 games against bottom 7.\n\nIf they win all 14, they get 14 wins from weak teams.\n\nThen they need 8 more wins from their 16 games against other top 9 teams.\n\nIs it possible for each of the 9 teams to win 8 of their 16 internal games?\n\nTotal internal wins needed: 9 teams × 8 wins = 72 wins.\n\nBut there are exactly 72 internal games among the top 9 → 72 wins to distribute.\n\nSo yes — if each team wins exactly 8 of their 16 internal games, and wins all 14 games against the bottom 7, then each has 8 + 14 = 22 wins.\n\nIs such a win distribution possible? That is, can each team have exactly 8 wins in 16 games against the other top 9 teams?\n\nThis is equivalent to asking: in a double round-robin among 9 teams, can each team win exactly half of their internal games?\n\nEach team plays 16 internal games. 8 wins, 8 losses.\n\nTotal wins = 9 × 8 = 72, which equals total internal games — yes.\n\nAnd since the total number of wins equals the total available, and symmetry allows it (e.g., a regular tournament where every team has same record), such a configuration is possible in theory (even if draws or randomness decide rankings, but wins can be arranged equally).\n\nTherefore, it is possible for 9 teams to each have 22 wins.\n\nThus, a team with 22 wins might finish 9th and not advance.\n\nTherefore, 22 wins do **not** guarantee advancement.\n\nNow, can 9 teams each have 23 wins?\n\nTotal wins needed: 9 × 23 = 207.\n\nBut the top 9 can earn at most 198 wins (as calculated: 126 from bottom 7 + 72 from internal).\n\n207 > 198 — impossible.\n\nSo it is impossible for 9 teams to have 23 or more wins.\n\nTherefore, at most 8 teams can have 23 or more wins.\n\nHence, if a team has 23 wins, it must be among the top 8 — because at most 8 teams can have 23 or more.\n\nTherefore, 23 wins **guarantees** advancement.\n\nWe conclude:\n- 22 wins: not sufficient to guarantee advancement (possible to be 9th)\n- 23 wins: sufficient to guarantee advancement\n\nThus, the minimal number of wins needed to **secure** advancement is 23.\n\nFINAL ANSWER: 23",
+        "source": "rollout",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The trajectory correctly analyzes the worst-case scenario where 9 teams could each achieve 22 wins by winning all games against the bottom 7 and exactly half of their internal games, making 22 wins insufficient to guarantee advancement. It then shows that 23 wins is impossible for 9 teams due to a total win cap of 198 for the top 9, proving that at most 8 teams can have 23+ wins. Thus, 23 wins guarantees a top-8 finish. The logic is sound and matches the reference answer."
+    },
+    "correct_rate": 0.35,
+    "total_rollouts": 20,
+    "tree_depth": 3,
+    "initial_self_step": "To determine the minimum number of wins needed to guarantee advancement, consider the worst-case scenario where as many teams as possible accumulate a high number of wins. Since there are 16 teams, each team plays 15 other teams twice, so each team plays 30 games. The total number of games played in the tournament is $ \\binom{16}{2} \\times 2 = 120 \\times 2 = 240 $ games. Each game results in one win, so there are 240 wins distributed among the 16 teams.",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "self",
+      "self",
+      "self",
+      "rollout_self"
+    ],
+    "teacher_turns": 0,
+    "mean_progress": 0.5,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "self_sample_0": {
+        "visits": 5,
+        "q_value": 0.325,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly reframes the problem to focus on the maximum number of teams that could exceed a given win total, advancing toward a worst-case analysis for securing top-8 placement.",
+          "parse_error": false
+        }
+      },
+      "self_sample_1": {
+        "visits": 9,
+        "q_value": 0.7546296296296297,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student advances the reasoning by correctly framing the worst-case scenario involving 9 teams competing for advancement, and sets up a meaningful analysis of maximum wins among those 9, which is a key step toward finding the minimal guaranteed qualifying threshold.",
+          "parse_error": false
+        }
+      },
+      "self_sample_2": {
+        "visits": 3,
+        "q_value": 0.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "Student refines the problem by correctly reframing it to find the smallest w such that at most 7 teams can have more than w wins, advancing toward a worst-case distribution analysis.",
+          "parse_error": false
+        }
+      },
+      "self_sample_3": {
+        "visits": 3,
+        "q_value": 0.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student advances the reasoning by correctly reframing the problem to find the minimal w such that 9 teams cannot all have w or more wins, moving closer to applying a pigeonhole-style argument on win distribution.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 80,
+    "ablation": "search_only",
+    "branching": 4,
+    "teaching_enabled": false,
+    "search_enabled": true,
+    "problem_id": 1388,
+    "role_calls": {
+      "student_step": 21,
+      "evaluate_progress": 20,
+      "student_rollout": 19,
+      "check_solution": 15
+    }
+  }
+}

@@ -67,6 +67,7 @@ def main():
     locales=json.loads((ROOT/'site-content/locales.json').read_text())
     locales['showcase']=json.loads((ROOT/'site-content/showcase.json').read_text())
     landing=json.loads((ROOT/'site-content/landing.json').read_text())
+    challenges=json.loads((ROOT/'examples/online_challenges.json').read_text())
     if os.environ.get('PEDAGOGY_RELAY_URL'):landing['relayUrl']=os.environ['PEDAGOGY_RELAY_URL']
     for record in records:
         presentation=locales['cases'].get(record['id'])
@@ -87,7 +88,7 @@ def main():
         stage=Path(temp)/'dist';shutil.copytree(ROOT/'web',stage,ignore=shutil.ignore_patterns('README.md'))
         assets=stage/'assets';images=assets/'images';images.mkdir(exist_ok=True)
         dataset={'version':landing['version'],'records':records,'summary':summarize(records)}
-        for filename,name,value in [('demo-data.js','PEDAGOGY_DATA',dataset),('translations.js','PEDAGOGY_I18N',locales),('site-content.js','PEDAGOGY_SITE',landing)]:
+        for filename,name,value in [('demo-data.js','PEDAGOGY_DATA',dataset),('translations.js','PEDAGOGY_I18N',locales),('site-content.js','PEDAGOGY_SITE',landing),('challenge-data.js','PEDAGOGY_CHALLENGES',challenges)]:
             encoded=json.dumps(value,ensure_ascii=False).replace('\u2028','\\u2028').replace('\u2029','\\u2029')
             (assets/filename).write_text('window.'+name+' = '+encoded+';\n')
         generation_prompts={
@@ -101,7 +102,7 @@ def main():
                        'socratic':'Ask exactly ONE targeted question about the current bottleneck or assumption. Do not answer it or reveal the final answer.'}}
         (assets/'generation-prompts.js').write_text('window.PEDAGOGY_PROMPTS = '+json.dumps(generation_prompts,ensure_ascii=False)+';\n')
         (assets/'curated.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
-        for source,destination in [('README.md','user-guide.md'),('README.zh-CN.md','user-guide.zh-CN.md'),('CITATION.bib','CITATION.bib'),('docs/THIRD_PARTY.md','THIRD_PARTY.md')]:shutil.copyfile(ROOT/source,assets/destination)
+        for source,destination in [('README.md','user-guide.md'),('README.zh-CN.md','user-guide.zh-CN.md'),('CITATION.bib','CITATION.bib'),('docs/THIRD_PARTY.md','THIRD_PARTY.md'),('docs/online-challenges.md','online-challenges.md'),('examples/challenge_seeds.json','challenge_seeds.json')]:shutil.copyfile(ROOT/source,assets/destination)
         for language in ['zh','en']:
             for method,id_prefix in [('master','master-3f767'),('edumcts','edu-b327')]:
                 record=next(r for r in records if r['id'].startswith(id_prefix))

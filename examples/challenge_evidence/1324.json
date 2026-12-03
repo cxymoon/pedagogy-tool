@@ -1,0 +1,199 @@
+{
+  "source_run_sha256": {
+    "output/run_1800_r20_d10/raw_search_results.json": "6474c1afc59c65e538e5cb4d42f46e7a6b067b6b6c1d910313a124aae7654d9a",
+    "output/ablation/search_only_1080_r20_d10/raw_search_results.json": "d7265cb1d4a4cba60bced73663cfa6cc8e751e26429800e10d8ccf0a905dd990"
+  },
+  "edu_source_index": 1324,
+  "self_source_index": 764,
+  "edu_record": {
+    "problem": "Shapovalov A.V.\n\nLet's call a median of a system of $2 n$ points on a plane a line that passes through exactly two of them, with an equal number of points on either side of the line. What is the smallest number of medians that a system of $2 n$ points can have, given that no three points lie on the same line?",
+    "reference_answer": "n",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "Consider a system of $2n$ points in general position (no three collinear). A median line must pass through exactly two points and leave $n-1$ points on each side. To minimize the number of such medians, we need to maximize collinearity constraints without violating the \"no three on a line\" rule. Thus, every pair defines a line, but only those with exactly $n-1$ points on each side are medians. We seek the configuration minimizing such balanced pairs.",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "teacher_hint",
+        "content": "Consider arranging the points in convex position — for instance, as a convex 2n-gon. In such a configuration, which pairs of points define a line with exactly n−1 points on each side?",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "In a convex $2n$-gon, consider a line passing through two vertices. Such a line divides the remaining $2n-2$ points into two chains along the polygon. The number of points on each side of the line depends on the number of vertices between the two chosen points along the boundary. For the line to be a median, there must be exactly $n-1$ points on each side. This occurs precisely when the two points are separated by exactly $n-1$ other points along the polygon boundary — that is, when they are opposite vertices in the $2n$-gon.\n\nThus, in a regular convex $2n$-gon, the only candidate median lines are those connecting diametrically opposite pairs.",
+        "source": "tree_step",
+        "action": "hint",
+        "truncated": false
+      },
+      {
+        "role": "teacher_socratic",
+        "content": "How many such pairs of opposite vertices exist in a convex $2n$-gon, and are the lines through these pairs guaranteed to have exactly $n-1$ points on each side?",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "In a convex $2n$-gon, there are exactly $n$ pairs of diametrically opposite vertices, since each vertex has a unique opposite, and each pair is counted once. For each such pair, the line through them passes through two points and separates the remaining $2n-2$ points into two chains of $n-1$ points each, one on each side of the line, due to the convexity and symmetry. Thus, each of these $n$ lines satisfies the condition of being a median.\n\nTherefore, in this configuration, there are at least $n$ medians.",
+        "source": "tree_step",
+        "action": "socratic",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "To determine whether fewer than $n$ medians are possible, consider that any configuration of $2n$ points in general position must still admit pairs of points whose connecting line has $n-1$ points on each side. The convex $2n$-gon achieves exactly $n$ such median lines. Now, suppose a non-convex configuration could reduce this number. However, by the ham-sandwich-type arguments or duality principles in discrete geometry, every pair of points defines a directed line, and the number of balanced separations (with $n-1$ on each side) is constrained by combinatorial continuity — implying at least $n$ such balanced pairs must exist. \n\nThus, $n$ is the minimum possible number of medians.\n\nFINAL ANSWER: $n$",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The trajectory correctly analyzes the problem by considering a convex 2n-gon configuration, identifies that exactly n pairs of opposite vertices yield median lines with n-1 points on each side, and argues that this configuration achieves n medians. It further attempts to justify minimality by invoking combinatorial continuity and geometric principles, concluding that fewer than n medians is impossible. Although the final justification could be more rigorous, the core reasoning leading to the cor"
+    },
+    "correct_rate": 0.85,
+    "total_rollouts": 20,
+    "tree_depth": 3,
+    "initial_self_step": "Consider a system of $2n$ points in general position (no three collinear). A median line must pass through exactly two points and leave $n-1$ points on each side. To minimize the number of such medians, we need to maximize collinearity constraints without violating the \"no three on a line\" rule. Thus, every pair defines a line, but only those with exactly $n-1$ points on each side are medians. We seek the configuration minimizing such balanced pairs.",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "hint",
+      "socratic",
+      "self"
+    ],
+    "teacher_turns": 2,
+    "mean_progress": 0.8333333333333334,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "hint": {
+        "visits": 7,
+        "q_value": 1.1845238095238095,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly identifies that in a convex 2n-gon, only pairs of opposite vertices can form median lines, representing a useful advance toward determining the minimal number of medians.",
+          "parse_error": false
+        }
+      },
+      "self": {
+        "visits": 4,
+        "q_value": 0.90625,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student advances by analyzing how the arrangement of points affects balance across a line AB, introducing the idea of angular order to frame the problem, which is a useful step toward minimizing medians.",
+          "parse_error": false
+        }
+      },
+      "critique": {
+        "visits": 5,
+        "q_value": 0.975,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student corrected the flawed focus on collinearity and moved toward a valid geometric configuration (convex 2n-gon), identifying that medians correspond to antipodal chords when arcs have n−1 points, representing a modest but real advance in reasoning.",
+          "parse_error": false
+        }
+      },
+      "socratic": {
+        "visits": 4,
+        "q_value": 0.90625,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly identifies that for each point, rotating a line through it yields a median via continuity, establishing that every point lies on at least one median, which is a meaningful step toward proving the minimum number of medians is at least n.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 96,
+    "problem_id": 1324
+  },
+  "self_record": {
+    "problem": "Shapovalov A.V.\n\nLet's call a median of a system of $2 n$ points on a plane a line that passes through exactly two of them, with an equal number of points on either side of the line. What is the smallest number of medians that a system of $2 n$ points can have, given that no three points lie on the same line?",
+    "reference_answer": "n",
+    "best_trajectory": null,
+    "best_reward": 0.0,
+    "best_verifier": null,
+    "correct_rate": 0.0,
+    "total_rollouts": 20,
+    "tree_depth": 2,
+    "initial_self_step": "Consider a system of $2n$ points in general position (no three collinear). A median is a line through two points with $n-1$ points on each side. To minimize the number of medians, arrange the points so that as few such balanced lines exist as possible. The minimum occurs when the points are in convex position, e.g., a convex $2n$-gon. In this case, only the opposite pairs can form medians. Each pair of opposite edges or diagonals may qualify.\n\nWait — need to analyze how many such lines actually satisfy the median condition. Focus first on small $n$. Try $n = 1$: 2 points. Only one line, no other points, so $0$ on each side. This satisfies the definition: line through two points, $0$ on each side. So it is a median. Thus, for $n=1$, number of medians is at least 1.\n\nBut we want the *smallest* number possible over all configurations. For $n=1$, only one configuration (up to geometry), so minimum is 1.\n\nNow try $n=2$: 4 points. No three collinear. Suppose they form a convex quadrilateral. There are $\\binom{4}{2} = 6$ lines through pairs, but we consider only those with exactly $n-1 = 1$ point on each side.\n\nPick a line through two points. When does it have one point on each side?\n\nIn convex quadrilateral $ABCD$, consider diagonal $AC$: it has $B$ and $D$ on opposite sides → yes, one on each side. Similarly, diagonal $BD$: same. Now consider side $AB$: points $C$ and $D$ — depending on shape, both might be on the same side of line $AB$. Indeed, in",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "self",
+      "self"
+    ],
+    "teacher_turns": 0,
+    "mean_progress": 0.5,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "self_sample_0": {
+        "visits": 5,
+        "q_value": 0.05,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly analyzes the n=2 case by eliminating edges as medians and identifying the two diagonals as valid medians, advancing toward the correct minimal count with a valid geometric argument.",
+          "parse_error": false
+        }
+      },
+      "self_sample_1": {
+        "visits": 5,
+        "q_value": 0.05,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly analyzes the n=2 case by eliminating sides of the quadrilateral as medians and identifying the two diagonals as valid medians, advancing toward the correct minimal count.",
+          "parse_error": false
+        }
+      },
+      "self_sample_2": {
+        "visits": 5,
+        "q_value": 0.05,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly analyzes the n=2 case in convex position, identifying that only the two diagonals are medians, which advances understanding toward the general pattern.",
+          "parse_error": false
+        }
+      },
+      "self_sample_3": {
+        "visits": 5,
+        "q_value": 0.0125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student autonomously refined their analysis by correctly eliminating sides of the quadrilateral as potential medians and confirming that only the two diagonals qualify, advancing toward the insight that fewer medians occur in convex position.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 59,
+    "ablation": "search_only",
+    "branching": 4,
+    "teaching_enabled": false,
+    "search_enabled": true,
+    "problem_id": 1324,
+    "role_calls": {
+      "student_step": 21,
+      "evaluate_progress": 20,
+      "student_rollout": 12
+    }
+  }
+}

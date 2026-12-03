@@ -45,6 +45,39 @@ def main():
             c.js("document.querySelector('[data-site-language=en]').click()")
             assert 'Your question' in c.js("document.querySelector('h1').textContent")
             c.screenshot('docs/assets/live-en.png')
+            # Loading reviewed questions fills inputs only; no model request starts.
+            c.js(FIXTURE)
+            assert c.js("document.querySelectorAll('#challenge-select option').length")==7
+            c.js("document.querySelector('#api-key').value='qa-not-a-secret';document.querySelector('#model').value='qa-fixture';document.querySelector('#api-url').value='https://api.example/v1';document.querySelector('#challenge-select').value='tetrahedron';document.querySelector('#challenge-select').dispatchEvent(new Event('change'));document.querySelector('#challenge-profile').value='original';document.querySelector('#load-challenge').click()")
+            assert c.js("window.qaRequests.length")==0
+            assert 'tetrahedron' in c.js("document.querySelector('#problem').value")
+            assert c.js("document.querySelector('#rollouts').value")=='20'
+            assert c.js("document.querySelector('#depth').value")=='10'
+            assert c.js("document.querySelector('[name=mode]:checked').value")=='tree'
+            assert c.js("document.querySelector('#api-key').value")=='qa-not-a-secret'
+            assert c.js("document.querySelector('#live-download').disabled")
+            assert '20/20' in c.js("document.querySelector('#challenge-stats').textContent")
+            c.js("document.querySelector('#challenge-language').value='zh';document.querySelector('#challenge-with-reference').checked=false;document.querySelector('#challenge-profile').value='quick';document.querySelector('#load-challenge').click()")
+            assert '正四面体' in c.js("document.querySelector('#problem').value")
+            assert c.js("document.querySelector('#reference').value")==''
+            assert c.js("document.querySelector('#rollouts').value")=='8'
+            assert c.js("document.querySelector('#depth').value")=='4'
+            c.js("document.querySelector('[data-site-language=zh]').click()")
+            assert c.js("document.querySelector('#challenge-select').value")=='tetrahedron'
+            assert c.js("document.querySelector('#api-key').value")=='qa-not-a-secret'
+            assert c.js("window.qaRequests.length")==0
+            # Shareable links select only public IDs/budgets; they never generate.
+            c.send('Page.navigate',{'url':(ROOT/'dist/live.html').as_uri()+'?mode=tree&challenge=positive-recurrence&profile=original'})
+            c.wait("document.querySelector('#challenge-select')?.value==='positive-recurrence' && document.querySelector('#problem').value.length>0")
+            assert c.js("document.querySelector('#depth').value")=='10'
+            assert c.js("document.querySelector('#api-key').value")==''
+            assert c.js("document.querySelector('#live-download').disabled")
+            c.send('Page.navigate',{'url':(ROOT/'dist/live.html').as_uri()+'?challenge=tetrahedron&profile=invalid'})
+            c.wait("document.querySelector('#challenge-select')?.value==='tetrahedron' && document.querySelector('#problem').value.length>0")
+            assert c.js("document.querySelector('#rollouts').value")=='8'
+            c.send('Page.navigate',{'url':(ROOT/'dist/live.html').as_uri()})
+            c.wait("!!window.PedagogyLive && document.querySelector('#run').textContent.length>0")
+            c.js("document.querySelector('[data-site-language=en]').click()")
             c.js(FIXTURE)
             c.js("document.querySelector('#api-url').value='https://api.example/v1';document.querySelector('#api-key').value='qa-not-a-secret';document.querySelector('#model').value='qa-fixture';document.querySelector('#problem').value='Solve x + 2 = 5.';document.querySelector('#reference').value='3';")
             c.js("document.querySelector('#run').click()")
@@ -72,6 +105,17 @@ def main():
                 if n['parent_id']:assert any(p['node_id']==n['parent_id'] for p in result['tree'])
             c.js("document.querySelector('[data-live-tab=tree]').click();document.querySelector('#live-graph [data-node]').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
             assert not c.js("document.querySelector('#live-node').hidden")
+            # Switching questions clears the previous result and keeps API settings.
+            old_calls=c.js("window.qaRequests.length")
+            c.js("document.querySelector('#challenge-select').value='weighted-hemisphere';document.querySelector('#challenge-select').dispatchEvent(new Event('change'));document.querySelector('#load-challenge').click()")
+            assert c.js("window.qaRequests.length")==old_calls
+            assert c.js("document.querySelector('#live-preview').textContent")==''
+            assert c.js("document.querySelectorAll('.live-turn').length")==0
+            assert c.js("document.querySelector('#live-graph').children.length")==0
+            assert c.js("document.querySelector('#live-verdict').hidden")
+            assert c.js("document.querySelector('#live-download').disabled")
+            assert c.js("document.querySelector('#api-key').value")=='qa-not-a-secret'
+            c.js("document.querySelector('#problem').value='Solve x + 2 = 5.';document.querySelector('#reference').value='3'")
             # A completed but rejected run is visible and marked non-retained.
             c.js("window.qaWrong=true;document.querySelector('#rollouts').value=1;document.querySelector('#reference').value='';document.querySelector('#run').click()")
             c.wait("document.querySelector('#run-state').textContent==='Complete'")
@@ -110,7 +154,7 @@ def main():
                     assert c.js("document.documentElement.scrollWidth<=innerWidth")
             assert not c.errors,c.errors
             assert not c.failed,c.failed
-            report={'version':c.js('window.PEDAGOGY_SITE.version'),'browser':'Chromium 145','api':'intercepted chat-completion fixtures; no paid requests','checks':['browser direct generation','eight-rollout UCT search','all four actions and visit conservation','initial-correct early termination','invalid evaluator fails closed','401 error redaction','cancellation aborts fetch','proxy transport','native/Alpaca/ShareGPT/Markdown exports','no credentials in storage or exports','bilingual responsive interface'],'errors':c.errors,'failed_requests':c.failed}
+            report={'version':c.js('window.PEDAGOGY_SITE.version'),'browser':'Chromium 145','api':'intercepted chat-completion fixtures; no paid requests','checks':['six reviewed question inputs and archived counts','original/quick budgets and Chinese question loading','reference opt-out and API-field preservation','deep links never trigger generation','switching questions clears all prior results','browser direct generation','eight-rollout UCT search','all four actions and visit conservation','initial-correct early termination','invalid evaluator fails closed','401 error redaction','cancellation aborts fetch','proxy transport','native/Alpaca/ShareGPT/Markdown exports','no credentials in storage or exports','bilingual responsive interface'],'errors':c.errors,'failed_requests':c.failed}
             (ROOT/'docs/live-browser-qa.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
         finally:
             process.terminate()

@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.6.0 — Unreleased
+## 0.7.0 — 2026-12-03
+
+- Add six retained questions with archived teaching/self-only rollout counts and reviewed references.
+- Load questions from bilingual pickers or direct links without starting API requests.
+- Offer quick and original rollout/depth budgets, reference opt-out and fresh-result isolation.
+- Package original records, source hashes, CLI inputs and selection notes.
+
+## 0.6.0 — 2026-12-03
 
 - Make teaching/student exchanges the primary example view, alongside a persistent selected-path map.
 - Feature the archived proof-completion case with hint, critique and Socratic exchanges.

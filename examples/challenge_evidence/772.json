@@ -1,0 +1,232 @@
+{
+  "source_run_sha256": {
+    "output/run_1800_r20_d10/raw_search_results.json": "6474c1afc59c65e538e5cb4d42f46e7a6b067b6b6c1d910313a124aae7654d9a",
+    "output/ablation/search_only_1080_r20_d10/raw_search_results.json": "d7265cb1d4a4cba60bced73663cfa6cc8e751e26429800e10d8ccf0a905dd990"
+  },
+  "edu_source_index": 772,
+  "self_source_index": 450,
+  "edu_record": {
+    "problem": "2. Given a positive number $x$ satisfies\n$$\nx^{10}+x^{5}+\\frac{1}{x^{5}}+\\frac{1}{x^{10}}=15250 \\text {. }\n$$\n\nThen the value of $x+\\frac{1}{x}$ is . $\\qquad$",
+    "reference_answer": "3",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "Let $ y = x^5 + \\frac{1}{x^5} $. Then the given equation becomes:  \n$$\nx^{10} + x^5 + \\frac{1}{x^5} + \\frac{1}{x^{10}} = \\left(x^{10} + \\frac{1}{x^{10}}\\right) + \\left(x^5 + \\frac{1}{x^5}\\right) = 15250.\n$$\nNote that $ x^{10} + \\frac{1}{x^{10}} = \\left(x^5 + \\frac{1}{x^5}\\right)^2 - 2 $, so:\n$$\nx^{10} + \\frac{1}{x^{10}} = y^2 - 2.\n$$\nSubstituting, we get:\n$$\ny^2 - 2 + y = 15250.\n$$\nSo:\n$$\ny^2 + y - 15252 = 0.\n$$",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "teacher_critique",
+        "content": "The substitution $ y = x^5 + \\frac{1}{x^5} $ is valid, and the identity $ x^{10} + \\frac{1}{x^{10}} = y^2 - 2 $ is correct. The derived quadratic $ y^2 + y - 15252 = 0 $ is accurate. However, before proceeding, verify that the discriminant of this quadratic yields a positive real solution for $ y $, and ensure $ y \\geq 2 $ (since $ x^5 + \\frac{1}{x^5} \\geq 2 $ for $ x > 0 $ by AM-GM), to maintain consistency with $ x $ being positive.",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Compute the discriminant of the quadratic equation $ y^2 + y - 15252 = 0 $:  \n$$\n\\Delta = 1^2 - 4(1)(-15252) = 1 + 61008 = 61009.\n$$\nNow check if $ \\sqrt{61009} $ is an integer. Try $ 247^2 = 61009 $? Compute:  \n$ 247^2 = (250 - 3)^2 = 62500 - 1500 + 9 = 61009 $. Yes.  \nSo the roots are:  \n$$\ny = \\frac{-1 \\pm 247}{2}.\n$$\nThus, $ y = \\frac{246}{2} = 123 $ or $ y = \\frac{-248}{2} = -124 $.  \nSince $ x > 0 $, $ y = x^5 + \\frac{1}{x^5} \\geq 2 $, so $ y = 123 $.",
+        "source": "tree_step",
+        "action": "critique",
+        "truncated": false
+      },
+      {
+        "role": "teacher_hint",
+        "content": "Now let $ z = x + \\frac{1}{x} $, and consider how $ x^5 + \\frac{1}{x^5} $ can be expressed in terms of $ z $.",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Let $ z = x + \\frac{1}{x} $. We know that powers of $ x + \\frac{1}{x} $ can generate expressions for $ x^n + \\frac{1}{x^n} $. Specifically, we can use the identity:\n\n$$\nx^5 + \\frac{1}{x^5} = z^5 - 5z^3 + 5z.\n$$\n\nSince $ x^5 + \\frac{1}{x^5} = 123 $, we substitute to get:\n\n$$\nz^5 - 5z^3 + 5z = 123.\n$$",
+        "source": "tree_step",
+        "action": "hint",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "We are given the equation:\n\n$$\nz^5 - 5z^3 + 5z = 123,\n$$\n\nand we want to solve for $ z = x + \\frac{1}{x} $, where $ x > 0 $. Since $ x > 0 $, by AM-GM, $ z = x + \\frac{1}{x} \\geq 2 $, with equality iff $ x = 1 $. So we are looking for real solutions $ z \\geq 2 $.\n\nLet’s define:\n\n$$\nf(z) = z^5 - 5z^3 + 5z.\n$$\n\nWe compute $ f(z) $ for small integer values starting from $ z = 2 $:\n\n- $ z = 2 $:  \n  $ f(2) = 32 - 5(8) + 5(2) = 32 - 40 + 10 = 2 $\n\n- $ z = 3 $:  \n  $ f(3) = 243 - 5(27) + 5(3) = 243 - 135 + 15 = 123 $\n\nExactly! $ f(3) = 123 $. So $ z = 3 $ is a solution.\n\nNow check if there are other real solutions $ z \\geq 2 $. Consider the derivative:\n\n$$\nf'(z) = 5z^4 - 15z^2 + 5 = 5(z^4 - 3z^2 + 1).\n$$\n\nSet $ u = z^2 $, then $ u^2 - 3u + 1 $, discriminant $ 9 - 4 = 5 $, roots $ u = \\frac{3 \\pm \\sqrt{5}}{2} $, both positive. So $ f'(z) = 0 $ at four points (symmetric), but for $ z > 0 $, two critical points.\n\nBut since $ f(2) = 2 $, $ f(3) = 123 $, and $ f(z) \\to \\infty $ as $ z \\to \\infty $, and $ f'(z) > 0 $ for $ z > \\sqrt{\\frac{3 + \\sqrt{5}}{2}} \\approx \\sqrt{2.618} \\approx 1.6 $, so $ f(z) $ is increasing for $ z > 1.6 $. Thus, $ f(z) $ is strictly increasing on $ [2, \\infty) $, so only one solution: $ z = 3 $.\n\nTherefore, the only solution satisfying $ z \\geq 2 $ is $ z = 3 $.\n\nFINAL ANSWER: 3",
+        "source": "rollout",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The trajectory correctly defines substitutions and uses valid algebraic identities. It solves the quadratic for $ y = x^5 + \\frac{1}{x^5} $, selects the positive root $ y = 123 $ consistent with $ x > 0 $, then expresses $ x^5 + \\frac{1}{x^5} $ in terms of $ z = x + \\frac{1}{x} $ using the correct polynomial identity. Testing integer values yields $ z = 3 $ as a solution, and monotonicity of the function for $ z \\geq 2 $ ensures uniqueness. All steps are logically sound and fully solve the probl"
+    },
+    "correct_rate": 1.0,
+    "total_rollouts": 20,
+    "tree_depth": 2,
+    "initial_self_step": "Let $ y = x^5 + \\frac{1}{x^5} $. Then the given equation becomes:  \n$$\nx^{10} + x^5 + \\frac{1}{x^5} + \\frac{1}{x^{10}} = \\left(x^{10} + \\frac{1}{x^{10}}\\right) + \\left(x^5 + \\frac{1}{x^5}\\right) = 15250.\n$$\nNote that $ x^{10} + \\frac{1}{x^{10}} = \\left(x^5 + \\frac{1}{x^5}\\right)^2 - 2 $, so:\n$$\nx^{10} + \\frac{1}{x^{10}} = y^2 - 2.\n$$\nSubstituting, we get:\n$$\ny^2 - 2 + y = 15250.\n$$\nSo:\n$$\ny^2 + y - 15252 = 0.\n$$",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "critique",
+      "hint",
+      "rollout_self"
+    ],
+    "teacher_turns": 2,
+    "mean_progress": 0.75,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "socratic": {
+        "visits": 5,
+        "q_value": 1.1375,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly solves the quadratic to find y = 123 or -124, and justifiably selects y = 123 using positivity; this is a useful step forward but does not yet connect to x + 1/x.",
+          "parse_error": false
+        }
+      },
+      "critique": {
+        "visits": 5,
+        "q_value": 1.15,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly computes the discriminant, verifies it is a perfect square, solves for y, and justifiably selects the positive root y = 123 based on the constraint y ≥ 2, advancing the solution meaningfully.",
+          "parse_error": false
+        }
+      },
+      "hint": {
+        "visits": 5,
+        "q_value": 1.1375,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly solves the quadratic to find y = 123 and justifies selecting the positive root, advancing the solution meaningfully toward the final answer.",
+          "parse_error": false
+        }
+      },
+      "self": {
+        "visits": 5,
+        "q_value": 1.1375,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly solves the quadratic to find y = 123, discarding the negative root based on positivity of x, which is a useful advance toward finding x + 1/x.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 98,
+    "problem_id": 772
+  },
+  "self_record": {
+    "problem": "2. Given a positive number $x$ satisfies\n$$\nx^{10}+x^{5}+\\frac{1}{x^{5}}+\\frac{1}{x^{10}}=15250 \\text {. }\n$$\n\nThen the value of $x+\\frac{1}{x}$ is . $\\qquad$",
+    "reference_answer": "3",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "Let $ y = x^5 + \\frac{1}{x^5} $. Then the given equation becomes:  \n$$\nx^{10} + x^5 + \\frac{1}{x^5} + \\frac{1}{x^{10}} = \\left(x^{10} + \\frac{1}{x^{10}}\\right) + \\left(x^5 + \\frac{1}{x^5}\\right) = 15250.\n$$\nNote that $ x^{10} + \\frac{1}{x^{10}} = \\left(x^5 + \\frac{1}{x^5}\\right)^2 - 2 $, so:\n$$\nx^{10} + \\frac{1}{x^{10}} = y^2 - 2.\n$$\nSubstituting, we get:\n$$\ny^2 - 2 + y = 15250.\n$$\nSo:\n$$\ny^2 + y - 15252 = 0.\n$$",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Solve the quadratic equation $ y^2 + y - 15252 = 0 $ using the quadratic formula:  \n$$\ny = \\frac{-1 \\pm \\sqrt{1^2 + 4 \\cdot 15252}}{2} = \\frac{-1 \\pm \\sqrt{1 + 61008}}{2} = \\frac{-1 \\pm \\sqrt{61009}}{2}.\n$$\nNow compute $ \\sqrt{61009} $. Note that $ 247^2 = 61009 $, since $ 250^2 = 62500 $ and testing nearby values gives $ 247 \\times 247 = 61009 $.  \nThus,\n$$\ny = \\frac{-1 \\pm 247}{2}.\n$$\nSince $ x > 0 $, $ y = x^5 + \\frac{1}{x^5} > 0 $, so take the positive root:\n$$\ny = \\frac{-1 + 247}{2} = \\frac{246}{2} = 123.\n$$\nSo $ x^5 + \\frac{1}{x^5} = 123 $.",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Let $ z = x + \\frac{1}{x} $. We aim to find $ z $.  \nWe know that powers of $ x + \\frac{1}{x} $ can generate expressions like $ x^n + \\frac{1}{x^n} $. Specifically, define a sequence $ a_n = x^n + \\frac{1}{x^n} $. Then $ a_0 = 2 $, $ a_1 = z $, and the recurrence:\n$$\na_{n+1} = z \\cdot a_n - a_{n-1}.\n$$\nWe already have $ a_5 = 123 $. Use the recurrence to express $ a_5 $ in terms of $ z $. First compute $ a_2, a_3, a_4, a_5 $ using the recurrence:\n- $ a_2 = z \\cdot a_1 - a_0 = z^2 - 2 $,\n- $ a_3 = z \\cdot a_2 - a_1 = z(z^2 - 2) - z = z^3 - 3z $,\n- $ a_4 = z \\cdot a_3 - a_2 = z(z^3 - 3z) - (z^2 - 2) = z^4 - 4z^2 + 2 $,\n- $ a_5 = z \\cdot a_4 - a_3 = z(z^4 - 4z^2 + 2) - (z^3 - 3z) = z^5 - 5z^3 + 5z $.\n\nSet $ a_5 = 123 $:\n$$\nz^5 - 5z^3 + 5z = 123.\n$$",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "We have the equation:\n\n$$\nz^5 - 5z^3 + 5z = 123.\n$$\n\nFactor out $ z $:\n\n$$\nz(z^4 - 5z^2 + 5) = 123.\n$$\n\nWe seek a positive real number $ z = x + \\frac{1}{x} $. Since $ x > 0 $, by AM-GM, $ x + \\frac{1}{x} \\geq 2 $, so $ z \\geq 2 $. Try small integer values of $ z $ greater than or equal to 2.\n\nTry $ z = 3 $:\n\n$$\nz^5 - 5z^3 + 5z = 243 - 5(27) + 15 = 243 - 135 + 15 = 123.\n$$\n\nYes! It satisfies the equation.\n\nSo $ z = 3 $ is a solution.\n\nNow check if there are other possible real solutions. Consider the function:\n\n$$\nf(z) = z^5 - 5z^3 + 5z.\n$$\n\nCompute derivative:\n\n$$\nf'(z) = 5z^4 - 15z^2 + 5 = 5(z^4 - 3z^2 + 1).\n$$\n\nSet $ u = z^2 $, then $ u^2 - 3u + 1 $, discriminant $ 9 - 4 = 5 $, roots $ \\frac{3 \\pm \\sqrt{5}}{2} $, both positive. So $ f'(z) = 0 $ at four points (symmetric), but for $ z > 0 $, two critical points. However, since $ f(z) $ is increasing for large $ z $, and we already have $ f(3) = 123 $, and $ f(z) $ is strictly increasing for $ z > \\sqrt{(3+\\sqrt{5})/2} \\approx \\sqrt{2.618} \\approx 1.6 $, actually $ f(z) $ is increasing for $ z \\geq 2 $.\n\nCheck $ f(2) = 32 - 5(8) + 10 = 32 - 40 + 10 = 2 < 123 $\n\n$ f(3) = 123 $, as shown.\n\n$ f(4) = 1024 - 5(64) + 20 = 1024 - 320 + 20 = 724 > 123 $\n\nSince $ f(z) $ is continuous and strictly increasing for $ z > 0 $ beyond a point, and only crosses 123 at $ z = 3 $, this is the only positive real solution satisfying the equation in the domain $ z \\geq 2 $.\n\nThus, the only valid solution is $ z = 3 $.\n\nFINAL ANSWER: 3",
+        "source": "rollout",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The trajectory correctly defines substitutions and uses algebraic identities to reduce the given equation to a quadratic in y = x^5 + 1/x^5, solves it to find y = 123, then uses the recurrence for a_n = x^n + 1/x^n to express a_5 in terms of z = x + 1/x. It derives the correct quintic equation, verifies z = 3 satisfies it, and argues uniqueness via monotonicity for z >= 2 (using AM-GM). All steps are valid and lead to the correct final answer of 3."
+    },
+    "correct_rate": 1.0,
+    "total_rollouts": 20,
+    "tree_depth": 2,
+    "initial_self_step": "Let $ y = x^5 + \\frac{1}{x^5} $. Then the given equation becomes:  \n$$\nx^{10} + x^5 + \\frac{1}{x^5} + \\frac{1}{x^{10}} = \\left(x^{10} + \\frac{1}{x^{10}}\\right) + \\left(x^5 + \\frac{1}{x^5}\\right) = 15250.\n$$\nNote that $ x^{10} + \\frac{1}{x^{10}} = \\left(x^5 + \\frac{1}{x^5}\\right)^2 - 2 $, so:\n$$\nx^{10} + \\frac{1}{x^{10}} = y^2 - 2.\n$$\nSubstituting, we get:\n$$\ny^2 - 2 + y = 15250.\n$$\nSo:\n$$\ny^2 + y - 15252 = 0.\n$$",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "self",
+      "self",
+      "rollout_self"
+    ],
+    "teacher_turns": 0,
+    "mean_progress": 0.75,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "self_sample_0": {
+        "visits": 5,
+        "q_value": 1.1375,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly solves the quadratic to find y = 123, advancing the solution by obtaining a key intermediate value needed to eventually find x + 1/x.",
+          "parse_error": false
+        }
+      },
+      "self_sample_1": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly solves the quadratic for y and identifies the positive solution y = 123 based on the positivity of x, representing a modest but real advance in the solution state.",
+          "parse_error": false
+        }
+      },
+      "self_sample_2": {
+        "visits": 5,
+        "q_value": 1.15,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly solves the quadratic to find y = 123, a necessary step that advances the solution state by determining the value of the substituted variable.",
+          "parse_error": false
+        }
+      },
+      "self_sample_3": {
+        "visits": 5,
+        "q_value": 1.125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly solves the quadratic to find y = 123 or y = -124, and justifiably selects y = 123 based on positivity, advancing the solution meaningfully but not yet reaching x + 1/x.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 84,
+    "ablation": "search_only",
+    "branching": 4,
+    "teaching_enabled": false,
+    "search_enabled": true,
+    "problem_id": 772,
+    "role_calls": {
+      "student_step": 21,
+      "evaluate_progress": 20,
+      "student_rollout": 20,
+      "check_solution": 20
+    }
+  }
+}

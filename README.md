@@ -39,6 +39,8 @@ Direct augmentation normally uses four model calls. Tree augmentation uses more 
 
 The **GitHub Pages website** runs the form. Enable **Settings → Pages → Source → GitHub Actions** once; subsequent pushes to `main` build and publish it automatically. [Deployment status](https://github.com/cxymoon/pedagogy-tool/actions/workflows/pages.yml) · [Deployment guide](docs/deployment.md).
 
+Try [six reviewed questions from the retained dataset](docs/online-challenges.md) directly in the workbench. Start with the [tetrahedron problem](https://cxymoon.github.io/pedagogy-tool/live.html?mode=tree&challenge=tetrahedron&profile=original): its archived teaching search had 20/20 verifier-accepted rollouts, versus 4/20 for self-only search at the same budget. Loading a question starts no requests; your API generates a fresh interaction.
+
 ## Explore the examples
 
 Open **Examples**, choose an augmentation mode and a saved question, then click **Next step**. Teacher feedback and the student’s response appear together, alongside a stage rail and selected-path map. Bottleneck and outcome notes make each exchange readable; action comparisons expose actual successor reasoning. The full tree and original responses remain inspectable. Language switches preserve progress.

@@ -8,6 +8,35 @@
   const t=key=>window.PEDAGOGY_SITE.ui[key]?.[zh()?'zh':'en']||key;
   const label=a=>({self:zh()?'自主继续':'Self',hint:zh()?'提示':'Hint',critique:zh()?'检查':'Critique',socratic:zh()?'提问':'Question',guidance:zh()?'引导':'Guidance'})[a]||a;
   const math=el=>window.renderMathInElement?.(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,trust:false});
+  const challenges=window.PEDAGOGY_CHALLENGES?.records||[];
+  const challenge=()=>challenges.find(r=>r.id===$('challenge-select').value);
+  function renderChallenges(){
+    const value=$('challenge-select').value,language=zh()?'zh':'en';
+    $('challenge-select').replaceChildren(new Option(t('challenge.custom'),''),...challenges.map(r=>new Option(r.title[language]+(r.tier==='stretch'?' · '+t('challenge.stretch'):''),r.id)));
+    $('challenge-select').value=value;const r=challenge();$('load-challenge').disabled=!r;$('challenge-info').hidden=!r;
+    if(r){const h=r.historical;$('challenge-reason').textContent=r.why[language];
+      $('challenge-stats').innerHTML=`<div class="challenge-stat"><strong>${h.edu_verified_rollouts}/${h.rollouts}</strong><span>${esc(t('challenge.edu'))}</span></div><div class="challenge-stat"><strong>${h.self_verified_rollouts}/${h.rollouts}</strong><span>${esc(t('challenge.self'))}</span></div>`;
+    }
+    if(!$('challenge-loaded').hidden)$('challenge-loaded').textContent=t('challenge.loaded');
+  }
+  function loadChallenge(){
+    const r=challenge();if(!r||controller)return;
+    const profile=r.profiles[$('challenge-profile').value]||r.profiles.quick;
+    $('problem').value=$('challenge-language').value==='zh'?r.problem_zh:r.problem;
+    $('reference').value=$('challenge-with-reference').checked?r.reference:'';
+    document.querySelector('[name=mode][value=tree]').checked=true;
+    $('rollouts').value=profile.rollouts;$('depth').value=profile.depth;$('max-tokens').value=profile.max_tokens;
+    record=null;tree=[];selected=null;calls=0;tokens=0;rollouts=0;phase='ready';
+    $('live-turns').replaceChildren();$('live-node').replaceChildren();$('live-node').hidden=true;
+    $('live-empty').hidden=false;$('live-error').hidden=true;$('live-verdict').hidden=true;$('live-download').disabled=true;
+    renderTree();preview();metrics();tab('dialogue');
+    $('challenge-loaded').hidden=false;$('challenge-loaded').textContent=t('challenge.loaded');
+    // Bookmark only a public example ID and budget. Connection fields never enter the URL.
+    if(location.protocol!=='file:'){
+      const url=new URL(location.href);url.search='';url.searchParams.set('mode','tree');url.searchParams.set('challenge',r.id);url.searchParams.set('profile',$('challenge-profile').value);
+      history.replaceState(null,'',url);
+    }
+  }
   function metrics(){
     $('call-count').textContent=t('live.calls')+': '+calls;$('token-count').textContent=t('live.usedTokens')+': '+(tokens??'—');
     $('rollout-count').textContent=rollouts?t('live.rollouts')+': '+rollouts:'';$('run-state').textContent=t('live.state.'+phase);
@@ -83,12 +112,21 @@
   document.querySelectorAll('[data-live-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.liveTab)));
   document.querySelectorAll('[name=mode]').forEach(r=>r.addEventListener('change',metrics));
   window.addEventListener('pedagogy:site-language',()=>{
-    metrics();renderTree();
+    metrics();renderTree();renderChallenges();
     document.querySelectorAll('.live-turn').forEach(article=>article.querySelector('.live-turn-header span').textContent=article.dataset.role.startsWith('teacher')?t('live.teacher')+' · '+label(article.dataset.role.slice(8)):t('live.student'));
     if(record)$('live-verdict').textContent=t(record.provenance.retained?'live.passed':'live.notPassed')+' '+(record.search.best_verifier?.reason||'');
   });
   const mode=new URLSearchParams(location.search).get('mode');if(['direct','tree'].includes(mode))document.querySelector(`[name=mode][value=${mode}]`).checked=true;
   if(window.PEDAGOGY_SITE.relayUrl)$('proxy-url').value=window.PEDAGOGY_SITE.relayUrl;
+  $('challenge-select').addEventListener('change',()=>{$('challenge-loaded').hidden=true;renderChallenges();});
+  $('load-challenge').addEventListener('click',loadChallenge);
+  renderChallenges();
+  const params=new URLSearchParams(location.search);
+  if(challenges.some(r=>r.id===params.get('challenge'))){
+    $('challenge-select').value=params.get('challenge');
+    if(['quick','original'].includes(params.get('profile')))$('challenge-profile').value=params.get('profile');
+    renderChallenges();loadChallenge();
+  }
   // No local/session storage for API fields, prompts, generated data or credentials.
   metrics();
 })();

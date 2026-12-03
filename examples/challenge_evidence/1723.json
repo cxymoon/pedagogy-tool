@@ -1,0 +1,240 @@
+{
+  "source_run_sha256": {
+    "output/run_1800_r20_d10/raw_search_results.json": "6474c1afc59c65e538e5cb4d42f46e7a6b067b6b6c1d910313a124aae7654d9a",
+    "output/ablation/search_only_1080_r20_d10/raw_search_results.json": "d7265cb1d4a4cba60bced73663cfa6cc8e751e26429800e10d8ccf0a905dd990"
+  },
+  "edu_source_index": 1723,
+  "self_source_index": 1027,
+  "edu_record": {
+    "problem": "1. For a regular tetrahedron $ABCD$ with edge length $1$, $G$ is the centroid of the base $ABC$, and point $M$ lies on the segment $DG$ such that $\\angle AMB=90^{\\circ}$. Then the length of $DM$ is $\\qquad$.",
+    "reference_answer": "\\frac{\\sqrt{6}}{6}",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "Place the regular tetrahedron $ABCD$ in 3D coordinate space for convenience. Let’s choose coordinates such that calculations are simplified. Since base $ABC$ is an equilateral triangle of side length 1, place it in the $xy$-plane.\n\nSet:\n- $A = (0, 0, 0)$,\n- $B = (1, 0, 0)$,\n- $C = \\left(\\frac{1}{2}, \\frac{\\sqrt{3}}{2}, 0\\right)$, which forms an equilateral triangle in the $xy$-plane.\n\nNow, the centroid $G$ of triangle $ABC$ is the average of the coordinates of $A$, $B$, and $C$:\n\n$$\nG = \\left( \\frac{0 + 1 + \\frac{1}{2}}{3}, \\frac{0 + 0 + \\frac{\\sqrt{3}}{2}}{3}, 0 \\right) = \\left( \\frac{1.5}{3}, \\frac{\\sqrt{3}/2}{3}, 0 \\right) = \\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{6}, 0 \\right).\n$$",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "teacher_critique",
+        "content": "The coordinates assigned to points $A$, $B$, and $C$ correctly form an equilateral triangle of side length 1 in the $xy$-plane. However, the issue arises in assuming that placing $ABC$ in the $xy$-plane with these coordinates automatically allows for a regular tetrahedron $ABCD$ with edge length 1 without verifying the correct position of $D$. Specifically, the location of vertex $D$ must satisfy $|DA| = |DB| = |DC| = 1$ and lie above the plane of $ABC$. The current reasoning omits determining the coordinates of $D$, which is essential for defining segment $DG$ and locating point $M$ on it. Without the correct coordinates for $D$, the vector or parametric representation of $DG$ cannot be established, making further progress invalid. Reconsider the placement of point $D$ such that all edges from $D$ to $A$, $B$, and $C$ have length 1.",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "To find the coordinates of vertex $ D $, note that it lies along the line perpendicular to the plane of triangle $ ABC $ passing through its centroid $ G $. Since $ ABC $ lies in the $ xy $-plane, this perpendicular line is parallel to the $ z $-axis. Let $ D = \\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{6}, h \\right) $, directly above $ G $. Now impose the condition $ |DA| = 1 $. Compute:\n\n$$\n|DA|^2 = \\left( \\frac{1}{2} - 0 \\right)^2 + \\left( \\frac{\\sqrt{3}}{6} - 0 \\right)^2 + h^2 = \\frac{1}{4} + \\frac{3}{36} + h^2 = \\frac{1}{4} + \\frac{1}{12} + h^2 = \\frac{1}{3} + h^2.\n$$\n\nSet $ |DA|^2 = 1 $, so:\n\n$$\n\\frac{1}{3} + h^2 = 1 \\Rightarrow h^2 = \\frac{2}{3} \\Rightarrow h = \\sqrt{\\frac{2}{3}}.\n$$\n\nThus, $ D = \\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{6}, \\sqrt{\\frac{2}{3}} \\right) $.",
+        "source": "tree_step",
+        "action": "critique",
+        "truncated": false
+      },
+      {
+        "role": "teacher_hint",
+        "content": "Now that you have coordinates for $D$ and $G$, parametrize point $M$ on segment $DG$ using a parameter $t$ such that $M = (1-t)G + tD$. Then express vectors $\\vec{MA}$ and $\\vec{MB}$, and use the condition $\\angle AMB = 90^\\circ$ to impose $\\vec{MA} \\cdot \\vec{MB} = 0$.",
+        "source": "tree_teacher",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Let $ M = (1 - t)G + tD $ for $ t \\in [0,1] $. Substituting coordinates:  \n$ G = \\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{6}, 0 \\right) $, $ D = \\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{6}, \\sqrt{\\frac{2}{3}} \\right) $,  \nso $ M = \\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{6}, t\\sqrt{\\frac{2}{3}} \\right) $.  \nThen compute vectors:  \n$ \\vec{MA} = A - M = \\left( -\\frac{1}{2}, -\\frac{\\sqrt{3}}{6}, -t\\sqrt{\\frac{2}{3}} \\right) $,  \n$ \\vec{MB} = B - M = \\left( \\frac{1}{2}, -\\frac{\\sqrt{3}}{6}, -t\\sqrt{\\frac{2}{3}} \\right) $.",
+        "source": "tree_step",
+        "action": "hint",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Now compute the dot product $\\vec{MA} \\cdot \\vec{MB}$ and set it equal to zero, since $\\angle AMB = 90^\\circ$ implies orthogonality:\n\n$$\n\\vec{MA} \\cdot \\vec{MB} = \\left(-\\frac{1}{2}\\right)\\left(\\frac{1}{2}\\right) + \\left(-\\frac{\\sqrt{3}}{6}\\right)\\left(-\\frac{\\sqrt{3}}{6}\\right) + \\left(-t\\sqrt{\\frac{2}{3}}\\right)\\left(-t\\sqrt{\\frac{2}{3}}\\right)\n$$\n\nCompute each term:\n\n- First term: $-\\frac{1}{2} \\cdot \\frac{1}{2} = -\\frac{1}{4}$\n- Second term: $\\frac{\\sqrt{3}}{6} \\cdot \\frac{\\sqrt{3}}{6} = \\frac{3}{36} = \\frac{1}{12}$\n- Third term: $t^2 \\cdot \\frac{2}{3}$\n\nSo,\n\n$$\n\\vec{MA} \\cdot \\vec{MB} = -\\frac{1}{4} + \\frac{1}{12} + \\frac{2}{3}t^2\n$$\n\nCombine constants:\n\n$$\n-\\frac{1}{4} + \\frac{1}{12} = -\\frac{3}{12} + \\frac{1}{12} = -\\frac{2}{12} = -\\frac{1}{6}\n$$\n\nThus:\n\n$$\n\\vec{MA} \\cdot \\vec{MB} = -\\frac{1}{6} + \\frac{2}{3}t^2\n$$\n\nSet this equal to zero:\n\n$$\n-\\frac{1}{6} + \\frac{2}{3}t^2 = 0 \\Rightarrow \\frac{2}{3}t^2 = \\frac{1}{6} \\Rightarrow t^2 = \\frac{1}{6} \\cdot \\frac{3}{2} = \\frac{3}{12} = \\frac{1}{4}\n\\Rightarrow t = \\frac{1}{2} \\quad (\\text{since } t \\in [0,1])\n$$\n\nNow, recall that $M$ lies on segment $DG$, and we parametrized $M = (1-t)G + tD$, so $t = \\frac{1}{2}$ means $M$ is halfway from $G$ to $D$ in parameter, but we want the length $DM$.\n\nSince $M = (1-t)G + tD$, then vector $\\vec{DM} = M - D = (1-t)(G - D)$, so:\n\n$$\n|\\vec{DM}| = |1 - t| \\cdot |D - G|\n$$\n\nWe have $t = \\frac{1}{2}$, so $1 - t = \\frac{1}{2}$\n\nNow compute $|D - G|$: both points have same $x$ and $y$, only $z$ differs.\n\n$D_z = \\sqrt{\\frac{2}{3}},\\quad G_z = 0$, so:\n\n$$\n|D - G| = \\sqrt{\\frac{2}{3}}\n$$\n\nTherefore:\n\n$$\nDM = \\frac{1}{2} \\cdot \\sqrt{\\frac{2}{3}} = \\sqrt{\\frac{2}{3}} \\cdot \\frac{1}{2} = \\frac{1}{2} \\sqrt{\\frac{2}{3}}\n$$\n\nSimplify:\n\n$$\n\\frac{1}{2} \\sqrt{\\frac{2}{3}} = \\sqrt{\\frac{2}{3}} \\cdot \\frac{1}{2} = \\frac{\\sqrt{2}}{2\\sqrt{3}} = \\frac{\\sqrt{6}}{6}\n$$\n\nAlternatively, rationalize:\n\n$$\n\\frac{1}{2} \\sqrt{\\frac{2}{3}} = \\sqrt{\\frac{1}{4} \\cdot \\frac{2}{3}} = \\sqrt{\\frac{2}{12}} = \\sqrt{\\frac{1}{6}} = \\frac{1}{\\sqrt{6}} = \\frac{\\sqrt{6}}{6}\n$$\n\nYes, same result.\n\nFINAL ANSWER: $\\frac{\\sqrt{6}}{6}$",
+        "source": "rollout",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The solution correctly determines the coordinates of D by enforcing |DA| = 1 and using the centroid G. It parametrizes point M on DG, computes vectors MA and MB, and applies the condition MA · MB = 0 for a right angle at M. Solving yields t = 1/2, and the length DM is computed as (1/2) × |DG| = (1/2) × √(2/3) = √6/6, matching the reference answer. All steps are mathematically valid and complete."
+    },
+    "correct_rate": 1.0,
+    "total_rollouts": 20,
+    "tree_depth": 2,
+    "initial_self_step": "Place the regular tetrahedron $ABCD$ in 3D coordinate space for convenience. Let’s choose coordinates such that calculations are simplified. Since base $ABC$ is an equilateral triangle of side length 1, place it in the $xy$-plane.\n\nSet:\n- $A = (0, 0, 0)$,\n- $B = (1, 0, 0)$,\n- $C = \\left(\\frac{1}{2}, \\frac{\\sqrt{3}}{2}, 0\\right)$, which forms an equilateral triangle in the $xy$-plane.\n\nNow, the centroid $G$ of triangle $ABC$ is the average of the coordinates of $A$, $B$, and $C$:\n\n$$\nG = \\left( \\frac{0 + 1 + \\frac{1}{2}}{3}, \\frac{0 + 0 + \\frac{\\sqrt{3}}{2}}{3}, 0 \\right) = \\left( \\frac{1.5}{3}, \\frac{\\sqrt{3}/2}{3}, 0 \\right) = \\left( \\frac{1}{2}, \\frac{\\sqrt{3}}{6}, 0 \\right).\n$$",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "critique",
+      "hint",
+      "rollout_self"
+    ],
+    "teacher_turns": 2,
+    "mean_progress": 0.75,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "self": {
+        "visits": 5,
+        "q_value": 1.1375,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly computes the coordinates of D by using the distance constraint from D to A, advancing the solution with a necessary geometric determination.",
+          "parse_error": false
+        }
+      },
+      "socratic": {
+        "visits": 5,
+        "q_value": 1.15,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly sets up the system for finding D's coordinates and makes progress by solving for x using distance constraints, advancing the solution state.",
+          "parse_error": false
+        }
+      },
+      "critique": {
+        "visits": 5,
+        "q_value": 1.2,
+        "transition_progress": 1.0,
+        "transition_eval": {
+          "progress": 2,
+          "normalized_progress": 1.0,
+          "reason": "The student correctly identifies and computes the coordinates of D by using the geometric constraint that it lies above the centroid G and at distance 1 from A, resolving a key omission in the initial reasoning and enabling further progress toward finding M.",
+          "parse_error": false
+        }
+      },
+      "hint": {
+        "visits": 5,
+        "q_value": 1.2,
+        "transition_progress": 1.0,
+        "transition_eval": {
+          "progress": 2,
+          "normalized_progress": 1.0,
+          "reason": "The student correctly determined the coordinates of D by using symmetry and distance constraints, fixing the height h via DA^2 = 1, which is a crucial step toward solving for M and represents a major positive advance.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 103,
+    "problem_id": 1723
+  },
+  "self_record": {
+    "problem": "1. For a regular tetrahedron $ABCD$ with edge length $1$, $G$ is the centroid of the base $ABC$, and point $M$ lies on the segment $DG$ such that $\\angle AMB=90^{\\circ}$. Then the length of $DM$ is $\\qquad$.",
+    "reference_answer": "\\frac{\\sqrt{6}}{6}",
+    "best_trajectory": [
+      {
+        "role": "student",
+        "content": "Place the regular tetrahedron $ABCD$ in 3D coordinate space for convenience. Let’s assign coordinates to the vertices to simplify calculations.\n\nLet:\n- $A = (1, 1, 1)$,\n- $B = (1, -1, -1)$,\n- $C = (-1, 1, -1)$,\n- $D = (-1, -1, 1)$,\n\nThese points form a regular tetrahedron, but the edge lengths are not yet 1. We will first verify the edge length and then scale accordingly. Compute the squared distance between $A$ and $B$:\n\n$$\n|AB|^2 = (1-1)^2 + (1 - (-1))^2 + (1 - (-1))^2 = 0 + 4 + 4 = 8\n$$\n\nSo edge length is $\\sqrt{8} = 2\\sqrt{2}$, which is too large. We need to scale down by a factor so that the edge length becomes 1.\n\nThus, define a scaling factor $k$ such that $k \\cdot 2\\sqrt{2} = 1$, so $k = \\frac{1}{2\\sqrt{2}} = \\frac{\\sqrt{2}}{4}$.\n\nNow apply this scaling to all coordinates to get a regular tetrahedron with edge length 1.",
+        "source": "initial_self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Scale all coordinates by $ k = \\frac{\\sqrt{2}}{4} $. The new coordinates are:  \n- $ A = \\frac{\\sqrt{2}}{4}(1, 1, 1) $,  \n- $ B = \\frac{\\sqrt{2}}{4}(1, -1, -1) $,  \n- $ C = \\frac{\\sqrt{2}}{4}(-1, 1, -1) $,  \n- $ D = \\frac{\\sqrt{2}}{4}(-1, -1, 1) $.  \n\nNow compute centroid $ G $ of triangle $ ABC $:  \n$$\nG = \\frac{A + B + C}{3} = \\frac{\\sqrt{2}}{4} \\cdot \\frac{(1+1-1, 1-1+1, 1-1-1)}{3} = \\frac{\\sqrt{2}}{4} \\cdot \\left( \\frac{1}{3}, \\frac{1}{3}, -\\frac{1}{3} \\right)\n$$",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Now compute the coordinates of vector $ D $ and $ G $ to find parametric equation of line $ DG $. Recall:  \n- $ D = \\frac{\\sqrt{2}}{4}(-1, -1, 1) $,  \n- $ G = \\frac{\\sqrt{2}}{4} \\left( \\frac{1}{3}, \\frac{1}{3}, -\\frac{1}{3} \\right) $.  \n\nLet $ M $ lie on segment $ DG $, so we write:  \n$$\nM = D + t(G - D), \\quad t \\in [0, 1]\n$$  \nCompute $ G - D = \\frac{\\sqrt{2}}{4} \\left( \\frac{1}{3} + 1, \\frac{1}{3} + 1, -\\frac{1}{3} - 1 \\right) = \\frac{\\sqrt{2}}{4} \\left( \\frac{4}{3}, \\frac{4}{3}, -\\frac{4}{3} \\right) $  \nSo:  \n$$\nM = \\frac{\\sqrt{2}}{4}(-1, -1, 1) + t \\cdot \\frac{\\sqrt{2}}{4} \\left( \\frac{4}{3}, \\frac{4}{3}, -\\frac{4}{3} \\right) = \\frac{\\sqrt{2}}{4} \\left( -1 + \\frac{4t}{3}, -1 + \\frac{4t}{3}, 1 - \\frac{4t}{3} \\right)\n$$",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "Now compute vectors $ \\overrightarrow{AM} $ and $ \\overrightarrow{BM} $ using the scaled coordinates. Recall $ A = \\frac{\\sqrt{2}}{4}(1,1,1) $, $ B = \\frac{\\sqrt{2}}{4}(1,-1,-1) $, and $ M = \\frac{\\sqrt{2}}{4} \\left( -1 + \\frac{4t}{3}, -1 + \\frac{4t}{3}, 1 - \\frac{4t}{3} \\right) $.  \nCompute:  \n$$\n\\overrightarrow{AM} = M - A = \\frac{\\sqrt{2}}{4} \\left( -2 + \\frac{4t}{3}, -2 + \\frac{4t}{3}, -\\frac{4t}{3} \\right)\n$$  \n$$\n\\overrightarrow{BM} = M - B = \\frac{\\sqrt{2}}{4} \\left( -2 + \\frac{4t}{3}, \\frac{4t}{3}, 2 - \\frac{4t}{3} \\right)\n$$",
+        "source": "tree_step",
+        "action": "self",
+        "truncated": false
+      },
+      {
+        "role": "student",
+        "content": "We are given that $\\angle AMB = 90^\\circ$, so the vectors $\\overrightarrow{AM}$ and $\\overrightarrow{BM}$ must be perpendicular. Therefore, their dot product must be zero:\n\n$$\n\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = 0\n$$\n\nUsing the expressions:\n\n$$\n\\overrightarrow{AM} = \\frac{\\sqrt{2}}{4} \\left( -2 + \\frac{4t}{3}, -2 + \\frac{4t}{3}, -\\frac{4t}{3} \\right)\n$$\n$$\n\\overrightarrow{BM} = \\frac{\\sqrt{2}}{4} \\left( -2 + \\frac{4t}{3}, \\frac{4t}{3}, 2 - \\frac{4t}{3} \\right)\n$$\n\nCompute the dot product:\n\n$$\n\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = \\left( \\frac{\\sqrt{2}}{4} \\right)^2 \\left[ \\left(-2 + \\frac{4t}{3}\\right)^2 + \\left(-2 + \\frac{4t}{3}\\right)\\left(\\frac{4t}{3}\\right) + \\left(-\\frac{4t}{3}\\right)\\left(2 - \\frac{4t}{3}\\right) \\right]\n$$\n\nFirst, $\\left( \\frac{\\sqrt{2}}{4} \\right)^2 = \\frac{2}{16} = \\frac{1}{8}$\n\nNow compute the three terms inside:\n\nLet $ x = -2 + \\frac{4t}{3} $, $ y = \\frac{4t}{3} $, $ z = -\\frac{4t}{3} $, $ w = 2 - \\frac{4t}{3} $\n\nBut better to expand directly:\n\n1. First component product:  \n$$\n\\left(-2 + \\frac{4t}{3}\\right)\\left(-2 + \\frac{4t}{3}\\right) = \\left(-2 + \\frac{4t}{3}\\right)^2 = 4 - \\frac{16t}{3} + \\frac{16t^2}{9}\n$$\n\n2. Second components:  \n$$\n\\left(-2 + \\frac{4t}{3}\\right)\\left(\\frac{4t}{3}\\right) = -2 \\cdot \\frac{4t}{3} + \\frac{4t}{3} \\cdot \\frac{4t}{3} = -\\frac{8t}{3} + \\frac{16t^2}{9}\n$$\n\n3. Third components:  \n$$\n\\left(-\\frac{4t}{3}\\right)\\left(2 - \\frac{4t}{3}\\right) = -\\frac{8t}{3} + \\frac{16t^2}{9}\n$$\n\nNow sum all three parts:\n\nTotal = [4 - 16t/3 + 16t²/9] + [-8t/3 + 16t²/9] + [-8t/3 + 16t²/9]\n\nCombine like terms:\n\nConstant: 4\n\nt terms:  \n-16t/3 - 8t/3 - 8t/3 = (-16 -8 -8)t / 3 = -32t / 3\n\nt² terms:  \n16t²/9 + 16t²/9 + 16t²/9 = 48t² / 9 = 16t² / 3\n\nSo total scalar part:\n$$\n4 - \\frac{32t}{3} + \\frac{16t^2}{3}\n$$\n\nNow multiply by $\\frac{1}{8}$ for the dot product:\n\n$$\n\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = \\frac{1}{8} \\left( 4 - \\frac{32t}{3} + \\frac{16t^2}{3} \\right) = \\frac{1}{8} \\cdot \\left( \\frac{12 - 32t + 16t^2}{3} \\right) = \\frac{12 - 32t + 16t^2}{24}\n$$\n\nSet this equal to 0:\n\n$$\n\\frac{12 - 32t + 16t^2}{24} = 0 \\Rightarrow 12 - 32t + 16t^2 = 0\n$$\n\nDivide entire equation by 4:\n\n$$\n4t^2 - 8t + 3 = 0\n$$\n\nSolve quadratic:\n\n$$\nt = \\frac{8 \\pm \\sqrt{(-8)^2 - 4 \\cdot 4 \\cdot 3}}{2 \\cdot 4} = \\frac{8 \\pm \\sqrt{64 - 48}}{8} = \\frac{8 \\pm \\sqrt{16}}{8} = \\frac{8 \\pm 4}{8}\n$$\n\nSo $ t = \\frac{12}{8} = \\frac{3}{2} $ or $ t = \\frac{4}{8} = \\frac{1}{2} $\n\nBut $ t \\in [0,1] $ since $ M $ lies on segment $ DG $. So $ t = \\frac{3}{2} $ is invalid.\n\nThus, $ t = \\frac{1}{2} $\n\nNow compute length $ DM $. Recall:\n\n$ M = D + t(G - D) $, so vector $ \\overrightarrow{DM} = t \\cdot \\overrightarrow{DG} $\n\nSo $ |DM| = t \\cdot |DG| $, with $ t = \\frac{1}{2} $, so we need $ |DG| $\n\nFrom earlier:\n\n$ G - D = \\frac{\\sqrt{2}}{4} \\left( \\frac{4}{3}, \\frac{4}{3}, -\\frac{4}{3} \\right) $\n\nSo magnitude:\n\n$$\n|G - D| = \\frac{\\sqrt{2}}{4} \\cdot \\sqrt{ \\left( \\frac{4}{3} \\right)^2 + \\left( \\frac{4}{3} \\right)^2 + \\left( -\\frac{4}{3} \\right)^2 } = \\frac{\\sqrt{2}}{4} \\cdot \\sqrt{ 3 \\cdot \\frac{16}{9} } = \\frac{\\sqrt{2}}{4} \\cdot \\sqrt{ \\frac{48}{9} } = \\frac{\\sqrt{2}}{4} \\cdot \\frac{4\\sqrt{3}}{3} = \\frac{\\sqrt{2} \\cdot \\sqrt{3}}{3} = \\frac{\\sqrt{6}}{3}\n$$\n\nTherefore,\n\n$$\n|DM| = t \\cdot |DG| = \\frac{1}{2} \\cdot \\frac{\\sqrt{6}}{3} = \\frac{\\sqrt{6}}{6}\n$$\n\nFINAL ANSWER: $\\dfrac{\\sqrt{6}}{6}$",
+        "source": "rollout",
+        "action": "self",
+        "truncated": false
+      }
+    ],
+    "best_reward": 1.0,
+    "best_verifier": {
+      "correct": true,
+      "reason": "The solution correctly assigns coordinates to the tetrahedron, scales them to achieve edge length 1, computes the centroid G, parametrizes point M on DG, and uses the condition ∠AMB = 90° to set the dot product of vectors AM and BM to zero. The resulting quadratic equation is solved correctly, rejecting t = 3/2 as outside [0,1] and accepting t = 1/2. The length |DG| is computed accurately, and |DM| = (1/2) × |DG| yields √6/6, matching the reference answer. All steps are mathematically valid and "
+    },
+    "correct_rate": 0.2,
+    "total_rollouts": 20,
+    "tree_depth": 3,
+    "initial_self_step": "Place the regular tetrahedron $ABCD$ in 3D coordinate space for convenience. Let’s assign coordinates to the vertices to simplify calculations.\n\nLet:\n- $A = (1, 1, 1)$,\n- $B = (1, -1, -1)$,\n- $C = (-1, 1, -1)$,\n- $D = (-1, -1, 1)$,\n\nThese points form a regular tetrahedron, but the edge lengths are not yet 1. We will first verify the edge length and then scale accordingly. Compute the squared distance between $A$ and $B$:\n\n$$\n|AB|^2 = (1-1)^2 + (1 - (-1))^2 + (1 - (-1))^2 = 0 + 4 + 4 = 8\n$$\n\nSo edge length is $\\sqrt{8} = 2\\sqrt{2}$, which is too large. We need to scale down by a factor so that the edge length becomes 1.\n\nThus, define a scaling factor $k$ such that $k \\cdot 2\\sqrt{2} = 1$, so $k = \\frac{1}{2\\sqrt{2}} = \\frac{\\sqrt{2}}{4}$.\n\nNow apply this scaling to all coordinates to get a regular tetrahedron with edge length 1.",
+    "initial_self_correct": false,
+    "initial_self_wrong_final": false,
+    "best_action_sequence": [
+      "initial_self",
+      "self",
+      "self",
+      "self",
+      "rollout_self"
+    ],
+    "teacher_turns": 0,
+    "mean_progress": 0.5,
+    "final_selection": "principal_visits",
+    "root_action_stats": {
+      "self_sample_0": {
+        "visits": 4,
+        "q_value": 0.03125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly applies the scaling factor to normalize the edge length to 1 and begins computing the centroid, representing a modest but real advance in setting up the geometric configuration.",
+          "parse_error": false
+        }
+      },
+      "self_sample_1": {
+        "visits": 8,
+        "q_value": 0.625,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly scales the coordinates to achieve unit edge length and computes the centroid G of base ABC using vector averaging, representing a modest but real advance toward finding DM.",
+          "parse_error": false
+        }
+      },
+      "self_sample_2": {
+        "visits": 4,
+        "q_value": 0.03125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly applies the scaling factor to adjust the coordinates for unit edge length and proceeds to compute the centroid of triangle ABC, which is a necessary step toward solving the problem.",
+          "parse_error": false
+        }
+      },
+      "self_sample_3": {
+        "visits": 4,
+        "q_value": 0.078125,
+        "transition_progress": 0.5,
+        "transition_eval": {
+          "progress": 1,
+          "normalized_progress": 0.5,
+          "reason": "The student correctly applies the scaling factor to adjust the coordinates for unit edge length and proceeds to compute the centroid, making tangible progress toward solving the problem.",
+          "parse_error": false
+        }
+      }
+    },
+    "llm_calls": 67,
+    "ablation": "search_only",
+    "branching": 4,
+    "teaching_enabled": false,
+    "search_enabled": true,
+    "problem_id": 1723,
+    "role_calls": {
+      "student_step": 21,
+      "evaluate_progress": 20,
+      "student_rollout": 15,
+      "check_solution": 4
+    }
+  }
+}

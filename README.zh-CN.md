@@ -33,6 +33,8 @@
 
 直接增强通常包含 4 次调用；树增强包含多次调用，可以调整搜索轮数、深度和单次响应 Token 上限。停止按钮会中断正在进行的网页请求。验证结论由模型给出，JSON 会记录是否提供参考答案及模型验证结果。
 
+已加入 [6 道较难的保留集题目](docs/online-challenges.md)，可在工作台一键载入。建议先试[正四面体题](https://cxymoon.github.io/pedagogy-tool/live.html?mode=tree&challenge=tetrahedron&profile=original)：原教学搜索 20/20 轮通过验证，同预算纯自推搜索为 4/20。页面载入题目和复核参考后，由用户接口生成全新的交互。
+
 ![真实增强工作台](docs/assets/live.png)
 
 输入表单运行在 **GitHub Pages 网站**。首次在 **Settings → Pages → Source** 选择 **GitHub Actions**，此后推送到 `main` 会自动构建并发布。[查看发布状态](https://github.com/cxymoon/pedagogy-tool/actions/workflows/pages.yml) · [部署说明](docs/deployment.md)。

@@ -1,6 +1,6 @@
 {
   "brand": "Pedagogy",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "ui": {
     "nav.methods": {
       "zh": "方法",
@@ -501,6 +501,110 @@
     "docs.papers.text": {
       "zh": "直接增强与树增强分别基于以下两项教学交互研究。",
       "en": "Direct and tree augmentation build on the following research on pedagogical interactions."
+    },
+    "challenge.title": {
+      "zh": "用保留集中的题目测试",
+      "en": "Test questions from the retained dataset"
+    },
+    "challenge.intro": {
+      "zh": "6 道经过题意与参考答案复核的题目。载入后会使用你的 API 重新生成。",
+      "en": "Six questions with reviewed statements and references. Load one to generate a fresh run with your API."
+    },
+    "challenge.select": {
+      "zh": "选择测试题",
+      "en": "Choose a question"
+    },
+    "challenge.custom": {
+      "zh": "自定义问题 / 选择测试题",
+      "en": "Custom question / Choose a test question"
+    },
+    "challenge.profile": {
+      "zh": "搜索预算",
+      "en": "Search budget"
+    },
+    "challenge.quick": {
+      "zh": "快速：8 轮 / 深度 4",
+      "en": "Quick: 8 rollouts / depth 4"
+    },
+    "challenge.original": {
+      "zh": "原预算：20 轮 / 深度 10",
+      "en": "Original: 20 rollouts / depth 10"
+    },
+    "challenge.language": {
+      "zh": "题目语言",
+      "en": "Question language"
+    },
+    "challenge.english": {
+      "zh": "英文题面",
+      "en": "English statement"
+    },
+    "challenge.chinese": {
+      "zh": "中文翻译",
+      "en": "Chinese translation"
+    },
+    "challenge.reference": {
+      "zh": "载入复核后的参考答案（用于评价）",
+      "en": "Include the reviewed reference for evaluation"
+    },
+    "challenge.load": {
+      "zh": "载入此题",
+      "en": "Load question"
+    },
+    "challenge.guide": {
+      "zh": "选题说明",
+      "en": "Selection notes"
+    },
+    "challenge.metric": {
+      "zh": "原构建搜索内通过验证的 rollout 数；不是独立重跑次数。",
+      "en": "Verifier-accepted rollouts within one archived search, not independent reruns."
+    },
+    "challenge.edu": {
+      "zh": "历史 EduMCTS",
+      "en": "Archived EduMCTS"
+    },
+    "challenge.self": {
+      "zh": "历史纯自推搜索",
+      "en": "Archived self-only search"
+    },
+    "challenge.loaded": {
+      "zh": "题目与预算已载入。填写模型连接后，点击“开始增强”进行真实测试。",
+      "en": "Question and budget loaded. Connect your model and click Generate to run a fresh test."
+    },
+    "challenge.stretch": {
+      "zh": "证明挑战",
+      "en": "Proof challenge"
+    },
+    "challenge.review": {
+      "zh": "题目与原始统计",
+      "en": "Questions and archived statistics"
+    },
+    "challenge.docs": {
+      "zh": "6 道保留集题目覆盖空间几何、正项递推、代数换元、积分与组合证明。点击题目即可载入在线工作台，用自己的接口生成新的教学轨迹。统计来自原搜索，选题与参考推导见说明。",
+      "en": "Six retained questions cover solid geometry, recurrences, algebra, integration and combinatorial proofs. Open a question to generate a fresh teaching trajectory with your API. Archived search counts and reviewed references are documented in the selection notes."
+    },
+    "challenge.case.tetrahedron": {
+      "zh": "1723 · 正四面体中的直角点",
+      "en": "1723 · A right-angle point in a tetrahedron"
+    },
+    "challenge.case.positive-recurrence": {
+      "zh": "1444 · 所有项均为正的递推数列",
+      "en": "1444 · A recurrence positive at every index"
+    },
+    "challenge.case.symmetric-powers": {
+      "zh": "772 · 高次对称式的降阶与唯一性",
+      "en": "772 · Reducing a symmetric high-degree expression"
+    },
+    "challenge.case.weighted-hemisphere": {
+      "zh": "1629 · 非均匀密度半球的重心",
+      "en": "1629 · The centroid of a nonuniform hemisphere"
+    },
+    "challenge.case.halving-lines": {
+      "zh": "1324 · 平面点集平分线的最小数量",
+      "en": "1324 · The minimum number of halving lines"
+    },
+    "challenge.case.guaranteed-qualification": {
+      "zh": "1388 · 双循环赛保证晋级的胜场数",
+      "en": "1388 · Wins that guarantee qualification"
     }
   }
 }

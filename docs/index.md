@@ -5,6 +5,7 @@
 | Guide | Contents |
 |---|---|
 | [Browser generation](browser-generation.md) | Real API generation, modes, export and connection |
+| [Online test questions](online-challenges.md) | Six reviewed retained questions, archived search counts and fresh online runs |
 | [Research](research.md) | The two underlying papers |
 | [Quick start](quickstart.md) | Install, run examples, generate with a model API |
 | [Architecture](architecture.md) | Website, CLI, search, records and build pipeline |

@@ -1,0 +1,26 @@
+[
+  {
+    "problem": "1. For a regular tetrahedron $ABCD$ with edge length $1$, $G$ is the centroid of the base $ABC$, and point $M$ lies on the segment $DG$ such that $\\angle AMB=90^{\\circ}$. Then the length of $DM$ is $\\qquad$.",
+    "reference": "DM=\\sqrt6/6. With G=(0,0,0), choose A=(1/\\sqrt3,0,0), B=(-1/(2\\sqrt3),1/2,0), D=(0,0,\\sqrt{2/3}), and M=(0,0,h). Then MA dot MB=h^2-1/6=0. As M lies on DG, h=1/\\sqrt6, so DM=\\sqrt{2/3}-1/\\sqrt6=1/\\sqrt6. A complete solution must distinguish GM from DM."
+  },
+  {
+    "problem": "11. (20 points) Given positive real numbers $p, q$. It is known that the sequence of positive real numbers $\\left\\{a_{n}\\right\\}$ satisfies:\n$$\na_{0}=1, a_{n+2}=p a_{n}-q a_{n+1}(n=0,1,2,\\ldots) .\n$$\n\nFind all possible values of $a_{1}$ (expressed in terms of $p, q$).",
+    "reference": "The only value is a1=(-q+sqrt(q^2+4p))/2. Let r+>0>r- solve r^2+qr-p=0. Since r++r-=-q<0, |r-|>r+. Every solution is an=A r+^n+B r-^n, A+B=1. If B is nonzero the negative-root term dominates and changes sign with parity, forcing negative terms eventually. Thus B=0, A=1. Conversely an=r+^n is positive for every n. Both necessity and sufficiency are required."
+  },
+  {
+    "problem": "2. Given a positive number $x$ satisfies\n$$\nx^{10}+x^{5}+\\frac{1}{x^{5}}+\\frac{1}{x^{10}}=15250 \\text {. }\n$$\n\nThen the value of $x+\\frac{1}{x}$ is . $\\qquad$",
+    "reference": "Let y=x^5+x^-5>=2. Then y^2+y-15252=0, so y=123 rather than -124. For t=x+x^-1>=2, y=t^5-5t^3+5t. This equals 123 at t=3. Its derivative is 5(t^4-3t^2+1)>0 for t>=2, so the admissible t is uniquely 3. It is not enough merely to guess t=3."
+  },
+  {
+    "problem": "### 1.26. Find the center of gravity of a hemisphere\n\n$$\n0 \\leqslant z \\leqslant \\sqrt{R^{2}-x^{2}-y^{2}},\n$$\n\nwhere the volume density \\( p \\) of the material at each point is proportional to the distance from the origin.",
+    "reference": "The centroid is (0,0,2R/5). By symmetry xbar=ybar=0. In spherical coordinates rho=kr and dV=r^2 sin(theta) dr dtheta dphi for 0<=r<=R, 0<=theta<=pi/2, 0<=phi<=2pi. Total mass M=k*pi*R^4/2. The first moment integral of z*rho is k*pi*R^5/5. Their ratio is 2R/5. Using the uniform-solid-hemisphere value 3R/8 ignores the given nonuniform density."
+  },
+  {
+    "problem": "Shapovalov A.V.\n\nLet's call a median of a system of $2 n$ points on a plane a line that passes through exactly two of them, with an equal number of points on either side of the line. What is the smallest number of medians that a system of $2 n$ points can have, given that no three points lie on the same line?",
+    "reference": "The minimum is n. For each fixed point P, rotate an oriented line through P by pi, starting away from all other points. The difference between the counts on its two sides is odd and reverses sign. Since no three points are collinear, crossings occur one point at a time, changing this difference by 2. At a transition between +1 and -1 the line passes through another point Q and leaves n-1 points on each side. Thus every point is incident to a halving line. Each such line has exactly two points, giving at least n lines. For n=1 the line through the two points attains the bound. For n>=2 a convex 2n-gon has exactly n halving lines, joining pairs of cyclically opposite vertices. A complete solution must prove the general lower bound, not merely count the convex example."
+  },
+  {
+    "problem": "3. At a basketball tournament, 16 teams participate, playing in a double round-robin format, meaning each team plays every other team twice. The top 8 teams advance to the next tournament. The ranking of the teams is determined based on the number of wins, and if multiple teams have the same number of wins, their relative ranking is determined by a draw. How many wins are minimally necessary for a team to secure advancement?",
+    "reference": "The threshold is 23 wins. Any set of nine teams can obtain at most 9*8=72 wins internally and 9*7*2=126 wins against the other seven teams, for a total of 198=9*22. Hence nine teams cannot all reach 23 wins, so 23 guarantees a top-eight position. To show 22 does not suffice, choose nine teams that beat the other seven in both games; within those nine, split each pair of games one win each. Each has 14+8=22 wins, so one can be eliminated by the tie draw. Both the upper-bound argument and this feasible construction are required."
+  }
+]

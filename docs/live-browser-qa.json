@@ -1,8 +1,13 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "browser": "Chromium 145",
   "api": "intercepted chat-completion fixtures; no paid requests",
   "checks": [
+    "six reviewed question inputs and archived counts",
+    "original/quick budgets and Chinese question loading",
+    "reference opt-out and API-field preservation",
+    "deep links never trigger generation",
+    "switching questions clears all prior results",
     "browser direct generation",
     "eight-rollout UCT search",
     "all four actions and visit conservation",
